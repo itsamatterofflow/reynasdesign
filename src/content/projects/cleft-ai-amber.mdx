@@ -1,13 +1,76 @@
 ---
-title: 'Amber: an AI writing app'
-headline: Turning a long feature wish list into an MVP novelists would actually use.
+title: Amber for Mac, iPhone and web
+headline: AI that waits to be asked, inside a calm app built for long fiction.
 brand: cleft-ai
 type: Product
-order: 1
-status: planned
-summary: A survey, user stories and core flows for an AI writing app, prioritized into a focused MVP.
+order: 3
+summary: I prioritized the feature list, mapped the flows and designed Amber for Mac and iPhone, then built a working web version in React.
 role: Lead product designer
-coverLabel: Amber writing app screens
+tools: [Figma, React, Claude Code]
+cover: /brands/cleft-ai/product/cover.jpg
+coverLabel: Amber web app with Amber drafting the next paragraph
+process: [Empathize, Define, Ideate, Prototype, Test]
+builtOn: [cleft-ai-system]
+links:
+  - label: Try the prototype
+    href: https://itsamatterofflow.github.io/amber-prototype/
+  - label: Prototype code
+    href: https://github.com/itsamatterofflow/amber-prototype
+  - label: Design system
+    href: https://claude.ai/artifact/8nZJnRRFXpTazvxpbeGsyz
 ---
 
-Case study coming soon.
+## The problem
+
+Writers wanted help when they were stuck, not an AI that kept interrupting. Cleft AI had the model and a long feature list. My job was to decide what the MVP needed and how AI should show up in it.
+
+## What writers told me
+
+I surveyed writers about how they draft and where AI tools get in the way.
+
+<Grid cols={3}>
+  <div class="card"><h3>AI tools interrupt</h3><p>Suggestions popped up mid-sentence and broke focus.</p></div>
+  <div class="card"><h3>Context lives everywhere</h3><p>Character sheets in one app, research in a browser tab.</p></div>
+  <div class="card"><h3>Chapters, not files</h3><p>Writers think in chapters and scenes, not documents.</p></div>
+</Grid>
+
+## The opportunity
+
+Scrivener has structure but feels like a filing cabinet. Docs plus ChatGPT puts the AI in another tab. Sudowrite makes AI the main event. I wanted a calm, native app where AI shows up only where your cursor is.
+
+## Before and after
+
+The first ideas put AI in a side chat, so writers copied text in and pasted answers back. I moved AI into the page: a ¶ handle on every paragraph, one Ask bar on Cmd K, and the same three verbs everywhere.
+
+<Grid cols={2}>
+  <Screen src="/brands/cleft-ai/product/paragraph-menu.jpg" label="Paragraph menu with Ask a Question, Edit and Author, Write with Voice" caption="One handle, three verbs." frame="browser" />
+  <Screen src="/brands/cleft-ai/product/generate.jpg" label="Amber drafts the next paragraph from a command" caption="Edit and Author: Amber writes what comes next." frame="browser" />
+</Grid>
+
+## Desktop
+
+Chapters on the left drawn as pages. The manuscript in a serif in the middle. Notes and sources on the right, so the story bible stays in view. A blank workspace asks one question and lets you skip it.
+
+<Screen src="/brands/cleft-ai/product/setup.jpg" label="Blank workspace asking what you're working on, with template chips" caption="Starting from a blank page." frame="browser" />
+<Grid cols={2}>
+  <Screen src="/brands/cleft-ai/product/ask-answer.jpg" label="Ask Amber bar listing restaurants with Copy Text buttons" caption="Ask a Question, on Cmd K." frame="browser" />
+  <Screen src="/brands/cleft-ai/product/notes.jpg" label="Pinned and section notes beside the manuscript" caption="Notes beside the story." frame="browser" />
+</Grid>
+
+## iPhone
+
+The same three verbs sit above the keyboard. Menus become bottom sheets your thumb can reach, in the same order as desktop.
+
+<Screen src="/brands/cleft-ai/product/mobile-trio.jpg" label="Three iPhone screens: home, Ask bar above the keyboard, text formatting sheet" caption="Amber on iPhone." frame="none" />
+
+## A prototype you can use
+
+I built the desktop flows as a React web app so people could try them, not just look. You can replace words across a chapter and undo it, ask questions, generate a paragraph, dictate, and manage chapters, notes and sources. The AI is faked, but every flow works.
+
+<Screen src="/brands/cleft-ai/product/voice.jpg" label="Write with Voice recording bar with a live transcript" caption="Write with Voice." frame="browser" />
+
+One change I made on purpose: delete alerts in Figma said OK. In the prototype they say Delete, so the button names the action.
+
+## What I learned
+
+One entry point beats five. Using the same three verbs everywhere did more for learnability than any onboarding. Next up: the Amber chat panel, sharing and reordering chapters.
