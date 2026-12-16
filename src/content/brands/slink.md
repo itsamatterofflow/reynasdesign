@@ -1,7 +1,7 @@
 ---
 name: Slink
-tagline: A link shortener for small businesses. I designed the brand, the system, the site and the sign-up.
-order: 1
+tagline: A link shortener for small businesses. I led the brand identity, design system, marketing site and sign-up flow, then built a React prototype.
+order: 5
 relationship: Agency client (1 to 10 person startup)
 myRole: Brand, design system, web and product design, front-end prototype
 logo: /brands/slink/logo.svg

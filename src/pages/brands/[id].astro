@@ -1,67 +1,99 @@
 ---
+// A brand's journey, Thread style: a row of stops up top, then a red line down the page
+// with the brand's story first and one section per project.
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Screen from '../../components/Screen.astro';
-import { getBrands, getBrandProjects, getProjects, projectHref } from '../../lib/content';
+import Metrics from '../../components/Metrics.astro';
+import { getBrands, getBrandProjects, getProjects, projectHref, brandHref } from '../../lib/content';
 import { url } from '../../lib/url';
 
 export async function getStaticPaths() {
   const brands = await getBrands();
-  return brands.map((brand) => ({ params: { id: brand.id }, props: { brand } }));
+  return brands.map((brand, i) => ({
+    params: { id: brand.id },
+    props: { brand, index: i, total: brands.length, next: brands[(i + 1) % brands.length] },
+  }));
 }
 
-const { brand } = Astro.props;
+const { brand, index, total, next } = Astro.props;
 const { Content } = await render(brand);
 const steps = await getBrandProjects(brand.id);
 const all = await getProjects();
 const titleOf = (id: string) => all.find((p) => p.id === id)?.data.title ?? id;
+const pad = (n: number) => String(n).padStart(2, '0');
+const d = brand.data;
 ---
 
-<Base title={brand.data.name} description={brand.data.tagline}>
-  <p class="crumbs"><a href={url('/')}>Brands</a> / {brand.data.name}</p>
-  <div class="brand-head">
-    <div>
-      <p class="eyebrow">Brand</p>
-      <h1>{brand.data.name}</h1>
-      <p class="lede">{brand.data.tagline}</p>
-    </div>
-    <dl class="facts">
-      <div><dt>Relationship</dt><dd>{brand.data.relationship}</dd></div>
-      {brand.data.years && <div><dt>Years</dt><dd>{brand.data.years}</dd></div>}
-      <div><dt>My role</dt><dd>{brand.data.myRole}</dd></div>
+<Base title={d.name} description={d.tagline}>
+  <p class="crumbs"><a href={url('/')}>← All brands</a></p>
+
+  <div class="case-head">
+    <p class="t-label t-red">{pad(index + 1)} / {pad(total)} · Brand journey</p>
+    <h1 class="case-title">{d.name}</h1>
+    <p class="case-lede">{d.tagline}</p>
+    <dl class="case-facts">
+      <div><dt>Relationship</dt><dd>{d.relationship}</dd></div>
+      {d.years && <div><dt>Years</dt><dd>{d.years}</dd></div>}
+      <div><dt>My role</dt><dd>{d.myRole}</dd></div>
+      <div><dt>Stops</dt><dd>{steps.length} {steps.length === 1 ? 'project' : 'projects'}</dd></div>
     </dl>
   </div>
 
-  <div class="prose"><Content /></div>
-
-  <section aria-labelledby="journey-title">
-    <h2 id="journey-title">The journey</h2>
-    <ol class="journey">
-      {steps.map((p, i) => {
-        const planned = p.data.status === 'planned';
-        const inner = (
-          <>
-            <div>
-              <div class="journey__meta">
-                <span class="tag">{p.data.type}</span>
-                {planned && <span class="tag tag--planned">Coming soon</span>}
-              </div>
-              <h3>{p.data.title}</h3>
-              <p>{p.data.summary}</p>
-              {p.data.builtOn.length > 0 && (
-                <p class="journey__built">Built on: {p.data.builtOn.map(titleOf).join(', ')}</p>
-              )}
-            </div>
-            <Screen src={p.data.cover} label={p.data.coverLabel ?? `${p.data.title} cover`} frame="none" />
-          </>
-        );
-        return (
-          <li class={planned ? 'is-planned' : ''}>
-            <span class="journey__dot" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-            {planned ? <div class="journey__card">{inner}</div> : <a class="journey__card" href={url(projectHref(p))}>{inner}</a>}
-          </li>
-        );
-      })}
+  <nav class="stopnav" aria-label={`${d.name} journey`}>
+    <ol>
+      <li class="stopnav__item is-start">
+        <a href="#story"><span class="stopnav__dot" aria-hidden="true" /><small>Start</small>The story</a>
+      </li>
+      {steps.map((p, i) => (
+        <li class={p.data.status === 'planned' ? 'stopnav__item is-planned' : 'stopnav__item'}>
+          <a href={`#${p.id}`}>
+            <span class="stopnav__dot" aria-hidden="true" />
+            <small>{p.data.status === 'planned' ? 'Coming soon' : `Stop ${pad(i + 1)}`}</small>
+            {p.data.title}
+          </a>
+        </li>
+      ))}
     </ol>
-  </section>
+  </nav>
+
+  <div class="vthread">
+    <section id="story" class="vstop is-start" aria-labelledby="story-title">
+      <span class="vstop__dot" aria-hidden="true" />
+      <p class="t-label t-red">Start · The story</p>
+      <h2 id="story-title" class="vstop__title">How the {d.name} thread starts</h2>
+      <div class="prose"><Content /></div>
+    </section>
+
+    {steps.map((p, i) => {
+      const planned = p.data.status === 'planned';
+      return (
+        <section id={p.id} class={planned ? 'vstop is-planned' : 'vstop'} aria-labelledby={`${p.id}-title`}>
+          <span class="vstop__dot" aria-hidden="true" />
+          <p class={planned ? 't-label' : 't-label t-red'}>
+            {planned ? 'Coming soon' : `Stop ${pad(i + 1)}`} · {p.data.type}
+          </p>
+          <h2 id={`${p.id}-title`} class="vstop__title">{p.data.title}</h2>
+          <p class="vstop__headline">{p.data.headline}</p>
+          {p.data.summary !== p.data.headline && <p class="vstop__summary">{p.data.summary}</p>}
+          {p.data.builtOn.length > 0 && <p class="vstop__built">Built on: {p.data.builtOn.map(titleOf).join(', ')}</p>}
+          {p.data.metrics.length > 0 && <Metrics items={p.data.metrics} />}
+          <Screen src={p.data.cover} label={p.data.coverLabel ?? `${p.data.title} cover`} ratio="16/9" frame={planned ? 'none' : 'browser'} />
+          {!planned && (
+            <a class="btn btn--solid" href={url(projectHref(p))}>
+              Read the case study →
+            </a>
+          )}
+        </section>
+      );
+    })}
+  </div>
+
+  <a class="next-thread" href={url(brandHref(next.id))}>
+    <span>
+      <small class="t-label">Next thread</small>
+      <span class="next-thread__name">{next.data.name}</span>
+    </span>
+    <span class="next-thread__tagline">{next.data.tagline} →</span>
+  </a>
 </Base>

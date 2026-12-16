@@ -1,6 +1,6 @@
 ---
 name: AppFit
-tagline: Product analytics that show teams where users get stuck. I redesigned the dashboard and onboarding.
+tagline: Product analytics that shows where users drop off. I redesigned the dashboard and onboarding.
 order: 3
 relationship: Internal agency product (1 to 10 person startup)
 myRole: Product designer

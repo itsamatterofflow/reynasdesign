@@ -24,12 +24,15 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' || path.startsW
     <title>{title === 'Reyna Perez' ? title : `${title} · Reyna Perez`}</title>
     <meta name="description" content={description} />
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-head">
       <div class="wrap">
-        <a class="site-head__name" href={url('/')}>Reyna Perez</a>
+        <a class="site-head__name" href={url('/')}><span class="site-head__dot" aria-hidden="true"></span>Reyna Perez</a>
         <nav aria-label="Main">
           {nav.map((n) => (
             <a href={url(n.href)} aria-current={isCurrent(n.href) ? 'page' : undefined}>
@@ -46,8 +49,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' || path.startsW
       <div class="wrap">
         <span>Reyna Perez · DeLand, FL</span>
         <span>
-          <a href="https://www.linkedin.com/in/reynasdesign/">LinkedIn</a> ·
-          <a href="https://github.com/itsamatterofflow">GitHub</a>
+          <a href="https://www.linkedin.com/in/reynasdesign/">LinkedIn</a>{' · '}<a href="https://github.com/itsamatterofflow">GitHub</a>
         </span>
       </div>
     </footer>
