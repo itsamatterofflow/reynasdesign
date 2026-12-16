@@ -951,6 +951,9 @@ a.stop__title:hover {
 .grid .screen {
   margin: 0;
 }
+.prose .grid .screen {
+  width: auto; /* the wide .prose .screen rule is for screens on their own, not in a grid */
+}
 .grid--2 {
   grid-template-columns: repeat(2, 1fr);
 }

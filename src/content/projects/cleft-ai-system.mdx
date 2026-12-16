@@ -1,0 +1,47 @@
+---
+title: Amber design system
+headline: Apple's design language, warmed up, so a small team could ship fast without drifting.
+brand: cleft-ai
+type: Design System
+order: 2
+summary: Light and dark tokens named like Apple's, 12 components with every state, and an accessibility fix the Figma file needed.
+role: Lead product designer
+tools: [Figma, React, Claude Code]
+cover: /brands/cleft-ai/design-system/cover.jpg
+coverLabel: Amber design system page with the Ask bar and paragraph menu
+process: [Audit, Define, Design, Build, Adopt]
+builtOn: [cleft-ai-brand]
+links:
+  - label: Browse the design system
+    href: https://claude.ai/artifact/8nZJnRRFXpTazvxpbeGsyz
+---
+
+## Why Apple's patterns
+
+Amber had to feel at home on a Mac and an iPhone. Writers shouldn't have to learn a new set of controls just to write. So I named tokens the way Apple does (primary, secondary, tertiary) and used SF type, then tinted everything with the brand's parchment and amber.
+
+## Three principles
+
+<Grid cols={3}>
+  <div class="card"><h3>The manuscript is the loudest thing</h3><p>Chrome stays neutral and small.</p></div>
+  <div class="card"><h3>AI waits to be asked</h3><p>One bar, one menu, three verbs.</p></div>
+  <div class="card"><h3>Native first, warm second</h3><p>Apple patterns, Amber palette.</p></div>
+</Grid>
+
+## The contrast fix
+
+An audit found the secondary text color at 3.8:1, used for small labels. That fails WCAG AA. I added an AA-safe secondary color for anything under 18px and kept the original for icons and large text. The coded prototype passes axe in both themes.
+
+<Screen src="/brands/cleft-ai/design-system/color.jpg" label="Color page with contrast badges for each token" caption="Every swatch shows its contrast, worked out live." frame="browser" />
+
+## Components
+
+Button, tab item, Ask Amber bar, recording bar, section thumbnail, options menu, alert, notes panel, template chip, text field, stats and bottom sheet. Each one has docs, do and don't pairs and accessibility notes.
+
+<Screen src="/brands/cleft-ai/design-system/ask-docs.jpg" label="Docs page for the Ask Amber bar with variants and states" caption="Storybook-style docs with live props." frame="browser" />
+
+## Built in code
+
+I turned the Figma variables into CSS tokens and built the components in React. Every screen in the Amber prototype uses only system tokens.
+
+<Screen src="/brands/cleft-ai/design-system/components.jpg" label="Ask bar in light and dark, paragraph menu, recording bar and note cards" caption="One bar, three verbs." frame="none" />
