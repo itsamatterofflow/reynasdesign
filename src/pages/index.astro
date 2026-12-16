@@ -1,43 +1,189 @@
 ---
+// Home: the Thread. Pick a brand on the left, see its journey as stops on a red line.
+// 1 to 4 stops fill the row. 5 or more turn into a sliding track with arrows and a counter.
 import Base from '../layouts/Base.astro';
-import { getBrands, getProjects, brandHref } from '../lib/content';
+import Screen from '../components/Screen.astro';
+import { getBrands, getProjects, brandHref, projectHref } from '../lib/content';
 import { url } from '../lib/url';
 
 const brands = await getBrands();
 const projects = await getProjects();
-const byBrand = (id: string) => projects.filter((p) => p.data.brand === id);
+const stopsOf = (id: string) => projects.filter((p) => p.data.brand === id).sort((a, b) => a.data.order - b.data.order);
+const pad = (n: number) => String(n).padStart(2, '0');
+const total = pad(brands.length);
+const MAX_IN_ROW = 4;
 ---
 
 <Base title="Reyna Perez">
-  <div class="hero">
-    <p class="eyebrow">Product designer · Design systems · Front-end</p>
-    <h1>I take brands from a logo to a live product.</h1>
-    <p class="lede">
-      Each brand below is a full journey: the identity, the design system built from it, and the
-      products built on that system. Pick one and follow the thread.
-    </p>
+  <div class="t-hero">
+    <div class="t-hero__main">
+      <p class="t-kicker">Product designer · Design systems · Front-end</p>
+      <h1>I take brands from a logo to a <span class="t-red">live product.</span></h1>
+    </div>
+    <p class="t-hero__lede">Each brand is a full journey: identity, design system, and products. Pick one and follow the thread.</p>
   </div>
 
-  <section aria-labelledby="brands-title">
-    <h2 id="brands-title">Brands</h2>
-    <div class="brand-grid">
-      {brands.map((b) => {
-        const steps = byBrand(b.id);
+  <ul class="proof" aria-label="Highlights">
+    <li><strong>8+ years</strong> in UX/UI and product design</li>
+    <li><strong>Design system lead</strong> at Vitech and Yac</li>
+    <li><strong>50% faster</strong> UI builds with Vision</li>
+    <li><strong>200+ students</strong> taught UI/UX and front-end</li>
+  </ul>
+
+  <section class="thread" aria-labelledby="brands-title">
+    <div class="thread__list">
+      <h2 id="brands-title" class="t-label">Brands</h2>
+      <div role="tablist" aria-label="Brands" aria-orientation="vertical" data-tabs>
+        {brands.map((b, i) => {
+          const n = stopsOf(b.id).length;
+          return (
+            <button
+              type="button"
+              role="tab"
+              class="thread__pick"
+              id={`tab-${b.id}`}
+              aria-controls={`panel-${b.id}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              tabindex={i === 0 ? 0 : -1}
+            >
+              <span class="thread__dot" aria-hidden="true" />
+              <span class="thread__name">{b.data.name}</span>
+              <span class="thread__count">{n} {n === 1 ? 'stop' : 'stops'}</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+
+    <div class="thread__panels">
+      {brands.map((b, i) => {
+        const stops = stopsOf(b.id);
+        const many = stops.length > MAX_IN_ROW;
         return (
-          <a class="brand-card" href={url(brandHref(b.id))}>
-            <div class="brand-card__logo" aria-hidden="true">
-              {b.data.logo ? <img src={url(b.data.logo)} alt="" /> : b.data.name.charAt(0)}
+          <div class="thread__panel" role="tabpanel" id={`panel-${b.id}`} aria-labelledby={`tab-${b.id}`} data-panel>
+            <p class="t-label t-red">{pad(i + 1)} / {total}</p>
+            <h3 class="thread__title">{b.data.name}</h3>
+            <p class="thread__tagline">{b.data.tagline}</p>
+
+            <div class={many ? 'stops stops--many' : 'stops'} data-stops={many ? 'many' : 'few'}>
+              {many && (
+                <div class="stops__bar">
+                  <span class="stops__count" aria-live="polite">
+                    Stops <strong data-range>1–{MAX_IN_ROW}</strong> of {stops.length}
+                  </span>
+                  <span class="stops__arrows">
+                    <button type="button" class="stops__arrow" data-prev aria-label={`Previous ${b.data.name} stops`} disabled>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+                    </button>
+                    <button type="button" class="stops__arrow" data-next aria-label={`Next ${b.data.name} stops`}>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+                    </button>
+                  </span>
+                </div>
+              )}
+              <div class="stops__viewport">
+                <div class="stops__track" data-track tabindex={many ? 0 : undefined} aria-label={many ? `${b.data.name} stops, scroll sideways` : undefined}>
+                  <ol class="stops__list">
+                    {stops.map((p, k) => {
+                      const planned = p.data.status === 'planned';
+                      return (
+                        <li class={planned ? 'stop stop--planned' : 'stop'}>
+                          <span class="stop__dot" aria-hidden="true" />
+                          <Screen src={p.data.cover} label={p.data.coverLabel ?? `${p.data.title} preview`} ratio="4/3" frame="none" />
+                          <span class="stop__head">
+                            <span class="stop__num">{pad(k + 1)}</span>
+                            {planned ? <span class="stop__title">{p.data.title}</span> : <a class="stop__title" href={url(projectHref(p))}>{p.data.title}</a>}
+                          </span>
+                          <span class="stop__note">{p.data.summary}</span>
+                          <span class="stop__type">{planned ? 'Coming soon' : p.data.type}</span>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </div>
+                {many && <div class="stops__fade" aria-hidden="true" data-fade />}
+              </div>
             </div>
-            <h3>{b.data.name}</h3>
-            <p>{b.data.tagline}</p>
-            <div class="brand-card__steps">
-              {steps.map((p) => (
-                <span class={p.data.status === 'planned' ? 'tag tag--planned' : 'tag'}>{p.data.type}</span>
-              ))}
-            </div>
-          </a>
+
+            <a class="btn btn--solid thread__go" href={url(brandHref(b.id))}>Follow the {b.data.name} thread →</a>
+          </div>
         );
       })}
     </div>
   </section>
 </Base>
+
+<script>
+  // Tabs: without JS every panel shows, stacked. With JS, one panel at a time.
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-tabs] [role="tab"]'));
+  const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-panel]'));
+  function select(i: number, focus = false) {
+    tabs.forEach((t, k) => {
+      const on = k === i;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      panels[k].hidden = !on;
+    });
+    if (focus) tabs[i].focus();
+    const track = panels[i].querySelector<HTMLElement>('[data-track]');
+    if (track) {
+      track.scrollLeft = 0;
+      update(panels[i]);
+    }
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(i));
+    t.addEventListener('keydown', (e) => {
+      const keys: Record<string, number> = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+      if (e.key in keys) {
+        e.preventDefault();
+        select((i + keys[e.key] + tabs.length) % tabs.length, true);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        select(0, true);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        select(tabs.length - 1, true);
+      }
+    });
+  });
+
+  // Sliding track for brands with 5 or more stops.
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function metrics(track: HTMLElement) {
+    const first = track.querySelector<HTMLElement>('.stop');
+    const gap = 20;
+    const step = (first?.offsetWidth ?? 180) + gap;
+    return { step, visible: Math.max(1, Math.floor((track.clientWidth + gap) / step)) };
+  }
+  function update(panel: HTMLElement) {
+    const wrap = panel.querySelector<HTMLElement>('[data-stops="many"]');
+    if (!wrap) return;
+    const track = wrap.querySelector<HTMLElement>('[data-track]')!;
+    const total = wrap.querySelectorAll('.stop').length;
+    const { step, visible } = metrics(track);
+    const start = Math.round(track.scrollLeft / step);
+    const atStart = track.scrollLeft <= 2;
+    const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+    wrap.querySelector('[data-range]')!.textContent = `${start + 1}–${Math.min(total, start + visible)}`;
+    (wrap.querySelector('[data-prev]') as HTMLButtonElement).disabled = atStart;
+    (wrap.querySelector('[data-next]') as HTMLButtonElement).disabled = atEnd;
+    wrap.querySelector<HTMLElement>('[data-fade]')!.hidden = atEnd;
+  }
+  panels.forEach((panel) => {
+    const wrap = panel.querySelector<HTMLElement>('[data-stops="many"]');
+    if (!wrap) return;
+    const track = wrap.querySelector<HTMLElement>('[data-track]')!;
+    const slide = (dir: number) => {
+      const { step, visible } = metrics(track);
+      track.scrollBy({ left: dir * step * visible, behavior: calm.matches ? 'auto' : 'smooth' });
+    };
+    wrap.querySelector('[data-prev]')!.addEventListener('click', () => slide(-1));
+    wrap.querySelector('[data-next]')!.addEventListener('click', () => slide(1));
+    track.addEventListener('scroll', () => update(panel), { passive: true });
+    window.addEventListener('resize', () => update(panel));
+  });
+
+  document.documentElement.classList.add('js');
+  select(0);
+</script>

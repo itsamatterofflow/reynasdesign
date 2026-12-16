@@ -1,6 +1,6 @@
 ---
 name: PrismLabs
-tagline: 3D body scanning on a phone. I designed a scan flow other apps could plug in.
+tagline: 3D body scanning on a phone. I designed an embeddable scan flow for partner apps.
 order: 4
 relationship: Agency client
 myRole: UI/UX designer

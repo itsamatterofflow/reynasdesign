@@ -1,7 +1,7 @@
 ---
 name: Vitech
-tagline: Tools for engineers who design complex systems. I'm building the design language from the logo up.
-order: 2
+tagline: Model-based systems engineering (MBSE) software for enterprise engineers. I lead its design language, from the logo to the products.
+order: 1
 relationship: In-house
 years: 2024 to now
 myRole: UI/UX designer and developer, design systems lead
