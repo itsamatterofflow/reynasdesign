@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import { getBrands, getProjects, brandHref } from '../lib/content';
+import { url } from '../lib/url';
+
+const brands = await getBrands();
+const projects = await getProjects();
+const byBrand = (id: string) => projects.filter((p) => p.data.brand === id);
+---
+
+<Base title="Reyna Perez">
+  <div class="hero">
+    <p class="eyebrow">Product designer · Design systems · Front-end</p>
+    <h1>I take brands from a logo to a live product.</h1>
+    <p class="lede">
+      Each brand below is a full journey: the identity, the design system built from it, and the
+      products built on that system. Pick one and follow the thread.
+    </p>
+  </div>
+
+  <section aria-labelledby="brands-title">
+    <h2 id="brands-title">Brands</h2>
+    <div class="brand-grid">
+      {brands.map((b) => {
+        const steps = byBrand(b.id);
+        return (
+          <a class="brand-card" href={url(brandHref(b.id))}>
+            <div class="brand-card__logo" aria-hidden="true">
+              {b.data.logo ? <img src={url(b.data.logo)} alt="" /> : b.data.name.charAt(0)}
+            </div>
+            <h3>{b.data.name}</h3>
+            <p>{b.data.tagline}</p>
+            <div class="brand-card__steps">
+              {steps.map((p) => (
+                <span class={p.data.status === 'planned' ? 'tag tag--planned' : 'tag'}>{p.data.type}</span>
+              ))}
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+</Base>

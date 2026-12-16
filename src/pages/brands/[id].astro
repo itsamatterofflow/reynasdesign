@@ -1,0 +1,67 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Screen from '../../components/Screen.astro';
+import { getBrands, getBrandProjects, getProjects, projectHref } from '../../lib/content';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const brands = await getBrands();
+  return brands.map((brand) => ({ params: { id: brand.id }, props: { brand } }));
+}
+
+const { brand } = Astro.props;
+const { Content } = await render(brand);
+const steps = await getBrandProjects(brand.id);
+const all = await getProjects();
+const titleOf = (id: string) => all.find((p) => p.id === id)?.data.title ?? id;
+---
+
+<Base title={brand.data.name} description={brand.data.tagline}>
+  <p class="crumbs"><a href={url('/')}>Brands</a> / {brand.data.name}</p>
+  <div class="brand-head">
+    <div>
+      <p class="eyebrow">Brand</p>
+      <h1>{brand.data.name}</h1>
+      <p class="lede">{brand.data.tagline}</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Relationship</dt><dd>{brand.data.relationship}</dd></div>
+      {brand.data.years && <div><dt>Years</dt><dd>{brand.data.years}</dd></div>}
+      <div><dt>My role</dt><dd>{brand.data.myRole}</dd></div>
+    </dl>
+  </div>
+
+  <div class="prose"><Content /></div>
+
+  <section aria-labelledby="journey-title">
+    <h2 id="journey-title">The journey</h2>
+    <ol class="journey">
+      {steps.map((p, i) => {
+        const planned = p.data.status === 'planned';
+        const inner = (
+          <>
+            <div>
+              <div class="journey__meta">
+                <span class="tag">{p.data.type}</span>
+                {planned && <span class="tag tag--planned">Coming soon</span>}
+              </div>
+              <h3>{p.data.title}</h3>
+              <p>{p.data.summary}</p>
+              {p.data.builtOn.length > 0 && (
+                <p class="journey__built">Built on: {p.data.builtOn.map(titleOf).join(', ')}</p>
+              )}
+            </div>
+            <Screen src={p.data.cover} label={p.data.coverLabel ?? `${p.data.title} cover`} frame="none" />
+          </>
+        );
+        return (
+          <li class={planned ? 'is-planned' : ''}>
+            <span class="journey__dot" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            {planned ? <div class="journey__card">{inner}</div> : <a class="journey__card" href={url(projectHref(p))}>{inner}</a>}
+          </li>
+        );
+      })}
+    </ol>
+  </section>
+</Base>

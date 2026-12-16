@@ -1,0 +1,33 @@
+---
+// A screen or image. If the file is missing, shows a labeled placeholder instead of a broken image.
+// Usage in MDX: <Screen src="/brands/slink/landing/home.png" label="New landing page" caption="..." />
+import fs from 'node:fs';
+import path from 'node:path';
+import { url } from '../lib/url';
+
+interface Props {
+  src?: string;
+  label: string;
+  caption?: string;
+  ratio?: string; // used for placeholders, e.g. "16/10"
+  frame?: 'browser' | 'phone' | 'none';
+}
+const { src, label, caption, ratio = '16/10', frame = 'browser' } = Astro.props;
+const exists = src ? fs.existsSync(path.join(process.cwd(), 'public', src)) : false;
+---
+
+<figure class={`screen screen--${frame}`}>
+  {frame === 'browser' && (
+    <div class="screen__bar" aria-hidden="true">
+      <span /><span /><span />
+    </div>
+  )}
+  {exists ? (
+    <img src={url(src!)} alt={label} loading="lazy" decoding="async" />
+  ) : (
+    <div class="screen__placeholder" style={`aspect-ratio:${ratio}`} role="img" aria-label={`Placeholder: ${label}`}>
+      <span>{label}</span>
+    </div>
+  )}
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

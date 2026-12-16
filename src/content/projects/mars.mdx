@@ -1,0 +1,38 @@
+---
+title: 'Mars: an animated proposal'
+headline: We pitched Webflow by building the pitch in Webflow.
+brand: sweetrush
+type: Development
+order: 1
+summary: A one-page scroll story that brought flat-lay illustrations to life for Mars, Inc.
+role: Webflow developer
+timeline: 2 weeks
+team: 4 people, including a project manager and a designer
+tools: [Figma, Webflow]
+coverLabel: Mars proposal final animation
+process: [Layout, Grid, Content, Animate, Test]
+links:
+  - label: View the proposal
+    href: https://mars-proposal.webflow.io/
+---
+
+## The brief
+
+Sweetrush wanted to recommend Webflow to Mars, Inc. for onboarding courses. The fastest way to prove it was to build the proposal as a working site.
+
+## Keeping illustrations in place
+
+A responsive container keeps every illustration where the designer put it, even on a huge monitor. Each image sits in a 100 by 100px anchor, so pieces can spill across sections without breaking the layout.
+
+<Grid cols={2}>
+  <Screen label="Webflow wireframe" />
+  <Screen label="Final animation" />
+</Grid>
+
+## Animating the scroll
+
+The designer made the visual calls. I turned them into Webflow Interactions, organized into frames. Each frame is one screen tall, so 6.5 frames meant a 650vh section with sticky containers.
+
+## Testing
+
+I tested in the major browsers on Windows and Mac so it worked the same everywhere Mars might open it.

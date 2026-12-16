@@ -1,0 +1,75 @@
+---
+title: Create-a-Slink onboarding
+headline: From pasted link to live Slink in four short steps, with no dead ends.
+brand: slink
+type: Product
+order: 3
+summary: A sign-up flow that gives people their link first and asks for an account second.
+role: Product designer and front-end prototyper
+timeline: 3 weeks
+team: Me and a product manager
+tools: [Figma, React, Vite, Playwright]
+cover: /brands/slink/onboarding/01b.jpg
+coverLabel: Choosing a keyword in the Create-a-Slink flow
+process: [Map, Wireframe, Design, Build, Test]
+builtOn: [slink-brand]
+links:
+  - label: Try the flow
+    href: https://itsamatterofflow.github.io/slink-prototype/
+  - label: View code on GitHub
+    href: https://github.com/itsamatterofflow/slink-prototype
+---
+
+## The problem
+
+The old flow asked for an account before you saw any value. Testers pasted a link, hit a sign-up wall and left.
+
+## The idea
+
+Flip it. Let people pick their word and see their Slink first. Ask for an email only once they have something worth keeping. A "How to Slink" panel stays on the left the whole time, so nobody wonders where they are.
+
+## The flow
+
+### 1. Pick a word
+
+The URL you pasted on the homepage is already filled in. The button stays disabled until you type, and bad characters get flagged when you leave the field, not while you're typing.
+
+<Grid cols={2}>
+  <Screen src="/brands/slink/onboarding/01a.jpg" label="Step 1, empty" />
+  <Screen src="/brands/slink/onboarding/01b.jpg" label="Step 1, keyword typed" />
+</Grid>
+
+### 2. Handle "taken" without blame
+
+If the word is taken, the heading says so in plain words and the button changes to **Try again**. Screen readers hear the message too.
+
+<Grid cols={2}>
+  <Screen src="/brands/slink/onboarding/01c.jpg" label="Checking availability" />
+  <Screen src="/brands/slink/onboarding/02a.jpg" label="Keyword is taken" />
+</Grid>
+
+### 3. Be upfront about premium
+
+Short words cost more. Instead of surprising people at checkout, a dialog explains the price and asks them to confirm it with a checkbox. Going back is always the easy option.
+
+<Screen src="/brands/slink/onboarding/03.jpg" label="Premium Slink dialog" />
+
+### 4. Email, then account
+
+Free Slinks last 30 days, and the email step says so. The account step comes last, with password rules shown up front and a show/hide toggle.
+
+<Grid cols={3}>
+  <Screen src="/brands/slink/onboarding/04b.jpg" label="Email step" />
+  <Screen src="/brands/slink/onboarding/05b.jpg" label="Account step" />
+  <Screen src="/brands/slink/onboarding/06.jpg" label="Done" />
+</Grid>
+
+## Building it
+
+I built the flow in React from the Slink design system so we could test the real thing, not a click-through. Focus moves to each new heading, the dialog traps focus, the browser back button works, and it holds up on a 375px phone. I scripted the whole path in Playwright so every change gets clicked through automatically.
+
+<Screen src="/brands/slink/onboarding/mobile.jpg" label="Flow on mobile" frame="phone" />
+
+## Next
+
+The dashboard. Right now "Open dashboard" lands on a simple list of your Slinks. That's the next piece of the journey.

@@ -1,0 +1,87 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Screen from '../../components/Screen.astro';
+import Metrics from '../../components/Metrics.astro';
+import Quote from '../../components/Quote.astro';
+import Grid from '../../components/Grid.astro';
+import { getBrands, getProjects, getBrandProjects, projectHref, brandHref } from '../../lib/content';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const projects = (await getProjects()).filter((p) => p.data.status === 'published');
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+const brand = (await getBrands()).find((b) => b.id === d.brand)!;
+const siblings = (await getBrandProjects(d.brand)).filter((p) => p.data.status === 'published');
+const i = siblings.findIndex((p) => p.id === project.id);
+const prev = siblings[i - 1];
+const next = siblings[i + 1];
+---
+
+<Base title={d.title} description={d.summary}>
+  <p class="crumbs">
+    <a href={url('/')}>Brands</a> / <a href={url(brandHref(brand.id))}>{brand.data.name}</a> / {d.type}
+  </p>
+
+  <div class="project-head">
+    <p class="eyebrow">{brand.data.name} · {d.type}</p>
+    <h1>{d.title}</h1>
+    <p class="lede">{d.headline}</p>
+    {d.links.length > 0 && (
+      <p style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
+        {d.links.map((l, n) => (
+          <a class={n === 0 ? 'btn btn--solid' : 'btn'} href={url(l.href)}>
+            {l.label}
+          </a>
+        ))}
+      </p>
+    )}
+  </div>
+
+  <Screen src={d.cover} label={d.coverLabel ?? `${d.title} hero image`} ratio="16/9" />
+
+  <dl class="brief">
+    {d.role && <div><dt>Role</dt><dd>{d.role}</dd></div>}
+    {d.timeline && <div><dt>Timeline</dt><dd>{d.timeline}</dd></div>}
+    {d.team && <div><dt>Team</dt><dd>{d.team}</dd></div>}
+    {d.tools.length > 0 && <div><dt>Tools</dt><dd>{d.tools.join(', ')}</dd></div>}
+  </dl>
+
+  {d.process.length > 0 && (
+    <>
+      <p class="eyebrow">Process</p>
+      <ol class="process">{d.process.map((s) => <li>{s}</li>)}</ol>
+    </>
+  )}
+
+  {d.metrics.length > 0 && <Metrics items={d.metrics} />}
+
+  <article class="prose">
+    <Content components={{ Screen, Metrics, Quote, Grid }} />
+  </article>
+
+  <nav class="pager" aria-label={`More from ${brand.data.name}`}>
+    {prev && (
+      <a href={url(projectHref(prev))}>
+        <small>Previous in {brand.data.name}</small>
+        {prev.data.title}
+      </a>
+    )}
+    {next ? (
+      <a class="next" href={url(projectHref(next))}>
+        <small>Next in {brand.data.name}</small>
+        {next.data.title}
+      </a>
+    ) : (
+      <a class="next" href={url(brandHref(brand.id))}>
+        <small>Back to</small>
+        The {brand.data.name} journey
+      </a>
+    )}
+  </nav>
+</Base>

@@ -1,0 +1,16 @@
+---
+// Big-number row. Usage in MDX: <Metrics items={[{ value: '92%', label: 'first-try scans' }]} />
+interface Props {
+  items: { value: string; label: string }[];
+}
+const { items } = Astro.props;
+---
+
+<dl class="metrics">
+  {items.map((m) => (
+    <div>
+      <dt>{m.label}</dt>
+      <dd>{m.value}</dd>
+    </div>
+  ))}
+</dl>

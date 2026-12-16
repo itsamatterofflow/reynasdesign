@@ -1,0 +1,21 @@
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+export type Brand = CollectionEntry<'brands'>;
+export type Project = CollectionEntry<'projects'>;
+
+export async function getBrands() {
+  return (await getCollection('brands')).sort((a, b) => a.data.order - b.data.order);
+}
+
+export async function getProjects() {
+  return (await getCollection('projects')).sort((a, b) =>
+    a.data.brand === b.data.brand ? a.data.order - b.data.order : a.data.brand.localeCompare(b.data.brand),
+  );
+}
+
+export async function getBrandProjects(brand: string) {
+  return (await getProjects()).filter((p) => p.data.brand === brand);
+}
+
+export const projectHref = (p: Project) => `/work/${p.id}`;
+export const brandHref = (id: string) => `/brands/${id}`;

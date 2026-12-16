@@ -1,0 +1,9 @@
+---
+// Lay screens or cards side by side. Usage: <Grid cols={2}> ... </Grid>
+interface Props {
+  cols?: 2 | 3 | 4;
+}
+const { cols = 2 } = Astro.props;
+---
+
+<div class={`grid grid--${cols}`}><slot /></div>

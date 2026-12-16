@@ -1,0 +1,12 @@
+---
+// A user or stakeholder quote. Usage: <Quote who="Social media manager">I didn't know...</Quote>
+interface Props {
+  who: string;
+}
+const { who } = Astro.props;
+---
+
+<blockquote class="quote">
+  <p><slot /></p>
+  <cite>{who}</cite>
+</blockquote>

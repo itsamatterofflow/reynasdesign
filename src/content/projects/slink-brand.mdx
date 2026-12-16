@@ -1,0 +1,49 @@
+---
+title: Brand and design system
+headline: A playful identity that still feels trustworthy enough to hold your links.
+brand: slink
+type: Design System
+order: 1
+summary: The colors, type, shapes and components everything else in Slink is built from.
+role: Brand and design system designer
+timeline: 2 weeks (inside the 6 week project)
+team: Me, a product manager, a developer
+tools: [Figma, FigJam]
+cover: /brands/slink/design-system/cover.jpg
+coverLabel: Slink component gallery
+process: [Mood board, Palette, Type, Components, Document]
+links:
+  - label: See the live components
+    href: https://itsamatterofflow.github.io/slink-prototype/components
+---
+
+## Why start here
+
+The old Slink site had decent bones but no system. Colors changed from section to section, spacing was cramped, and every button looked a little different. Before redesigning a single page, I wanted one set of decisions we could reuse everywhere.
+
+## Palette
+
+Link tools tend to look like banks: navy, gray, done. Slink's users are social media managers and small shops, so I pushed for something friendlier. Deep navy and purple carry the text and trust. Sky blue is the one color that means "click me." Yellow, pink and lavender are for sections and illustrations only, never for actions.
+
+<Grid cols={4}>
+  <div class="card"><h3>Navy #221952</h3><p>Body text and dark sections.</p></div>
+  <div class="card"><h3>Purple #421E8D</h3><p>Headings.</p></div>
+  <div class="card"><h3>Sky #82D6FF</h3><p>Primary buttons only.</p></div>
+  <div class="card"><h3>Yellow #FFC900</h3><p>Section color and tertiary buttons.</p></div>
+</Grid>
+
+I checked every text pairing against WCAG AA. One label gray failed, so I darkened it until it passed 4.5:1.
+
+## Type and shape
+
+A rounded geometric display face for big, friendly headlines, and a humanist sans for everything you actually read. Buttons are pills. Inputs get an 8px radius. Sections get huge rounded corners, so the page feels soft as you scroll.
+
+## Components
+
+Buttons (primary, secondary, tertiary, disabled, loading), text fields with focus, error and password states, pills, an accordion, a dialog, and a few brand pieces: the "slinky" squiggle divider, starburst badges and the ~Slink. wordmark.
+
+<Screen src="/brands/slink/design-system/components.jpg" label="Component gallery from the React prototype" caption="The component gallery in the coded prototype. Every state from Figma has a matching coded state." />
+
+## What it made possible
+
+The landing page and the sign-up flow came together fast because nothing had to be invented twice. When the developer asked "what does an error look like?" the answer was already in the file.

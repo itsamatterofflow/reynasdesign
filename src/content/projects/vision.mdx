@@ -1,0 +1,65 @@
+---
+title: 'Vision: a design system for engineers'
+headline: One set of decisions, made once, for three products that used to disagree.
+brand: vitech
+type: Design System
+order: 3
+summary: Tokens, components and Storybook docs that replaced 2014-era Microsoft templates.
+role: Design systems designer and developer
+timeline: 12 weeks
+team: 5 people, with product management and product owners
+tools: [Figma, Storybook, Fluent UI, Claude Code]
+coverLabel: Vision Storybook overview (made-up data)
+process: [Audit, Define, Design, Build, Adopt, Evolve]
+builtOn: [vitech-logo]
+metrics:
+  - value: '40%'
+    label: more positive UX feedback
+  - value: '50%'
+    label: faster UI builds
+  - value: '1'
+    label: source of truth for UI
+---
+
+## Why
+
+Vitech had one legacy product and two new ones on the way. All of them leaned on Microsoft templates that hadn't been redesigned since 2014. Every ticket reopened the same questions: what does this button look like, where does it go, what happens when it's disabled?
+
+## Audit
+
+I compared our product against current Microsoft UI to sort out which old patterns users actually relied on and which ones just wasted their time.
+
+<Screen label="UI audit board comparing legacy screens to current patterns (made-up data)" />
+
+## Listening to the people who'd use it
+
+<Quote who="Product">I want a clean, consistent interface.</Quote>
+<Quote who="Engineering">Decide how a component works, looks and where it goes, every time.</Quote>
+<Quote who="Leadership">I like the consistency of modern enterprise products.</Quote>
+
+The theme was clear. Make the decision once, so nobody has to make it again per ticket.
+
+## Tokens
+
+Color, type, spacing and elevation, all built on accessibility rules first. Color names follow Google Material's scheme so developers could guess a token's name without looking it up.
+
+<Grid cols={2}>
+  <Screen label="Color tokens" />
+  <Screen label="Type scale" />
+</Grid>
+
+## States
+
+Every component got its interaction, validation, edge-case and availability states defined before it was built. Engineers stopped guessing.
+
+<Screen label="Component state matrix (made-up data)" />
+
+## Build
+
+I turned the Figma components into Fluent UI components with Storybook docs, and wrote reusable Claude Code skills so new components come out the same way every time.
+
+<Screen label="Storybook component page (made-up data)" />
+
+## Adoption and what's next
+
+I follow up with each team after rollout. Next up: governance, versioning, MBSE-specific components, and the dark theme our users keep asking for.
