@@ -1,0 +1,43 @@
+---
+// A small one-row key: what colors, box outlines and lines mean. Keep labels to a word or two.
+// Groups are shown in one row with a little extra space between them. Notes are not shown.
+// Usage in MDX:
+// <Legend groups={[
+//   { title: 'Colors', items: [{ label: 'Links', note: 'One card per Slink', color: '#82D6FF', shape: 'bar' }] },
+//   { title: 'Boxes', items: [{ label: 'Dialog', note: 'A pop-up over the page', border: 'dashed' }] },
+//   { title: 'Lines', items: [{ label: 'Dark line', note: 'Splits into areas', shape: 'line' }] },
+// ]} />
+// shape: box (default), pill, bar (a color strip, like the top of a card) or line.
+// border: solid (default), dashed, heavy (thick with a shadow) or soft (light gray). color: the fill.
+interface Item {
+  label: string;
+  note?: string;
+  color?: string;
+  shape?: 'box' | 'pill' | 'bar' | 'line';
+  border?: 'solid' | 'dashed' | 'heavy' | 'soft';
+}
+interface Group {
+  title: string;
+  items: Item[];
+}
+interface Props {
+  groups: Group[];
+  label?: string;
+}
+const { groups, label = 'Key' } = Astro.props;
+---
+
+<ul class="legend" aria-label={label}>
+  {groups.flatMap((g, gi) =>
+    g.items.map((i, ii) => (
+      <li class:list={{ 'legend__gap': gi > 0 && ii === 0 }}>
+        <span
+          class={`legend__swatch legend__swatch--${i.shape ?? 'box'} legend__swatch--${i.border ?? 'solid'}`}
+          style={i.color ? `--sw:${i.color}` : undefined}
+          aria-hidden="true"
+        />
+        {i.label}
+      </li>
+    ))
+  )}
+</ul>

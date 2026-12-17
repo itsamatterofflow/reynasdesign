@@ -1,0 +1,46 @@
+---
+// A typography scale: one row per style with its name, specs and a live sample.
+// Usage in MDX:
+// <TypeScale fontsHref="https://fonts.googleapis.com/css2?family=..." styles={[
+//   { name: 'Header 1', family: 'Mulish', size: 84, weight: 700, lineHeight: 1.1, sample: '...' },
+// ]} />
+// Big sizes shrink on small screens so a row never overflows.
+interface Style {
+  name: string;
+  family: string;
+  size: number; // px in the design file
+  weight: number;
+  lineHeight?: number | string;
+  sample: string;
+  upper?: boolean;
+  use?: string;
+}
+interface Props {
+  styles: Style[];
+  fontsHref?: string; // stylesheet that loads the fonts used in the samples
+}
+const { styles, fontsHref } = Astro.props;
+const lh = (s: Style) => (s.lineHeight ? `${s.lineHeight}${typeof s.lineHeight === 'number' && s.lineHeight > 4 ? 'px' : ''}` : 'normal');
+---
+
+{fontsHref && <link rel="stylesheet" href={fontsHref} />}
+<div class="typescale">
+  {styles.map((s) => (
+    <div class="typescale__row">
+      <div class="typescale__meta">
+        <p class="typescale__name">{s.name}</p>
+        <p class="typescale__spec">
+          {s.family} · {s.weight} · {s.size}px{s.lineHeight ? ` / ${s.lineHeight}` : ''}
+          {s.upper ? ' · caps' : ''}
+        </p>
+        {s.use && <p class="typescale__use">{s.use}</p>}
+      </div>
+      <p
+        class="typescale__sample"
+        style={`font-family:'${s.family}',system-ui,sans-serif;font-weight:${s.weight};font-size:min(${s.size}px, ${(s.size / 13).toFixed(2)}vw + 12px);line-height:${lh(s)};${s.upper ? 'text-transform:uppercase;letter-spacing:.04em;' : ''}`}
+      >
+        {s.sample}
+      </p>
+    </div>
+  ))}
+</div>

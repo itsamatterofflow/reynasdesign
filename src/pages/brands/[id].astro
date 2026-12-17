@@ -78,7 +78,7 @@ const d = brand.data;
           {p.data.summary !== p.data.headline && <p class="vstop__summary">{p.data.summary}</p>}
           {p.data.builtOn.length > 0 && <p class="vstop__built">Built on: {p.data.builtOn.map(titleOf).join(', ')}</p>}
           {p.data.metrics.length > 0 && <Metrics items={p.data.metrics} />}
-          <Screen src={p.data.cover} label={p.data.coverLabel ?? `${p.data.title} cover`} ratio="16/10" crop frame={planned ? 'none' : 'browser'} />
+          <Screen src={p.data.cover} label={p.data.coverLabel ?? `${p.data.title} cover`} ratio="16/10" crop frame={planned ? 'none' : (p.data.coverFrame ?? 'browser')} />
           {!planned && (
             <a class="btn btn--solid" href={url(projectHref(p))}>
               Read the case study →

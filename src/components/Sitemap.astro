@@ -1,0 +1,69 @@
+---
+// A sitemap: one root, then branches of nodes. Each node can be marked as the kind of screen it is.
+// Usage in MDX:
+// <Sitemap root="Dashboard" rootNote="/dashboard" branches={[
+//   { name: 'Links', note: 'One card per Slink', color: '#82D6FF', items: [
+//     { label: 'Edit destination', kind: 'inline', note: 'Form opens in the card' },
+//   ] },
+// ]} />
+// kind: 'section' (part of the page, the default), 'inline' (opens in place), 'dialog', 'page' (its own screen)
+interface Item {
+  label: string;
+  note?: string;
+  kind?: 'section' | 'inline' | 'dialog' | 'page';
+}
+interface Branch {
+  name: string;
+  note?: string;
+  color?: string;
+  items: Item[];
+}
+interface Props {
+  root: string;
+  rootNote?: string;
+  branches: Branch[];
+  caption?: string;
+}
+import Legend from './Legend.astro';
+const { root, rootNote, branches, caption } = Astro.props;
+const KINDS = { section: 'Section', inline: 'Inline', dialog: 'Dialog', page: 'Page' } as const;
+const used = new Set(branches.flatMap((b) => b.items.map((i) => i.kind ?? 'section')));
+const BOXES = [
+  { kind: 'section', label: 'On the page' },
+  { kind: 'inline', label: 'Opens in place', color: 'var(--paper)' },
+  { kind: 'dialog', label: 'Pop-up', border: 'dashed' },
+  { kind: 'page', label: 'New page', border: 'heavy' },
+] as const;
+const groups = [
+  { title: 'Colors', items: branches.filter((b) => b.color).map((b) => ({ label: b.name, color: b.color, shape: 'bar' as const })) },
+  { title: 'Boxes', items: BOXES.filter((k) => used.has(k.kind)).map(({ kind, ...k }) => k) },
+].filter((g) => g.items.length);
+---
+
+<figure class="sitemap">
+  <div class="sitemap__root">
+    <strong>{root}</strong>
+    {rootNote && <span>{rootNote}</span>}
+  </div>
+  <ol class="sitemap__branches" style={`--n:${branches.length}`}>
+    {branches.map((b) => (
+      <li class="sitemap__branch" style={b.color ? `--c:${b.color}` : undefined}>
+        <h3 class="sitemap__name">
+          {b.name}
+          {b.note && <span>{b.note}</span>}
+        </h3>
+        <ul>
+          {b.items.map((i) => (
+            <li class={`sitemap__node sitemap__node--${i.kind ?? 'section'}`}>
+              <span class="sitemap__label">{i.label}</span>
+              {i.note && <span class="sitemap__note">{i.note}</span>}
+              <span class="sitemap__kind">{KINDS[i.kind ?? 'section']}</span>
+            </li>
+          ))}
+        </ul>
+      </li>
+    ))}
+  </ol>
+  <Legend groups={groups} label={`Key for the ${root} sitemap`} />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

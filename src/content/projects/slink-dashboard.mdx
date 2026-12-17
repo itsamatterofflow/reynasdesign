@@ -4,8 +4,151 @@ headline: Where people manage their Slinks and see who clicked.
 brand: slink
 type: Product
 order: 4
-status: planned
 summary: The home base after sign-up. Links, subslinks, renewals and analytics in one view.
-coverLabel: Slink dashboard (in design)
+tools: [React, Vite, Playwright]
+cover: /brands/slink/dashboard/overview.jpg
+coverLabel: Slink dashboard with totals for active Slinks, clicks and subslinks, a yellow renewal banner, and the first Slink card
+process: [Wireframe, Design, Build, Test]
 builtOn: [slink-brand, slink-onboarding]
+links:
+  - label: Try the dashboard
+    href: https://itsamatterofflow.github.io/slink-prototype/dashboard
 ---
+
+## The goal
+
+Once someone claims a Slink, they need a place to keep it alive. I wanted four things from the dashboard:
+
+<Grid cols={2}>
+  <div class="card"><h3>See status at a glance</h3><p>Is each Slink free, paid, about to expire or already expired?</p></div>
+  <div class="card"><h3>Add new Slinks fast</h3><p>Claiming another one should be one click from anywhere.</p></div>
+  <div class="card"><h3>Add subslinks</h3><p>One Slink, many destinations, like slink.com/cafe:menu.</p></div>
+  <div class="card"><h3>Pure transparency pricing</h3><p>Every price shows up before you click. No surprises at checkout.</p></div>
+</Grid>
+
+## Features as user stories
+
+I turned the goals into features, and wrote each one as a user story for one of the two personas from the brand work: Jordan, who manages links for a few local brands, and Maya, who owns a chocolate shop and pays for her Slink. Each story ends with "done when," so everyone agrees on what finished means.
+
+<Legend label="Story colors" groups={[{ title: 'Colors', items: [
+  { label: 'Links', color: '#82D6FF', shape: 'bar' },
+  { label: 'Subslinks', color: '#AE62FF', shape: 'bar' },
+  { label: 'Renewals', color: '#FFC900', shape: 'bar' },
+  { label: 'Analytics', color: '#FF73DE', shape: 'bar' },
+]}]} />
+
+<Grid cols={2}>
+  <UserStory title="Claim another Slink" area="Links" color="#82D6FF"
+    who="Jordan, a social media manager" want="claim a new Slink right from the dashboard" so="I can set one up for each brand I manage without starting over"
+    done={['A "Claim a new Slink" button sits in the top bar on every visit', 'It starts with the link, then the word', 'The new Slink shows up first in the list']} />
+  <UserStory title="Change where a Slink points" area="Links" color="#82D6FF"
+    who="Jordan, a social media manager" want="change where a Slink goes" so="the same link in a bio works for every new campaign"
+    done={['"Edit destination" opens a form inside the card', 'A bad web address shows an error before it saves', 'Esc or Cancel closes it with nothing changed']} />
+  <UserStory title="Share a link fast" area="Links" color="#82D6FF"
+    who="Jordan, a social media manager" want="copy a Slink in one click" so="I can paste it into a post in seconds"
+    done={['Every card has a "Copy link" button', 'A message confirms it was copied']} />
+  <UserStory title="Point one word to many pages" area="Subslinks" color="#AE62FF"
+    who="Maya, a shop owner" want="add subslinks like slink.com/cocoa-roastery:menu" so="my flyers and radio ads can send people to the menu or classes with one word"
+    done={['"Add subslink" asks for a word and where it goes', 'It shows the full subslink as I type', 'A counter shows how many I\'ve used, like 1 of 2']} />
+  <UserStory title="Get more subslinks" area="Subslinks" color="#AE62FF"
+    who="Maya, a shop owner" want="add more subslinks when I run out" so="I don't have to buy a second Slink"
+    done={['When all are used, it offers 3 more', 'The price, $5.99 a year, is on the button']} />
+  <UserStory title="Know before a link stops working" area="Renewals" color="#FFC900"
+    who="Maya, a shop owner" want="see when each Slink expires or renews" so="customers never land on a dead link"
+    done={['Each card has a status, like "Free · 3 days left"', 'A banner at the top names the Slink closest to expiring', 'Expired Slinks look different from active ones']} />
+  <UserStory title="See the price before I pay" area="Renewals" color="#FFC900"
+    who="Maya, a shop owner" want="see the full price before I confirm" so="no fees show up at checkout"
+    done={['The price is on the "Keep it" button', 'The dialog repeats the price and says it renews yearly', 'Nothing happens until I click "Pay $99/year"']} />
+  <UserStory title="See which posts get clicks" area="Analytics" color="#FF73DE"
+    who="Jordan, a social media manager" want="see clicks for each Slink" so="I know which posts and brands are working"
+    done={['Totals for all Slinks sit at the top', 'Each card shows clicks in the last 30 days and a 14 day chart', 'A Slink with no clicks gets a tip to share it']} />
+</Grid>
+
+## Sitemap
+
+Everything lives on one page, so nobody has to hunt for a setting. Each Slink is a card, and links, subslinks, renewals and clicks all live inside it. The only thing that leaves the dashboard is claiming a new Slink.
+
+<Sitemap
+  root="Dashboard"
+  rootNote="/dashboard"
+  caption="The four areas match the user stories above."
+  branches={[
+    { name: 'Links', note: 'One card per Slink', color: '#82D6FF', items: [
+      { label: 'Slink card', note: 'slink.com/word and where it points' },
+      { label: 'Copy link', note: 'A message confirms the copy' },
+      { label: 'Edit destination', note: 'Form opens in the card', kind: 'inline' },
+      { label: 'Delete', note: 'Says what you lose first', kind: 'dialog' },
+      { label: 'Claim a new Slink', note: 'From the top bar: link, then word', kind: 'page' },
+      { label: 'Empty state', note: 'Shows before the first Slink' },
+    ]},
+    { name: 'Subslinks', note: 'Inside each card', color: '#AE62FF', items: [
+      { label: 'Subslink list', note: 'Shows how many are used, 2 included' },
+      { label: 'Add subslink', note: 'A word and where it goes', kind: 'inline' },
+      { label: 'Copy or remove', note: 'On each subslink' },
+      { label: 'Add 3 more', note: 'Shows when full, $5.99/year' },
+    ]},
+    { name: 'Renewals', note: 'Status on every card', color: '#FFC900', items: [
+      { label: 'Status badge', note: 'Free with days left, $99/yr, Premium or Expired' },
+      { label: 'Dates', note: 'Created, then Expires or Renews' },
+      { label: 'Renewal banner', note: 'Top of the page, for the Slink closest to expiring' },
+      { label: 'Keep it or Renew', note: 'Confirms $99/year before paying', kind: 'dialog' },
+    ]},
+    { name: 'Analytics', note: 'Totals up top, details per card', color: '#FF73DE', items: [
+      { label: 'Totals', note: 'Active Slinks, clicks in 30 days, subslinks' },
+      { label: 'Clicks per Slink', note: 'Last 30 days' },
+      { label: '14 day chart', note: 'Clicks per day' },
+      { label: 'No clicks yet', note: 'A tip to share it' },
+    ]},
+  ]}
+/>
+
+## Layout options
+
+I sketched three layouts in black and gray before adding any color, so the choice was about structure, not style.
+
+<Grid cols={3}>
+  <Screen src="/brands/slink/dashboard/layout-cards.jpg" label="Wireframe option 1: totals on top, a renewal banner, then one stacked card per Slink with its status, clicks, actions and subslinks" caption="Option 1, stacked cards: everything about one Slink sits in one card." frame="browser" />
+  <Screen src="/brands/slink/dashboard/layout-table.jpg" label="Wireframe option 2: a table with one row per Slink and columns for destination, status, clicks, subslinks, renewal date and an action" caption="Option 2, table: easy to scan, but subslinks and charts don't fit in a row." frame="browser" />
+  <Screen src="/brands/slink/dashboard/layout-split.jpg" label="Wireframe option 3: a list of Slinks on the left and the selected Slink's details on the right" caption="Option 3, list and detail: roomy, but you only see one Slink's status at a time." frame="browser" />
+</Grid>
+
+I went with stacked cards. Each card keeps a Slink's status, price, clicks and subslinks together, and you can still scroll past all of them in seconds.
+
+## Status at a glance
+
+Three totals sit at the top: active Slinks, clicks in the last 30 days, and subslinks. Each card gets a badge with its status, like "Free · 3 days left," "$99/yr," "Premium · $999/yr" or "Expired." Expired Slinks fade out so the live ones stand out.
+
+<Screen src="/brands/slink/dashboard/overview.jpg" label="Dashboard top: three totals, a yellow banner about an expired Slink with a Renew button, and the first Slink card with a Free, 3 days left badge" caption="The top of the dashboard: totals first, then anything that needs attention." frame="browser" />
+
+<Screen src="/brands/slink/dashboard/all-slinks.jpg" label="The full dashboard with four Slink cards: free with 3 days left, expired, premium, and paid yearly" caption="All four statuses on one page. Scroll inside the window to see every card." frame="browser" ratio="16/10" scroll />
+
+## Adding new Slinks
+
+"Claim a new Slink" stays in the top bar on every screen. It opens the same short flow people used to sign up, minus the account steps.
+
+<Grid cols={2}>
+  <Screen src="/brands/slink/dashboard/new-slink.jpg" label="New Slink page asking What link would you like to turn into a Slink, with a URL field and a Continue button" caption="A new Slink starts with one question: what link do you want to shorten?" frame="browser" />
+  <Screen src="/brands/slink/dashboard/empty.jpg" label="Empty dashboard that says You don't have any Slinks yet, with a Claim your Slink button" caption="With no Slinks yet, the page has one job: get you to claim one." frame="browser" />
+</Grid>
+
+## Subslinks
+
+Every Slink comes with two subslinks, so slink.com/cocoa-roastery can also point to :shop and :classes. The counter shows how many you've used. When you run out, the next step and its price are right there.
+
+<Screen src="/brands/slink/dashboard/subslinks.jpg" label="A Slink card with two subslinks, shop and classes, a 2 of 2 used counter, and a link to add 3 more for $5.99 a year" caption="All subslinks used, and the price for more is in plain sight." frame="browser" />
+
+## Pricing you can see
+
+Prices live on the buttons, not behind them. A free Slink says "Keep it · $99/yr." An expired one says "Renew · $99/yr." The banner says the same thing in a sentence, plus what happens if you wait: someone else can claim the word.
+
+<Screen src="/brands/slink/dashboard/status-pricing.jpg" label="A yellow banner about an expired Slink with the renewal price, a free Slink card with a Keep it for $99 a year button, and an expired Slink card with a Renew for $99 a year button" caption="Every action that costs money shows the price before you click." frame="browser" />
+
+## Mobile
+
+On a phone, the totals stack and each card keeps its badge right under the Slink name.
+
+<Screen src="/brands/slink/dashboard/mobile.jpg" label="Dashboard on a phone: stacked totals, the renewal banner and Slink cards" caption="Scroll inside the phone to see the whole dashboard." frame="phone" ratio="390/844" scroll />
+
+## Testing
+
+People found fewer steps easier to get through. A simpler Slink system made buying easier. And they appreciated seeing the premium price up front, before they committed.

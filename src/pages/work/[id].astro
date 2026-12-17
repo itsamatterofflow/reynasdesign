@@ -5,6 +5,16 @@ import Screen from '../../components/Screen.astro';
 import Metrics from '../../components/Metrics.astro';
 import Quote from '../../components/Quote.astro';
 import Grid from '../../components/Grid.astro';
+import Palette from '../../components/Palette.astro';
+import Persona from '../../components/Persona.astro';
+import Playground from '../../components/Playground.astro';
+import TypeScale from '../../components/TypeScale.astro';
+import ArtCard from '../../components/ArtCard.astro';
+import Sitemap from '../../components/Sitemap.astro';
+import UserStory from '../../components/UserStory.astro';
+import Slideshow from '../../components/Slideshow.astro';
+import Legend from '../../components/Legend.astro';
+import UserFlow from '../../components/UserFlow.astro';
 import { getBrands, getProjects, getBrandProjects, projectHref, brandHref } from '../../lib/content';
 import { url } from '../../lib/url';
 
@@ -43,7 +53,7 @@ const next = siblings[i + 1];
     )}
   </div>
 
-  <Screen src={d.cover} label={d.coverLabel ?? `${d.title} hero image`} ratio="16/9" />
+  <Screen src={d.cover} label={d.coverLabel ?? `${d.title} hero image`} ratio="16/9" frame={d.coverFrame ?? 'browser'} />
 
   <dl class="brief">
     {d.role && <div><dt>Role</dt><dd>{d.role}</dd></div>}
@@ -62,7 +72,7 @@ const next = siblings[i + 1];
   {d.metrics.length > 0 && <Metrics items={d.metrics} />}
 
   <article class="prose">
-    <Content components={{ Screen, Metrics, Quote, Grid }} />
+    <Content components={{ Screen, Metrics, Quote, Grid, Palette, Persona, Playground, TypeScale, ArtCard, Sitemap, UserStory, UserFlow, Legend, Slideshow }} />
   </article>
 
   <nav class="pager" aria-label={`More from ${brand.data.name}`}>

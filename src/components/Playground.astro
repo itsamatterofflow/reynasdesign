@@ -1,0 +1,20 @@
+---
+// Shows a component playground page in a frame. Desktop only: on small screens it is hidden,
+// and the case study's component list below it does the job.
+// Usage in MDX: <Playground src="/playground/slink" title="Slink component playground" />
+import { url } from '../lib/url';
+
+interface Props {
+  src: string;
+  title: string;
+  height?: number;
+}
+const { src, title, height = 640 } = Astro.props;
+---
+
+<figure class="playground">
+  <iframe src={url(src)} title={title} loading="lazy" style={`height:${height}px`}></iframe>
+  <figcaption>
+    Try it: pick a component, change its properties, and copy the code. <a href={url(src)} target="_blank" rel="noopener">Open full screen</a>
+  </figcaption>
+</figure>

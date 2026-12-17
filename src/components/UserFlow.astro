@@ -1,0 +1,53 @@
+---
+// A user flow drawn as a row of steps with arrows. tone="old" is gray (the before), tone="new" uses
+// the brand colors. Usage in MDX:
+// <UserFlow title="Before" tone="old" steps={[
+//   { label: 'Home page', kind: 'start' },
+//   { label: 'Word available?', kind: 'decision', note: 'Try for free, Add to cart or Cancel', flag: 'A cart for one link' },
+//   { label: 'Done', kind: 'end' },
+// ]} />
+// kind: start | step | decision | dialog | end. note: small detail. flag: a problem (old) or a win (new).
+interface Step {
+  label: string;
+  kind?: 'start' | 'step' | 'decision' | 'dialog' | 'end';
+  note?: string;
+  flag?: string;
+}
+interface Props {
+  title: string;
+  tone?: 'old' | 'new';
+  summary?: string;
+  steps: Step[];
+}
+import Legend from './Legend.astro';
+const { title, tone = 'new', summary, steps } = Astro.props;
+const used = new Set(steps.map((s) => s.kind ?? 'step'));
+const old = tone === 'old';
+const SHAPES = [
+  { kind: 'start', label: 'Start', shape: 'pill', color: old ? '#f7f6f3' : '#82D6FF' },
+  { kind: 'step', label: 'Screen', color: old ? '#f7f6f3' : '#fff' },
+  { kind: 'decision', label: 'Choice', border: old ? 'dashed' : 'solid', color: old ? '#f7f6f3' : '#FFC900' },
+  { kind: 'dialog', label: 'Pop-up', border: 'dashed', color: old ? '#f7f6f3' : '#e9d7ff' },
+  { kind: 'end', label: 'End', shape: 'pill', color: old ? '#f7f6f3' : '#FF73DE' },
+] as const;
+const groups = [{ title: 'Boxes', items: SHAPES.filter((k) => used.has(k.kind)).map(({ kind, ...k }) => k) }];
+---
+
+<figure class={`uflow uflow--${tone}`}>
+  <figcaption class="uflow__head">
+    <strong>{title}</strong>
+    {summary && <span>{summary}</span>}
+  </figcaption>
+  <ol class="uflow__steps">
+    {steps.map((s) => (
+      <li class={`uflow__step uflow__step--${s.kind ?? 'step'}`}>
+        <span class="uflow__box">
+          <span class="uflow__label">{s.label}</span>
+          {s.note && <span class="uflow__note">{s.note}</span>}
+        </span>
+        {s.flag && <span class="uflow__flag">{s.flag}</span>}
+      </li>
+    ))}
+  </ol>
+  <Legend groups={groups} label={`Key for the ${title} flow`} />
+</figure>

@@ -1,0 +1,219 @@
+/* Layout for the Slink component playground. Uses the Slink tokens from ./styles/tokens.css. */
+html,
+body {
+  height: 100%;
+}
+body {
+  background: var(--color-white);
+}
+.pg {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) 260px;
+  height: 100vh;
+  font-size: 15px;
+  color: var(--color-navy);
+}
+.pg__nav,
+.pg__props {
+  overflow-y: auto;
+  padding: 20px 16px;
+  background: var(--color-bg);
+}
+.pg__nav {
+  border-right: 1px solid var(--color-border);
+}
+.pg__props {
+  border-left: 1px solid var(--color-border);
+}
+.pg__group + .pg__group {
+  margin-top: 18px;
+}
+.pg__group-name {
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-bottom: 6px;
+}
+.pg ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pg__item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: none;
+  padding: 7px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.pg__item:hover {
+  background: var(--color-white);
+}
+.pg__item.is-active {
+  background: var(--color-navy);
+  color: var(--color-white);
+}
+
+.pg__main {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-width: 0;
+}
+.pg__head {
+  padding: 20px 28px 0;
+}
+.pg__head h1 {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--color-purple-deep);
+}
+.pg__head p {
+  margin-top: 4px;
+  color: var(--color-muted);
+}
+.pg__stage {
+  display: grid;
+  place-items: center;
+  margin: 16px 28px;
+  padding: 32px;
+  border-radius: var(--radius-card);
+  background:
+    radial-gradient(circle, var(--color-border) 1px, transparent 1px) 0 0 / 18px 18px,
+    var(--color-bg);
+  overflow: auto;
+}
+.pg-stack {
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+}
+.pg-dialog {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+.pg-dialog h2 {
+  color: var(--color-purple-deep);
+}
+
+.pg__code {
+  margin: 0 28px 20px;
+  border-radius: 14px;
+  background: var(--color-navy);
+  color: var(--color-white);
+  overflow: hidden;
+}
+.pg__code-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px 8px 16px;
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background: rgba(255, 255, 255, 0.08);
+}
+.pg__code-bar button {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: none;
+  color: var(--color-white);
+  border-radius: var(--radius-pill);
+  padding: 4px 12px;
+  cursor: pointer;
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 700;
+}
+.pg__code pre {
+  margin: 0;
+  padding: 14px 16px;
+  max-height: 170px;
+  overflow: auto;
+  font: 13px/1.5 ui-monospace, 'SF Mono', Menlo, monospace;
+  white-space: pre-wrap;
+}
+
+.pg__props-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+.pg__reset {
+  border: 0;
+  background: none;
+  color: var(--color-purple-deep);
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 13px;
+}
+.pg__ctl {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.pg__ctl label {
+  font-weight: 700;
+  font-size: 13px;
+}
+.pg__ctl label code {
+  font: 11px ui-monospace, Menlo, monospace;
+  color: var(--color-muted);
+  font-weight: 400;
+  margin-left: 4px;
+}
+.pg__ctl input[type='text'],
+.pg__ctl select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-input);
+  background: var(--color-white);
+}
+.pg__ctl--bool {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.pg__ctl--bool input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-purple-deep);
+}
+.pg__range {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.pg__range input {
+  flex: 1;
+  accent-color: var(--color-purple-deep);
+}
+.pg__range output {
+  min-width: 2.5em;
+  text-align: right;
+  font: 13px ui-monospace, Menlo, monospace;
+}
+
+.pg__tabs {
+  display: flex;
+  gap: 4px;
+}
+.pg__code-bar .pg__tabs button {
+  border-color: transparent;
+  opacity: 0.7;
+}
+.pg__code-bar .pg__tabs button.is-active {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.12);
+  opacity: 1;
+}

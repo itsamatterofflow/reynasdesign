@@ -1,0 +1,127 @@
+---
+// A card for an illustration or graphic: a same-ratio tile with the art centered, caption inside.
+// Pass one src, or several (shown as a small 2 x 2 kit, e.g. brand shapes).
+// SVG art is placed inline. The colorful shapes (sky, lavender, pink and yellow fills) start
+// slightly out of place and settle back when the grid scrolls into view; outlines stay still.
+// Art that is one single shape stays still. Every card in the same grid moves at once,
+// once. No hover or click needed; reduced motion and no JavaScript show it in place.
+// Usage in MDX: <ArtCard src="/brands/x/graphics/hero.svg" label="Alt text" title="Hero" caption="..." />
+import fs from 'node:fs';
+import path from 'node:path';
+import { url } from '../lib/url';
+
+interface Props {
+  src: string | string[];
+  label: string; // alt text
+  title: string;
+  caption?: string;
+  ratio?: string;
+  animate?: boolean; // default true for SVG art
+}
+const { src, label, title, caption, ratio = '4/3', animate = true } = Astro.props;
+const srcs = Array.isArray(src) ? src : [src];
+const kit = srcs.length > 1;
+
+let n = 0;
+// Read an SVG from /public and make its ids unique, so several on one page don't clash.
+function inline(s: string) {
+  const file = path.join(process.cwd(), 'public', s);
+  if (!s.endsWith('.svg') || !fs.existsSync(file)) return null;
+  const p = `a${Math.random().toString(36).slice(2, 7)}${n++}-`;
+  return fs
+    .readFileSync(file, 'utf8')
+    .replace(/<\?xml[^>]*>/, '')
+    .replace(/\sid="([^"]+)"/g, (_, id) => ` id="${p}${id.replace(/\s/g, '_')}"`)
+    .replace(/url\(#([^)]+)\)/g, (_, id) => `url(#${p}${id.replace(/\s/g, '_')})`)
+    .replace(/href="#([^"]+)"/g, (_, id) => `href="#${p}${id.replace(/\s/g, '_')}"`)
+    // Figma exports often say preserveAspectRatio="none", which stretches the art to fill the tile.
+    .replace(/<svg\b[^>]*>/, (tag) =>
+      tag
+        .replace(/\spreserveAspectRatio="[^"]*"/, '')
+        .replace(/\sstyle="[^"]*"/, '')
+        .replace(/<svg\b/, `<svg aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet"`)
+    );
+}
+const COLORS = /fill="#(82D6FF|AE62FF|FF73DE|FFC900)"/i;
+// How far each shape starts out of place: a small nudge and turn, different for each shape.
+const OFFSETS = [[14, -18, -10], [-16, 12, 8], [18, 10, 12], [-12, -16, -7], [10, 16, -12], [-18, -8, 9]];
+let k = 0;
+const offset = () => {
+  const [x, y, r] = OFFSETS[k++ % OFFSETS.length];
+  return `--x:${x}%;--y:${y}%;--r:${r}deg`;
+};
+// Mark the shapes that move: bright-colored shapes inside an illustration.
+function mark(svg: string | null) {
+  if (!svg) return null;
+  const shapes = svg.match(/<(path|circle|ellipse|rect|polygon)\b[^>]*>/g) ?? [];
+  if (shapes.length <= 1) return svg; // a lone shape (like the shape kit) stays still
+  return svg.replace(/<(path|circle|ellipse|rect|polygon)\b([^>]*)>/g, (tag, _n, attrs) =>
+    COLORS.test(attrs) && !/\s(transform|style)=/.test(attrs) ? tag.replace(/^<(\w+)/, (_m, name) => `<${name} class="shift" style="${offset()}"`) : tag
+  );
+}
+const svgs = animate ? srcs.map(inline).map(mark) : srcs.map(() => null);
+const animated = svgs.some(Boolean);
+---
+
+<figure class={`artcard ${animated ? 'artcard--anim' : ''}`}>
+  <div class={`artcard__tile ${kit ? 'artcard__tile--kit' : ''}`} style={`aspect-ratio:${ratio}`} role={kit || animated ? 'img' : undefined} aria-label={kit || animated ? label : undefined}>
+    {srcs.map((s, i) =>
+      svgs[i] ? (
+        <div class="artcard__art" set:html={svgs[i]} />
+      ) : (
+        <img src={url(s)} alt={kit ? '' : label} loading="lazy" decoding="async" />
+      )
+    )}
+  </div>
+  <figcaption>
+    <strong>{title}</strong>
+    {caption && <span>{caption}</span>}
+  </figcaption>
+</figure>
+
+<script>
+  // Shapes wait slightly out of place, then every card in the same grid settles at once
+  // when the grid scrolls into view.
+  const cards = [...document.querySelectorAll<HTMLElement>('.artcard--anim')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (cards.length && !still && 'IntersectionObserver' in window) {
+    for (const c of cards) c.classList.add('is-waiting');
+    const groups = new Map<Element, HTMLElement[]>();
+    for (const card of cards) {
+      const key = card.closest('.grid') ?? card;
+      groups.set(key, [...(groups.get(key) ?? []), card]);
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          const group = groups.get(e.target) ?? [];
+          setTimeout(() => group.forEach((c) => c.classList.remove('is-waiting')), 250);
+          io.unobserve(e.target);
+        }
+      },
+      { threshold: 0.25 }
+    );
+    for (const key of groups.keys()) io.observe(key);
+
+    // A replay button above each group that has moving shapes.
+    for (const [key, group] of groups) {
+      if (!group.some((c) => c.querySelector('.shift'))) continue;
+      const bar = document.createElement('div');
+      bar.className = 'artcard-replay';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn';
+      btn.innerHTML = '<span aria-hidden="true">↻</span> Replay animation';
+      btn.addEventListener('click', () => {
+        // Jump the shapes out of place with no transition, then let them glide back.
+        group.forEach((c) => c.classList.add('is-resetting', 'is-waiting'));
+        void key.getBoundingClientRect();
+        group.forEach((c) => c.classList.remove('is-resetting'));
+        setTimeout(() => group.forEach((c) => c.classList.remove('is-waiting')), 300);
+      });
+      bar.appendChild(btn);
+      key.before(bar);
+    }
+  }
+</script>

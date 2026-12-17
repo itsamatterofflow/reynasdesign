@@ -1,0 +1,33 @@
+---
+// A feature card written as a user story: who, what they want, why, and when it's done.
+// Usage in MDX:
+// <UserStory title="Edit where a Slink points" area="Links" who="Jordan, a social media manager"
+//   want="change where a Slink points" so="one link in my bio works for every new campaign"
+//   done={['Edit opens a form in the card', 'Bad links show an error before saving']} />
+interface Props {
+  title: string;
+  area?: string; // which sitemap branch it belongs to
+  color?: string;
+  who: string;
+  want: string;
+  so: string;
+  done?: string[];
+}
+const { title, area, color, who, want, so, done = [] } = Astro.props;
+---
+
+<article class="story" style={color ? `--c:${color}` : undefined}>
+  <header class="story__head">
+    <h3>{title}</h3>
+    {area && <span class="story__area">{area}</span>}
+  </header>
+  <p class="story__text">
+    As <strong>{who}</strong>, I want to {want}, so that {so}.
+  </p>
+  {done.length > 0 && (
+    <div class="story__done">
+      <p>Done when</p>
+      <ul>{done.map((d) => <li>{d}</li>)}</ul>
+    </div>
+  )}
+</article>
