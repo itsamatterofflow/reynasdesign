@@ -39,10 +39,10 @@ I asked five people with different levels of experience with link tools to sign 
 ## What I found
 
 <Grid cols={2}>
-  <div class="card"><h3>No clear way in</h3><p>Sign-up and "paste your link" competed for attention.</p></div>
-  <div class="card"><h3>The CTA sat too low</h3><p>Most people never scrolled to it.</p></div>
-  <div class="card"><h3>Customizing was hidden</h3><p>The best feature only showed up after the fact.</p></div>
-  <div class="card"><h3>Analytics had vague labels</h3><p>People couldn't find what they were looking for.</p></div>
+  <Card title="No clear way in" text={"Sign-up and \"paste your link\" competed for attention."} />
+  <Card title="The CTA sat too low" text="Most people never scrolled to it." />
+  <Card title="Customizing was hidden" text="The best feature only showed up after the fact." />
+  <Card title="Analytics had vague labels" text="People couldn't find what they were looking for." />
 </Grid>
 
 ## Where Slink fits
@@ -51,50 +51,35 @@ Bitly and Rebrandly are powerful but heavy. TinyURL is light but tells you almos
 
 I rated each tool on the four things people told us mattered most: how fast you get a link, what it tells you, what it costs and how much you can make it yours.
 
-<div class="table-scroll">
-  <table>
-    <caption class="visually-hidden">Competitive analysis: Bitly, Rebrandly, TinyURL and Slink rated on speed, analytics, price and customizing, from 1 to 3 dots</caption>
-    <thead>
-      <tr>
-        <th scope="col">Tool</th>
-        <th scope="col">Speed</th>
-        <th scope="col">Analytics</th>
-        <th scope="col">Price</th>
-        <th scope="col">Customizing</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <th scope="row">Bitly</th>
-        <td><span class="dots" aria-hidden="true">●●○</span> OK<small>You can paste a link on the home page, but free links show an ad page first.</small></td>
-        <td><span class="dots" aria-hidden="true">●●●</span> Strong<small>Detailed click data, its main selling point.</small></td>
-        <td><span class="dots" aria-hidden="true">●●○</span> OK<small>Free plan is tiny. Paid plans start around $10 a month.</small></td>
-        <td><span class="dots" aria-hidden="true">●●○</span> OK<small>Custom back-halves on paid plans.</small></td>
-      </tr>
-      <tr>
-        <th scope="row">Rebrandly</th>
-        <td><span class="dots" aria-hidden="true">●○○</span> Weak<small>The home page asks you to make an account first.</small></td>
-        <td><span class="dots" aria-hidden="true">●●●</span> Strong<small>Full analytics built for marketing teams.</small></td>
-        <td><span class="dots" aria-hidden="true">●●○</span> OK<small>A small free plan. Paid plans start around $11 a month.</small></td>
-        <td><span class="dots" aria-hidden="true">●●●</span> Strong<small>Built around branded domains.</small></td>
-      </tr>
-      <tr>
-        <th scope="row">TinyURL</th>
-        <td><span class="dots" aria-hidden="true">●●●</span> Strong<small>Paste and shorten, no account needed.</small></td>
-        <td><span class="dots" aria-hidden="true">●○○</span> Weak<small>Analytics are a paid feature.</small></td>
-        <td><span class="dots" aria-hidden="true">●●●</span> Strong<small>Basic shortening is free.</small></td>
-        <td><span class="dots" aria-hidden="true">●●○</span> OK<small>Free custom alias on its own domain.</small></td>
-      </tr>
-      <tr class="is-us">
-        <th scope="row">Slink</th>
-        <td><span class="dots" aria-hidden="true">●●●</span> Strong<small>Link first, account second.</small></td>
-        <td><span class="dots" aria-hidden="true">●●○</span> OK<small>Clicks per Slink and a 30-day chart.</small></td>
-        <td><span class="dots" aria-hidden="true">●●○</span> OK<small>Free for 30 days, then $99 a year per Slink, shown up front.</small></td>
-        <td><span class="dots" aria-hidden="true">●●●</span> Strong<small>The word is the product, plus subslinks.</small></td>
-      </tr>
-    </tbody>
-  </table>
-</div>
+<Comparison
+  caption="Competitive analysis: Bitly, Rebrandly, TinyURL and Slink rated on speed, analytics, price and customizing"
+  criteria={["Speed", "Analytics", "Price", "Customizing"]}
+  rows={[
+  { name: "Bitly", scores: [
+    { score: 2, note: "You can paste a link on the home page, but free links show an ad page first." },
+    { score: 3, note: "Detailed click data, its main selling point." },
+    { score: 2, note: "Free plan is tiny. Paid plans start around $10 a month." },
+    { score: 2, note: "Custom back-halves on paid plans." },
+  ] },
+  { name: "Rebrandly", scores: [
+    { score: 1, note: "The home page asks you to make an account first." },
+    { score: 3, note: "Full analytics built for marketing teams." },
+    { score: 2, note: "A small free plan. Paid plans start around $11 a month." },
+    { score: 3, note: "Built around branded domains." },
+  ] },
+  { name: "TinyURL", scores: [
+    { score: 3, note: "Paste and shorten, no account needed." },
+    { score: 1, note: "Analytics are a paid feature." },
+    { score: 3, note: "Basic shortening is free." },
+    { score: 2, note: "Free custom alias on its own domain." },
+  ] },
+  { name: "Slink", us: true, scores: [
+    { score: 3, note: "Link first, account second." },
+    { score: 2, note: "Clicks per Slink and a 30-day chart." },
+    { score: 2, note: "Free for 30 days, then $99 a year per Slink, shown up front." },
+    { score: 3, note: "The word is the product, plus subslinks." },
+  ] },
+]} />
 
 <Grid cols={3}>
   <Screen src="/brands/slink/landing/competitors/bitly.jpg" label="Bitly home page: Understand what clicks with your audience, with a Shorten a long link form" caption="Bitly: a link form on the home page, analytics up front." />
@@ -117,10 +102,10 @@ One input and one button at the top: paste your link, **Claim Your Slink**. Belo
 
 ### Desktop
 
-<Grid cols={2}>
-  <Screen src="/brands/slink/landing/old-home.jpg" label="Original Slink landing page: a small link input under the headline, a How section, a Why section with explainer videos, subslinks, a price, and a diagram of what a slink can point to" caption="Before: the link input came after the headline and three questions, and the page ended on a footer." ratio="16/10" scroll />
-  <Screen src="/brands/slink/landing/home-full.jpg" label="Full new landing page" caption="After: the full page, built from the Slink design system." ratio="16/10" scroll />
-</Grid>
+<BeforeAfter
+  before={{ src: "/brands/slink/landing/old-home.jpg", label: "Original Slink landing page: a small link input under the headline, a How section, a Why section with explainer videos, subslinks, a price, and a diagram of what a slink can point to", caption: "The link input came after the headline and three questions, and the page ended on a footer." }}
+  after={{ src: "/brands/slink/landing/home-full.jpg", label: "Full new landing page", caption: "The full page, built from the Slink design system." }}
+  ratio="16/10" scroll />
 
 ### Mobile
 

@@ -1,5 +1,6 @@
 ---
 // A feature card written as a user story: who, what they want, why, and when it's done.
+// It uses the site's own style, not the project's brand colors. `area` groups stories (like a sitemap branch).
 // Usage in MDX:
 // <UserStory title="Edit where a Slink points" area="Links" who="Jordan, a social media manager"
 //   want="change where a Slink points" so="one link in my bio works for every new campaign"
@@ -7,19 +8,18 @@
 interface Props {
   title: string;
   area?: string; // which sitemap branch it belongs to
-  color?: string;
   who: string;
   want: string;
   so: string;
   done?: string[];
 }
-const { title, area, color, who, want, so, done = [] } = Astro.props;
+const { title, area, who, want, so, done = [] } = Astro.props;
 ---
 
-<article class="story" style={color ? `--c:${color}` : undefined}>
+<article class="story">
   <header class="story__head">
+    {area && <p class="story__area">{area}</p>}
     <h3>{title}</h3>
-    {area && <span class="story__area">{area}</span>}
   </header>
   <p class="story__text">
     As <strong>{who}</strong>, I want to {want}, so that {so}.

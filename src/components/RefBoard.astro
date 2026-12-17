@@ -1,0 +1,29 @@
+---
+// Reference images in columns (3 on desktop) that end at the same height, each with a caption.
+// Images are cropped a little so the columns line up. On phones they stack, uncropped.
+// Usage in MDX:
+// <RefBoard columns={[
+//   [{ src: '/brands/x/ref-1.jpg', label: 'Alt text', caption: 'Type: chunky letters.' }, ...],
+//   [...],
+//   [...],
+// ]} />
+import Screen from './Screen.astro';
+
+interface Ref {
+  src: string;
+  label: string;
+  caption?: string;
+}
+interface Props {
+  columns: Ref[][];
+}
+const { columns } = Astro.props;
+---
+
+<div class="refboard" style={`--cols:${columns.length}`}>
+  {columns.map((col) => (
+    <div class="refboard__col">
+      {col.map((r) => <Screen src={r.src} label={r.label} caption={r.caption} frame="none" />)}
+    </div>
+  ))}
+</div>

@@ -18,6 +18,7 @@ Work is organized by **brand** (a client, company or product family), and each b
 | A case study | `src/content/projects/<project-id>.mdx` |
 | Its screens | `public/brands/<brand>/<project-short-name>/` |
 | The visual style | `src/styles/global.css` (all tokens at the top) |
+| The design system | `DESIGN-SYSTEM.md`, live at `/design-system` |
 
 Schemas live in `src/content.config.ts`. Read it before adding fields.
 
@@ -30,23 +31,11 @@ Schemas live in `src/content.config.ts`. Read it before adding fields.
    - `builtOn` lists project ids it reuses (for example a product built on the design system).
    - `status: planned` shows it on the brand page as "Coming soon" with no page yet.
 3. Save real screens as JPEG (quality about 82, max 1440px wide) in the brand's folder.
-4. Use these components in the body. They are already available in every .mdx file:
-   - `<Screen src="/brands/..." label="..." caption="..." frame="browser|phone|none" />`
-     A missing `src` shows a labeled placeholder, never a broken image.
-   - `<Grid cols={2|3|4}>...</Grid>` for side-by-side screens or `<div class="card">` cards
-   - `<div class="masonry">` mood board: wrap each `<Screen frame="none" />` in `<div style="--rows:N">`. Tiles fill column by column; each column's N must add up to 12 (4 columns). Photos are cropped to fit
-   - `<Quote who="Role">...</Quote>`
-   - `<Metrics items={[{ value: '92%', label: '...' }]} />`
-   - `<Palette colors={[{ name: 'Navy', hex: '#221952', use: '...' }]} />` shows each color with its 80/60/40/20% tints
-   - `<Persona name="..." role="..." quote="..." goals={['...']} frustrations={['...']} pays="..." />` a persona card (put two in a `<Grid cols={2}>`)
-   - `<ArtCard src="..." label="alt" title="..." caption="..." />` a same-ratio card for an illustration (pass several src for a 2 x 2 kit). SVG art is inlined: its colorful shapes start slightly out of place and settle once when scrolled into view (outlines stay still)
-   - `<TypeScale styles={[{ name, family, size, weight, lineHeight, sample, use }]} fontsHref="..." />` a typography scale
-   - `<UserStory title="..." area="..." who="..." want="..." so="..." done={['...']} />` a feature card written as a user story (put several in a `<Grid cols={2}>`)
-   - `<Sitemap root="..." rootNote="/path" branches={[{ name, note, color, items: [{ label, note, kind: 'section'|'inline'|'dialog'|'page' }] }]} />` a sitemap tree
-   - `<UserFlow title="Before" tone="old|new" steps={[{ label, kind: 'start'|'step'|'decision'|'dialog'|'end', note, flag }]} />` a user flow (old is gray, new uses brand colors)
-   - `<Slideshow label="..." slides={[{ src, label, caption, flag: { title, note, box: [left, top, width, height] } }]} />` a slideshow with thumbnails and a full-size lightbox (arrow keys, Esc). `flag` marks a problem screen; `box` draws a red ring on it in percent
-   - `<Legend groups={[{ title: 'Colors', items: [{ label: 'Links', color: '#82D6FF', shape: 'bar' }] }]} />` a simple one-row key. Labels are a word or two (shape: box|pill|bar|line, border: solid|dashed|heavy). Sitemap and UserFlow draw their own; add one above any set of color-coded cards
-   - `<Playground src="/playground/<brand>" title="..." />` a live component playground in a frame (desktop only). Playground pages live in `src/pages/playground/`, their React code in `src/playground/<brand>/`
+4. Build the body from the design system. Read `DESIGN-SYSTEM.md` first: it lists every component,
+   the section order and the rules. `docs/case-study-template.mdx` is a copy-ready file, and
+   `/design-system` on the dev server shows a live example of each component.
+   - No raw HTML patterns in .mdx files. If something repeats, make it a component and add it to
+     `src/components/mdx.ts`, `DESIGN-SYSTEM.md` and `src/pages/design-system.astro`.
 5. Run `npm run build`.
 
 ## Writing rules (Reyna's voice)

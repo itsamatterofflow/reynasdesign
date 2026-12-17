@@ -1,0 +1,301 @@
+---
+// The portfolio's design system: every case study component, what it's for, how to use it and a live example.
+// Not linked in the menu. Keep it in step with src/components/mdx.ts and DESIGN-SYSTEM.md.
+import Base from '../layouts/Base.astro';
+import { mdxComponents } from '../components/mdx';
+
+const {
+  ArtCard, BeforeAfter, Card, Comparison, Credits, Grid, Legend, Masonry, Metrics, Palette, Persona,
+  Quote, RefBoard, Screen, Sitemap, Slideshow, Table, TypeScale, UserFlow, UserStory,
+} = mdxComponents;
+
+const tokens = [
+  ['--ink', 'Text and solid buttons'],
+  ['--ink-2', 'Secondary text'],
+  ['--ink-3', 'Small labels and captions'],
+  ['--paper', 'Page background'],
+  ['--paper-2', 'Placeholders and hover fills'],
+  ['--line', 'Borders and rules'],
+  ['--accent', 'The thread: lines, dots, current step, focus'],
+];
+
+const S = '/brands/slink';
+const groups = [
+  { id: 'layout', name: 'Layout and media', items: ['Grid', 'Card', 'Screen', 'BeforeAfter', 'Slideshow'] },
+  { id: 'data', name: 'Data and proof', items: ['Table', 'Comparison', 'Metrics', 'Quote', 'Credits'] },
+  { id: 'research', name: 'Research and planning', items: ['Persona', 'UserStory', 'UserFlow', 'Sitemap', 'Legend'] },
+  { id: 'brand', name: 'Brand and system', items: ['Palette', 'TypeScale', 'ArtCard', 'Masonry', 'RefBoard', 'Playground'] },
+];
+
+const code: Record<string, string> = {
+  Grid: `<Grid cols={2}>
+  <Screen ... />
+  <Screen ... />
+</Grid>`,
+  Card: `<Grid cols={2}>
+  <Card title="No clear way in" text="Sign-up and paste your link competed for attention." />
+  <Card title="Actions" items={['Button: three kinds, two sizes', 'Go back starburst']} />
+</Grid>`,
+  Screen: `<Screen src="/brands/<brand>/<project>/home.jpg" label="Alt text"
+  caption="What to notice" frame="browser|phone|none" ratio="16/10" scroll crop />`,
+  BeforeAfter: `<BeforeAfter
+  before={{ src: '/brands/x/old.jpg', label: 'Alt text', caption: 'What was wrong' }}
+  after={{ src: '/brands/x/new.jpg', label: 'Alt text', caption: 'What changed' }}
+  ratio="16/10" scroll />`,
+  Slideshow: `<Slideshow label="Original flow" slides={[
+  { src: '/brands/x/old-1.jpg', label: 'Alt text', caption: '1. Type a word' },
+  { src: '/brands/x/old-3.jpg', label: 'Alt text', caption: '3. ...',
+    flag: { title: 'Drop-off', note: 'Why people left', box: [31, 61, 26.5, 5.9] } },
+]} />`,
+  Table: `<Table caption="What each ad is for">
+
+| Ad | Its job |
+| --- | --- |
+| Feed post | Stop the scroll |
+
+</Table>`,
+  Comparison: `<Comparison caption="Link tools rated on speed and price" criteria={['Speed', 'Price']} rows={[
+  { name: 'Bitly', scores: [{ score: 2, note: '...' }, { score: 2, note: '...' }] },
+  { name: 'Slink', us: true, scores: [{ score: 3, note: '...' }, { score: 2, note: '...' }] },
+]} />`,
+  Metrics: `<Metrics items={[{ value: '5', label: 'people in usability testing' }]} />`,
+  Quote: `<Quote who="Social media manager">I didn't know if I had to sign up first.</Quote>`,
+  Credits: `<Credits items={['Gumroad screenshots taken in December 2026.', 'Swatches by Sepidy (sepidy.com).']} />`,
+  Persona: `<Persona name="Maya Ortiz" role="Owner of a chocolate shop" quote="..."
+  goals={['...']} frustrations={['...']} pays="..." />`,
+  UserStory: `<UserStory title="Change where a Slink points" area="Links"
+  who="Jordan, a social media manager" want="change where a Slink goes"
+  so="the same link works for every campaign" done={['Edit opens a form in the card']} />`,
+  UserFlow: `<UserFlow title="After" tone="new" summary="Link first" steps={[
+  { label: 'Paste your link', kind: 'start', flag: 'Link first' },
+  { label: 'Taken?', kind: 'decision', note: 'Try again' },
+  { label: 'Dashboard', kind: 'end' },
+]} />`,
+  Sitemap: `<Sitemap root="Dashboard" rootNote="/dashboard" branches={[
+  { name: 'Links', note: 'One card per Slink', items: [
+    { label: 'Edit destination', kind: 'inline' },
+    { label: 'Delete', kind: 'dialog' },
+  ] },
+]} />`,
+  Legend: `<Legend groups={[{ title: 'Colors', items: [
+  { label: 'Links', color: '#82D6FF', shape: 'bar' },
+  { label: 'Pop-up', border: 'dashed' },
+] }]} />`,
+  Palette: `<Palette colors={[{ name: 'Navy', hex: '#221952', use: 'Body text' }]} />`,
+  TypeScale: `<TypeScale fontsHref="https://fonts.googleapis.com/css2?family=Mulish:wght@700" styles={[
+  { name: 'Header 1', family: 'Mulish', size: 84, weight: 700, sample: 'Use Smarter Links', use: 'Hero' },
+]} />`,
+  ArtCard: `<ArtCard src="/brands/x/graphics/hero.svg" label="Alt text" title="Hero" caption="Where it's used" />`,
+  Masonry: `<Masonry tiles={[
+  { src: '/brands/x/inspo-1.jpg', label: 'Alt text', rows: 4 },  // each column's rows add up to 12
+  { src: '/brands/x/inspo-2.jpg', label: 'Alt text', rows: 8 },
+]} />`,
+  RefBoard: `<RefBoard columns={[
+  [{ src: '/brands/x/ref-1.jpg', label: 'Alt text', caption: 'Type: chunky letters.' }],
+  [{ src: '/brands/x/ref-2.jpg', label: 'Alt text', caption: 'Color: loud and flat.' }],
+]} />`,
+  Playground: `<Playground src="/playground/<brand>" title="<Brand> component playground" />
+// Page in src/pages/playground/<brand>.astro, React code in src/playground/<brand>/`,
+};
+
+const when: Record<string, string> = {
+  Grid: 'Put screens or cards side by side: 2, 3 or 4 columns. Drops to fewer columns on phones.',
+  Card: 'Goals, findings, principles or a component list. One idea per card, a short line or a short list.',
+  Screen: 'Any screenshot or image. A missing file shows a labeled placeholder, so you can plan pages before the art exists.',
+  BeforeAfter: 'The old design next to the new one, same size, tagged Before and After.',
+  Slideshow: 'A flow of many screens, like an old onboarding. Thumbnails, arrows, a full-size lightbox, and a red ring to mark a problem.',
+  Table: 'Any wide table. It scrolls sideways on phones instead of squeezing.',
+  Comparison: 'Competitive analysis: tools rated 1 to 3 on a few criteria, with your product shaded.',
+  Metrics: 'Two to four big real numbers. Never made up.',
+  Quote: 'Something a real user or stakeholder said.',
+  Credits: 'Small print for screenshots and work by other people.',
+  Persona: 'Who the product is for. Put two in a 2 column grid.',
+  UserStory: 'Features written as "As a..., I want..., so that..." with a done-when list. Always in the site style, never brand colors. `area` groups them.',
+  UserFlow: 'A flow as steps and arrows. tone="old" is gray with problems, tone="new" is the site style with wins. Never brand colors.',
+  Sitemap: 'The structure of a product or site: a root, branches and what lives in each.',
+  Legend: 'A one-row key above any set of color-coded cards. Sitemap and UserFlow draw their own.',
+  Palette: 'Brand colors with their 80, 60, 40 and 20% tints.',
+  TypeScale: 'A brand type scale, drawn in the real fonts.',
+  ArtCard: 'Illustrations and ads in same-size cards. SVG shapes settle into place on scroll, with a replay button.',
+  Masonry: 'A mood board that ends in a neat rectangle. Photos are cropped to fit.',
+  RefBoard: 'Reference images with captions in columns that end at the same height. Less cropping than Masonry.',
+  Playground: 'A live, coded component playground in a frame. Desktop only.',
+};
+---
+
+<Base title="Design system" description="The components and rules every case study on this site is built from.">
+  <div class="project-head">
+    <p class="eyebrow">Design system</p>
+    <h1>How every case study is built.</h1>
+    <p class="lede">The tokens, components and page template behind this site. Start here when adding a project.</p>
+  </div>
+
+  <article class="prose ds">
+    <h2 id="tokens">Tokens</h2>
+    <p>All colors, fonts and sizes live at the top of <code>src/styles/global.css</code>. Brand colors only appear inside a project's own components, like Palette or UserFlow, never in the site's chrome.</p>
+    <ul class="ds-tokens">
+      {tokens.map(([t, u]) => (
+        <li><span class="ds-tokens__swatch" style={`background:var(${t})`} aria-hidden="true" /><code>{t}</code> {u}</li>
+      ))}
+    </ul>
+
+    <h2 id="template">Page template</h2>
+    <p>A case study is one <code>.mdx</code> file in <code>src/content/projects/</code>. Use this section order and skip what you don't have:</p>
+    <ol>
+      <li><strong>The goal</strong>: Cards with what it had to do.</li>
+      <li><strong>Research</strong>: Quote, Persona.</li>
+      <li><strong>Findings</strong>: Cards, or a list.</li>
+      <li><strong>Competitors</strong>: Comparison, plus a Grid of their screens.</li>
+      <li><strong>Requirements and structure</strong>: Table, UserStory, Sitemap, UserFlow.</li>
+      <li><strong>Design</strong>: wireframes in a Grid, then BeforeAfter or Slideshow.</li>
+      <li><strong>Testing</strong>: Quote, Screen.</li>
+      <li><strong>Results</strong>: Metrics, only with real numbers.</li>
+      <li><strong>Next</strong>: one short paragraph.</li>
+    </ol>
+    <p>A copy-ready file is in <code>docs/case-study-template.mdx</code>.</p>
+
+    {groups.map((g) => (
+      <section aria-labelledby={g.id}>
+        <h2 id={g.id}>{g.name}</h2>
+        {g.items.map((n) => (
+          <div class="ds-item" id={n.toLowerCase()}>
+            <h3><code>&lt;{n}&gt;</code></h3>
+            <p>{when[n]}</p>
+            <pre><code>{code[n]}</code></pre>
+            <div class="ds-example">
+              {n === 'Grid' && (
+                <Grid cols={3}>
+                  <Screen src={`${S}/onboarding/01a.jpg`} label="Example screen 1" />
+                  <Screen src={`${S}/onboarding/01b.jpg`} label="Example screen 2" />
+                  <Screen label="A planned screen with no file yet" />
+                </Grid>
+              )}
+              {n === 'Card' && (
+                <Grid cols={2}>
+                  <Card title="No clear way in" text="Sign-up and paste your link competed for attention." />
+                  <Card title="Actions" items={['Button: three kinds, two sizes', 'Go back starburst']} />
+                </Grid>
+              )}
+              {n === 'Screen' && (
+                <Grid cols={2}>
+                  <Screen src={`${S}/landing/hero.jpg`} label="Slink landing page hero" caption="frame=browser (the default)" />
+                  <Screen label="A planned sketch (add later)" ratio="16/10" frame="none" caption="No file yet: a labeled placeholder" />
+                </Grid>
+              )}
+              {n === 'BeforeAfter' && (
+                <BeforeAfter
+                  before={{ src: `${S}/landing/old-home.jpg`, label: 'Original Slink landing page', caption: 'The link input came late.' }}
+                  after={{ src: `${S}/landing/home-full.jpg`, label: 'New Slink landing page', caption: 'One field and one button up top.' }}
+                  scroll
+                />
+              )}
+              {n === 'Slideshow' && (
+                <Slideshow
+                  label="Example slideshow"
+                  slides={[
+                    { src: `${S}/onboarding/old/old-2.jpg`, label: 'Old flow, word typed', caption: '1. Press GO' },
+                    { src: `${S}/onboarding/old/old-3.jpg`, label: 'Old flow, three buttons', caption: '2. Three choices', flag: { title: 'Drop-off', note: 'Confusing buttons.', box: [31, 61, 26.5, 5.9] } },
+                    { src: `${S}/onboarding/old/old-4.jpg`, label: 'Old flow, link step', caption: '3. The link, late' },
+                  ]}
+                />
+              )}
+              {n === 'Table' && (
+                <Table caption="Example table">
+                  <table>
+                    <thead><tr><th scope="col">Ad</th><th scope="col">Its job</th><th scope="col">Why it looks this way</th></tr></thead>
+                    <tbody>
+                      <tr><td>Feed post</td><td>Stop the scroll</td><td>The loudest brand color and a question.</td></tr>
+                      <tr><td>Story</td><td>Explain how it works</td><td>The same three steps as the landing page.</td></tr>
+                    </tbody>
+                  </table>
+                </Table>
+              )}
+              {n === 'Comparison' && (
+                <Comparison
+                  caption="Example comparison"
+                  criteria={['Speed', 'Price']}
+                  rows={[
+                    { name: 'TinyURL', scores: [{ score: 3, note: 'No account needed.' }, { score: 3, note: 'Free to shorten.' }] },
+                    { name: 'Slink', us: true, scores: [{ score: 3, note: 'Link first.' }, { score: 2, note: 'Free for 30 days.' }] },
+                  ]}
+                />
+              )}
+              {n === 'Metrics' && <Metrics items={[{ value: '5', label: 'people in usability testing' }, { value: '4', label: 'problems found' }]} />}
+              {n === 'Quote' && <Quote who="Social media manager">I didn't know if I had to sign up first or just paste my link.</Quote>}
+              {n === 'Credits' && <Credits items={['Gumroad screenshots taken in December 2026.', 'Swatches by Sepidy (sepidy.com).']} />}
+              {n === 'Persona' && (
+                <Grid cols={2}>
+                  <Persona name="Maya Ortiz" role="Owner of a small chocolate shop" quote="If that word is mine, I want to know what it costs to keep it." goals={['Own her shop name before someone else does']} frustrations={['Fees that show up at checkout']} pays="Yes, $99 a year." />
+                </Grid>
+              )}
+              {n === 'UserStory' && (
+                <Grid cols={2}>
+                  <UserStory title="Change where a Slink points" area="Links" who="Jordan, a social media manager" want="change where a Slink goes" so="the same link works for every campaign" done={['Edit opens a form in the card', 'Esc closes it with nothing changed']} />
+                </Grid>
+              )}
+              {n === 'UserFlow' && (
+                <UserFlow title="After" tone="new" summary="Link first" steps={[
+                  { label: 'Paste your link', kind: 'start', flag: 'Link first' },
+                  { label: 'Pick a word' },
+                  { label: 'Taken?', kind: 'decision', note: 'Try again' },
+                  { label: 'Premium pop-up', kind: 'dialog', note: '$999/year' },
+                  { label: 'Dashboard', kind: 'end' },
+                ]} />
+              )}
+              {n === 'Sitemap' && (
+                <Sitemap root="Dashboard" rootNote="/dashboard" branches={[
+                  { name: 'Links', note: 'One card per Slink', items: [{ label: 'Slink card' }, { label: 'Edit destination', kind: 'inline' }, { label: 'Delete', kind: 'dialog' }] },
+                  { name: 'Renewals', note: 'Status on every card', items: [{ label: 'Status badge' }, { label: 'Claim a new Slink', kind: 'page' }] },
+                ]} />
+              )}
+              {n === 'Legend' && <Legend groups={[{ title: 'Colors', items: [{ label: 'Links', color: '#82D6FF', shape: 'bar' }, { label: 'Renewals', color: '#FFC900', shape: 'bar' }] }, { title: 'Boxes', items: [{ label: 'Pop-up', border: 'dashed' }, { label: 'New page', border: 'heavy' }] }]} />}
+              {n === 'Palette' && <Palette colors={[{ name: 'Navy', hex: '#221952', use: 'Body text' }, { name: 'Sky', hex: '#82D6FF', use: 'Primary buttons only' }]} />}
+              {n === 'TypeScale' && (
+                <TypeScale
+                  fontsHref="https://fonts.googleapis.com/css2?family=Mulish:wght@400;700&display=swap"
+                  styles={[
+                    { name: 'Header 3', family: 'Mulish', size: 36, weight: 700, sample: 'Assign, Reserve, Share', use: 'Card titles' },
+                    { name: 'Text 2', family: 'Mulish', size: 16, weight: 400, sample: 'Paste the URL you want people to land on.', use: 'Body' },
+                  ]}
+                />
+              )}
+              {n === 'ArtCard' && (
+                <Grid cols={3}>
+                  <ArtCard src={`${S}/design-system/graphics/promote.svg`} label="Two people with a laptop" title="Promote" caption="An SVG: its shapes settle on scroll." />
+                  <ArtCard src={`${S}/design-system/ads/in-post.jpg`} label="An ad in a feed" title="Feed post" caption="A JPEG in the same size card." />
+                </Grid>
+              )}
+              {n === 'Masonry' && (
+                <Masonry tiles={[
+                  { src: `${S}/design-system/inspiration/inspo-1.jpg`, label: 'Inspiration 1', rows: 6 },
+                  { src: `${S}/design-system/inspiration/inspo-2.jpg`, label: 'Inspiration 2', rows: 6 },
+                  { src: `${S}/design-system/inspiration/inspo-4.jpg`, label: 'Inspiration 3', rows: 12 },
+                  { src: `${S}/design-system/inspiration/inspo-6.jpg`, label: 'Inspiration 4', rows: 12 },
+                  { src: `${S}/design-system/inspiration/inspo-8.jpg`, label: 'Inspiration 5', rows: 7 },
+                  { src: `${S}/design-system/inspiration/inspo-9.jpg`, label: 'Inspiration 6', rows: 5 },
+                ]} />
+              )}
+              {n === 'RefBoard' && (
+                <RefBoard columns={[
+                  [{ src: `${S}/design-system/inspiration/ref-yes.jpg`, label: 'Yes! It\'s here! poster', caption: 'Type: big, bouncy letters.' }],
+                  [{ src: `${S}/design-system/inspiration/ref-here.jpg`, label: 'Right here, right now poster', caption: 'Type: starburst badges.' }],
+                  [{ src: `${S}/design-system/inspiration/ref-joy.jpg`, label: 'The Joy Set pattern', caption: 'Color: many pairs.' }],
+                ]} />
+              )}
+              {n === 'Playground' && <p class="ds-note">See it live on the <a href="../work/slink-brand/#components">Slink brand page</a>.</p>}
+            </div>
+          </div>
+        ))}
+      </section>
+    ))}
+
+    <h2 id="rules">Rules for every page</h2>
+    <ul>
+      <li><strong>Alt text on every image:</strong> the <code>label</code> prop says what's in it.</li>
+      <li><strong>Real numbers only.</strong> Recreated or made-up data is labeled "(recreation)" or "(made-up data)".</li>
+      <li><strong>Credit other people's work</strong> with Credits.</li>
+      <li><strong>Works at 375px</strong>, with visible focus and AA contrast.</li>
+      <li><strong>No new raw HTML patterns.</strong> If something repeats twice, make it a component, add it to <code>src/components/mdx.ts</code> and to this page.</li>
+    </ul>
+  </article>
+</Base>
