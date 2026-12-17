@@ -14,19 +14,29 @@ builtOn: [cleft-ai-system]
 links:
   - label: Try the prototype
     href: https://itsamatterofflow.github.io/amber-prototype/
-  - label: Prototype code
-    href: https://github.com/itsamatterofflow/amber-prototype
   - label: Design system
     href: https://claude.ai/artifact/8nZJnRRFXpTazvxpbeGsyz
 ---
 
-## The problem
+## The goal
 
 Writers wanted help when they were stuck, not an AI that kept interrupting. Cleft AI had the model and a long feature list. My job was to decide what the MVP needed and how AI should show up in it.
 
-## What writers told me
+<Grid cols={3}>
+  <Card title="Pick the MVP" text="Cut a long feature list down to what writers need first." />
+  <Card title="AI on request" text="Help shows up when you ask, where your cursor is." />
+  <Card title="One app, three places" text="Mac, iPhone and the web, with the same patterns." />
+</Grid>
+
+## Research
 
 I surveyed writers about how they draft and where AI tools get in the way.
+
+{/* Add the number of writers surveyed, and a real quote with <Quote who="...">, if you have them. */}
+
+<Screen src="/brands/cleft-ai/product/survey.jpg" label="Survey answers grouped by theme (add later)" caption="What writers said, grouped by theme." frame="none" ratio="16/9" />
+
+## What I found
 
 <Grid cols={3}>
   <Card title="AI tools interrupt" text="Suggestions popped up mid-sentence and broke focus." />
@@ -34,20 +44,127 @@ I surveyed writers about how they draft and where AI tools get in the way.
   <Card title="Chapters, not files" text="Writers think in chapters and scenes, not documents." />
 </Grid>
 
-## The opportunity
+## Competitors
 
 Scrivener has structure but feels like a filing cabinet. Docs plus ChatGPT puts the AI in another tab. Sudowrite makes AI the main event. I wanted a calm, native app where AI shows up only where your cursor is.
 
-## Before and after
+<Comparison
+  caption="Competitive analysis: writing tools rated on what writers told me matters"
+  first="Tool"
+  criteria={['Story structure', 'AI help', 'Focus']}
+  rows={[
+    { name: 'Scrivener', scores: [{ score: 3, note: 'Chapters and scenes in a binder.' }, { score: 1, note: 'No AI built in.' }, { score: 2, note: 'Feels like a filing cabinet.' }] },
+    { name: 'Docs plus ChatGPT', scores: [{ score: 1, note: 'One long document.' }, { score: 2, note: 'Strong, but in another tab.' }, { score: 1, note: 'Copy, switch tabs, paste back.' }] },
+    { name: 'Sudowrite', scores: [{ score: 2, note: 'Built around the AI.' }, { score: 3, note: 'AI is the main event.' }, { score: 1, note: 'The AI is always on screen.' }] },
+    { name: 'Amber', us: true, scores: [{ score: 3, note: 'Chapters drawn as pages.' }, { score: 3, note: 'Right at your cursor.' }, { score: 3, note: 'Quiet until you ask.' }] },
+  ]}
+/>
 
-The first ideas put AI in a side chat, so writers copied text in and pasted answers back. I moved AI into the page: a ¶ handle on every paragraph, one Ask bar on Cmd K, and the same three verbs everywhere.
+## Requirements
 
-<Grid cols={2}>
-  <Screen src="/brands/cleft-ai/product/paragraph-menu.jpg" label="Paragraph menu with Ask a Question, Edit and Author, Write with Voice" caption="One handle, three verbs." frame="browser" />
-  <Screen src="/brands/cleft-ai/product/generate.jpg" label="Amber drafts the next paragraph from a command" caption="Edit and Author: Amber writes what comes next." frame="browser" />
+I sorted the feature list by one question: does it help a writer who is stuck, without getting in the way of one who isn't?
+
+<Table caption="MVP requirements and why each one made the cut">
+
+| # | Requirement | Why |
+| --- | --- | --- |
+| R1 | AI only acts when the writer asks. | Pop-up suggestions broke focus. |
+| R2 | One way in: a ¶ handle on each paragraph and Cmd K. | Writers shouldn't have to hunt for help. |
+| R3 | The same three verbs everywhere: Ask, Edit and Author, Write with Voice. | Learn it once, use it on every device. |
+| R4 | Chapters shown as pages in a sidebar. | Writers think in chapters, not files. |
+| R5 | Notes and sources beside the manuscript. | Context lived in other apps and tabs. |
+| R6 | Native Mac and iPhone controls. | Nothing new to learn before writing. |
+| R7 | Ask before deleting a chapter or note, and name the action. | Deleting a chapter can't be undone. |
+
+</Table>
+
+Later: the Amber chat panel, sharing and reordering chapters.
+
+## User stories
+
+<Grid cols={3}>
+  <UserStory title="Ask without leaving the page" area="Manuscript" who="a novelist stuck on a scene" want="ask a question right where I'm writing" so="I don't lose my place in another tab" done={['Cmd K opens the Ask bar over the page', 'Answers can be copied in one click', 'Esc closes it and puts the cursor back']} />
+  <UserStory title="Draft the next paragraph" area="Manuscript" who="a novelist with a blank spot" want="have Amber write what comes next" so="I have something to react to" done={['Edit and Author is on every paragraph', 'The draft appears in place', 'I can undo it']} />
+  <UserStory title="Keep the story bible in view" area="Notes and sources" who="a novelist with a big cast" want="see my character notes while I write" so="names and details stay right" done={['Notes sit beside the manuscript', 'Pinned notes stay at the top', 'Each chapter can have its own notes']} />
 </Grid>
 
-## Desktop
+## Structure
+
+<Sitemap
+  root="Workspace"
+  rootNote="One manuscript"
+  caption="How the workspace is laid out"
+  branches={[
+    { name: 'Sections', note: 'Left sidebar', items: [
+      { label: 'Chapter thumbnails', note: 'Drawn as pages' },
+      { label: 'New section', kind: 'inline' },
+      { label: 'Rename', kind: 'inline' },
+      { label: 'Delete', kind: 'dialog', note: 'Confirm alert' },
+    ] },
+    { name: 'Manuscript', note: 'Center, in New York', items: [
+      { label: '¶ paragraph menu', kind: 'inline', note: 'Three verbs' },
+      { label: 'Ask Amber bar', kind: 'dialog', note: 'Cmd K' },
+      { label: 'Recording bar', kind: 'inline', note: 'Write with Voice' },
+    ] },
+    { name: 'Notes and sources', note: 'Right panel', items: [
+      { label: 'Pinned notes' },
+      { label: 'Section notes' },
+      { label: 'Sources' },
+    ] },
+    { name: 'Setup', note: 'First run', items: [
+      { label: 'What are you working on?', kind: 'page', note: 'Template chips, can skip' },
+    ] },
+  ]}
+/>
+
+## User flows
+
+The first ideas put AI in a side chat, so writers copied text in and pasted answers back. I moved AI into the page.
+
+<UserFlow
+  title="Before: AI in a side chat"
+  tone="old"
+  steps={[
+    { label: 'Stuck on a paragraph', kind: 'start' },
+    { label: 'Open the chat panel' },
+    { label: 'Copy the paragraph in', flag: 'Leaves the page' },
+    { label: 'Ask and wait' },
+    { label: 'Paste the answer back', flag: 'Copy and paste twice' },
+    { label: 'Back to writing', kind: 'end' },
+  ]}
+/>
+
+<UserFlow
+  title="After: AI in the page"
+  tone="new"
+  steps={[
+    { label: 'Stuck on a paragraph', kind: 'start' },
+    { label: '¶ handle or Cmd K', flag: 'Right at the cursor' },
+    { label: 'Pick a verb', kind: 'decision', note: 'Ask, Edit and Author, Write with Voice' },
+    { label: 'Amber answers in place', flag: 'No copy and paste' },
+    { label: 'Keep writing', kind: 'end' },
+  ]}
+/>
+
+## Design
+
+I sketched both ideas before picking one.
+
+<Grid cols={2}>
+  <Screen src="/brands/cleft-ai/product/wireframes/side-chat.jpg" label="Wireframe: AI in a side chat next to the manuscript (add later)" caption="Side chat: AI lives in its own panel." />
+  <Screen src="/brands/cleft-ai/product/wireframes/paragraph-handle.jpg" label="Wireframe: a ¶ handle with a menu on each paragraph (add later)" caption="Paragraph handle: AI lives in the page." />
+</Grid>
+
+The handle won. One entry point, and the same three verbs everywhere.
+
+<BeforeAfter
+  before={{ src: '/brands/cleft-ai/product/side-chat.jpg', label: 'Early concept with AI in a side chat panel (add later)', caption: 'AI in a side chat.' }}
+  after={{ src: '/brands/cleft-ai/product/paragraph-menu.jpg', label: 'Paragraph menu with Ask a Question, Edit and Author, Write with Voice', caption: 'One handle, three verbs.' }}
+/>
+
+<Screen src="/brands/cleft-ai/product/generate.jpg" label="Amber drafts the next paragraph from a command" caption="Edit and Author: Amber writes what comes next." frame="browser" />
+
+### Desktop
 
 Chapters on the left drawn as pages. The manuscript in a serif in the middle. Notes and sources on the right, so the story bible stays in view. A blank workspace asks one question and lets you skip it.
 
@@ -57,7 +174,7 @@ Chapters on the left drawn as pages. The manuscript in a serif in the middle. No
   <Screen src="/brands/cleft-ai/product/notes.jpg" label="Pinned and section notes beside the manuscript" caption="Notes beside the story." frame="browser" />
 </Grid>
 
-## iPhone
+### iPhone
 
 The same three verbs sit above the keyboard. Menus become bottom sheets your thumb can reach, in the same order as desktop.
 
@@ -67,10 +184,24 @@ The same three verbs sit above the keyboard. Menus become bottom sheets your thu
 
 I built the desktop flows as a React web app so people could try them, not just look. You can replace words across a chapter and undo it, ask questions, generate a paragraph, dictate, and manage chapters, notes and sources. The AI is faked, but every flow works.
 
+[Try the prototype](https://itsamatterofflow.github.io/amber-prototype/)
+
 <Screen src="/brands/cleft-ai/product/voice.jpg" label="Write with Voice recording bar with a live transcript" caption="Write with Voice." frame="browser" />
 
-One change I made on purpose: delete alerts in Figma said OK. In the prototype they say Delete, so the button names the action.
+## Testing
 
-## What I learned
+{/* Add who tested the prototype, how many people, the tasks they tried and what they did. */}
+
+One change came straight from testing: delete alerts in Figma said OK, and people paused on it. In the prototype they say Delete, so the button names the action.
+
+<Screen src="/brands/cleft-ai/product/testing.jpg" label="Test notes grouped by task (add later)" caption="What people did in each task." frame="none" ratio="16/9" />
+
+## Results
+
+{/* Add real numbers here with <Metrics items={[...]} /> if you have them. Leave this out if not. */}
+
+The MVP went from a long feature list to seven requirements, designed for Mac and iPhone and working on the web. Every screen uses only design system tokens.
+
+## Next
 
 One entry point beats five. Using the same three verbs everywhere did more for learnability than any onboarding. Next up: the Amber chat panel, sharing and reordering chapters.

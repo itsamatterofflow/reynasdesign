@@ -82,7 +82,7 @@ const code: Record<string, string> = {
   { label: 'Pop-up', border: 'dashed' },
 ] }]} />`,
   Palette: `<Palette colors={[{ name: 'Navy', hex: '#221952', use: 'Body text' }]} />`,
-  TypeScale: `<TypeScale fontsHref="https://fonts.googleapis.com/css2?family=Mulish:wght@700" styles={[
+  TypeScale: `<TypeScale color="#221952" fontsHref="https://fonts.googleapis.com/css2?family=Mulish:wght@700" styles={[
   { name: 'Header 1', family: 'Mulish', size: 84, weight: 700, sample: 'Use Smarter Links', use: 'Hero' },
 ]} />`,
   ArtCard: `<ArtCard src="/brands/x/graphics/hero.svg" label="Alt text" title="Hero" caption="Where it's used" />`,
@@ -252,6 +252,7 @@ const when: Record<string, string> = {
               {n === 'Palette' && <Palette colors={[{ name: 'Navy', hex: '#221952', use: 'Body text' }, { name: 'Sky', hex: '#82D6FF', use: 'Primary buttons only' }]} />}
               {n === 'TypeScale' && (
                 <TypeScale
+                  color="#221952"
                   fontsHref="https://fonts.googleapis.com/css2?family=Mulish:wght@400;700&display=swap"
                   styles={[
                     { name: 'Header 3', family: 'Mulish', size: 36, weight: 700, sample: 'Assign, Reserve, Share', use: 'Card titles' },

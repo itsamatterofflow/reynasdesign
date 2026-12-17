@@ -16,9 +16,35 @@ links:
     href: https://claude.ai/artifact/8nZJnRRFXpTazvxpbeGsyz
 ---
 
+## The goal
+
+Amber had to feel at home on a Mac and an iPhone. Writers shouldn't have to learn a new set of controls just to write. A small team also needed one source of truth, so screens didn't drift apart.
+
+<Grid cols={3}>
+  <Card title="Feel native" text="Apple's controls and names, so nothing feels new." />
+  <Card title="Ship fast" text="Build a screen from parts, not from scratch." />
+  <Card title="Pass AA" text="Readable in light and dark, at every size." />
+</Grid>
+
 ## Why Apple's patterns
 
-Amber had to feel at home on a Mac and an iPhone. Writers shouldn't have to learn a new set of controls just to write. So I named tokens the way Apple does (primary, secondary, tertiary) and used SF type, then tinted everything with the brand's parchment and amber.
+I named tokens the way Apple does (primary, secondary, tertiary) and used SF type, then tinted everything with the brand's parchment and amber. A developer who knows Apple's system already knows where things go.
+
+## What the audit found
+
+I went through the Figma file before adding anything new.
+
+<Table caption="What I found in the Figma file and what I changed">
+
+| Area | What I found | What I did |
+| --- | --- | --- |
+| Small text | Secondary text was 3.8:1, used for small labels. That fails WCAG AA. | Added an AA-safe secondary color for anything under 18px. |
+| Token names | Variables were named by role, like Apple's. | Kept the names, so Figma and code match. |
+| Delete alerts | The button said OK. | Changed it to Delete, so the button names the action. |
+
+</Table>
+
+{/* Add any other audit findings here. */}
 
 ## Three principles
 
@@ -28,15 +54,53 @@ Amber had to feel at home on a Mac and an iPhone. Writers shouldn't have to lear
   <Card title="Native first, warm second" text="Apple patterns, Amber palette." />
 </Grid>
 
+## Color tokens
+
+Every color has a role name, and light and dark share the same names. Swapping themes swaps values, never names.
+
+<Palette colors={[
+  { name: 'background/primary', hex: '#FBFAF8', use: 'The page, clickable surfaces' },
+  { name: 'background/secondary', hex: '#E4E0D3', use: 'Borders and dividers' },
+  { name: 'brand/primary', hex: '#362F15', use: 'Links and primary actions' },
+  { name: 'text/primary', hex: '#443F2D', use: 'Main text' },
+  { name: 'text/secondary-aa', hex: '#665E46', use: 'Small secondary text' },
+]} />
+
 ## The contrast fix
 
-An audit found the secondary text color at 3.8:1, used for small labels. That fails WCAG AA. I added an AA-safe secondary color for anything under 18px and kept the original for icons and large text. The coded prototype passes axe in both themes.
+The original secondary text color stays for icons and large text. Anything under 18px now uses the AA-safe one. The coded prototype passes axe in both themes.
+
+<BeforeAfter
+  ratio="16/9"
+  before={{ src: '/brands/cleft-ai/design-system/contrast-before.jpg', label: 'Small label in the original secondary color, 3.8:1 (add later)', caption: 'Small labels failed AA at 3.8:1.' }}
+  after={{ src: '/brands/cleft-ai/design-system/contrast-after.jpg', label: 'Same label in the AA-safe secondary color (add later)', caption: 'The AA-safe color for small text.' }}
+/>
 
 <Screen src="/brands/cleft-ai/design-system/color.jpg" label="Color page with contrast badges for each token" caption="Every swatch shows its contrast, worked out live." frame="browser" />
 
+## Type scale
+
+Apple's text styles for the interface, and New York for the manuscript.
+
+<TypeScale color="#443F2D" styles={[
+  { name: 'Large Title', family: 'SF Pro', size: 26, weight: 700, lineHeight: 32, sample: 'Welcome to Amber', use: 'Window titles' },
+  { name: 'Title 2', family: 'SF Pro', size: 17, weight: 700, lineHeight: 22, sample: 'Notes', use: 'Section heads' },
+  { name: 'Body', family: 'SF Pro', size: 13, weight: 400, lineHeight: 16, sample: 'Ask Amber a question', use: 'Default interface text' },
+  { name: 'Callout', family: 'SF Pro', size: 12, weight: 590, lineHeight: 15, sample: 'Add Context', use: 'Buttons' },
+  { name: 'Subheadline', family: 'SF Pro', size: 11, weight: 590, lineHeight: 14, sample: 'Chapter 3', use: 'Tab labels, thumbnail titles' },
+  { name: 'Editor heading', family: 'New York', size: 24, weight: 700, lineHeight: 30, sample: 'Chapter Three', use: 'Headings in the manuscript' },
+  { name: 'Editor body', family: 'New York', size: 15, weight: 400, lineHeight: 20, sample: 'The lamp was still warm when she found the letter.', use: 'Manuscript text' },
+]} />
+
 ## Components
 
-Button, tab item, Ask Amber bar, recording bar, section thumbnail, options menu, alert, notes panel, template chip, text field, stats and bottom sheet. Each one has docs, do and don't pairs and accessibility notes.
+Twelve components, each with docs, do and don't pairs and accessibility notes.
+
+<Grid cols={3}>
+  <Card title="AI" items={['Ask Amber bar', 'Recording bar', 'Options menu']} />
+  <Card title="Writing space" items={['Section thumbnail', 'Notes panel', 'Stats', 'Tab item']} />
+  <Card title="Controls" items={['Button', 'Template chip', 'Text field', 'Alert', 'Bottom sheet']} />
+</Grid>
 
 <Screen src="/brands/cleft-ai/design-system/ask-docs.jpg" label="Docs page for the Ask Amber bar with variants and states" caption="Storybook-style docs with live props." frame="browser" />
 
@@ -44,4 +108,12 @@ Button, tab item, Ask Amber bar, recording bar, section thumbnail, options menu,
 
 I turned the Figma variables into CSS tokens and built the components in React. Every screen in the Amber prototype uses only system tokens.
 
-<Screen src="/brands/cleft-ai/design-system/components.jpg" label="Ask bar in light and dark, paragraph menu, recording bar and note cards" caption="One bar, three verbs." frame="none" />
+The Ask bar is the heart of the system, so you can try it here. It's the real component from the prototype: one bar for questions and commands, reached from the ¶ handle on any paragraph or from Cmd K.
+
+<Playground src="/playground/amber" title="Amber Ask bar playground" height={600} caption="Try it: hover a paragraph and click ¶, press Cmd K, or pick something from Try these. Switch to dark to see the same tokens in the dark theme." />
+
+## Next
+
+{/* Add what the team did with the system, or what you'd add next. */}
+
+The system became the base for every Amber screen on Mac, iPhone and the web.

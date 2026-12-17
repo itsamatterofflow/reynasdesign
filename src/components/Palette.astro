@@ -35,7 +35,7 @@ const textOn = (bg: string) => (contrast(bg, DARK) >= contrast(bg, '#FFFFFF') ? 
     return (
       <figure class="palette__color">
         <div class="palette__base" style={`background:${base};color:${textOn(base)}`}>
-          <span class="palette__name">{c.name}</span>
+          <span class="palette__name">{c.name.split('/').map((part, i) => (i ? <>/<wbr />{part}</> : part))}</span>
           <span class="palette__hex">{base}</span>
         </div>
         <ol class="palette__tints" aria-label={`${c.name} tints`}>
