@@ -1,0 +1,55 @@
+---
+title: AppFit V2 design system
+headline: One Material 3 system so web, iPhone and Android felt like the same product.
+brand: appfit
+type: Design System
+order: 1
+summary: Light and dark role tokens, 11 components with every state, and interaction specs engineers could build from on three platforms.
+role: Product designer
+tools: [Figma, Material 3, React]
+cover: /brands/appfit/design-system/cover.jpg
+coverLabel: AppFit design system introduction page with a metric card and primary button
+process: [Audit, Define, Design, Build, Adopt]
+links:
+  - label: Browse the design system
+    href: https://claude.ai/artifact/QZ6VaXc839zYmvxAaK9zwe
+  - label: View React prototype
+    href: https://itsamatterofflow.github.io/appfit-prototype/
+---
+
+## Why Material 3
+
+AppFit shipped on Flutter for Android, iPhone and the web. Material 3 gave the engineers names they already knew, so a spec that said `primary container` meant the same thing to everyone. I wrote interaction specs and acceptance criteria for every new and existing component on top of it.
+
+## Three principles
+
+<Grid cols={3}>
+  <div class="card"><h3>Numbers first</h3><p>The number is the biggest thing on any card.</p></div>
+  <div class="card"><h3>One clear next step</h3><p>Every screen, even an empty one, has one primary action.</p></div>
+  <div class="card"><h3>Roles, not hex codes</h3><p>Every color has a light and a dark value.</p></div>
+</Grid>
+
+## Tokens in light and dark
+
+Every component uses role tokens from the Figma **theme appearance** collection, never a raw color. Dark mode came for free. The color page works out each token's contrast live, which is how I caught one to fix: error text on its banner is 4.4:1, just under AA. I proposed a darker red (5.2:1).
+
+<Screen src="/brands/appfit/design-system/color.jpg" label="Color page with light and dark values and live contrast badges for each role token" caption="Contrast is calculated from the real tokens, not typed in." frame="browser" />
+
+## Components with every state
+
+Button, text field, select field, code input, banner, chip, metric list item, metric card, avatar, side navigation and dialog. Each one has live controls, all its states, do and don't pairs, accessibility notes and a React snippet that matches the prototype's props.
+
+<Grid cols={2}>
+  <Screen src="/brands/appfit/design-system/button.jpg" label="Button component on the canvas with editable props for label, variant, size and icon" caption="Change a prop, the button updates." frame="browser" />
+  <Screen src="/brands/appfit/design-system/card-docs.jpg" label="Metric card docs showing default, loading and error states and a do and don't pair" caption="States and a do and don't for the metric card." frame="browser" />
+</Grid>
+
+## Built in code
+
+I turned the Figma variables into CSS tokens and built every component in React for the prototype. The same tokens drive both themes, so the dark text field below needed no extra code.
+
+<Screen src="/brands/appfit/design-system/textfield-dark.jpg" label="Text field in dark mode showing the error state with its message" caption="Error state in dark mode." frame="browser" />
+
+## What's next
+
+Point `on-error-container` at the darker red, then document the pieces still only in Figma: the date range picker, chart building blocks and the mobile sheet.

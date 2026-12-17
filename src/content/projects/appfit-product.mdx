@@ -1,0 +1,93 @@
+---
+title: 'AppFit: dashboard and onboarding'
+headline: Product managers wanted answers fast. The old dashboard made them dig.
+brand: appfit
+type: Product
+order: 2
+summary: A guided setup and a number-first dashboard for an analytics tool that finds UX friction.
+role: Product designer
+timeline: 6 months
+team: 5 people, including a product manager and engineers
+tools: [Figma, FigJam, Jira, Miro, Flutter]
+cover: /brands/appfit/product/cover.jpg
+coverLabel: AppFit Summary page with a New Installs chart, recommended metrics and an activity feed
+process: [Empathize, Define, Ideate, Prototype, Test]
+builtOn: [appfit-design-system]
+links:
+  - label: View React prototype
+    href: https://itsamatterofflow.github.io/appfit-prototype/
+  - label: Browse the design system
+    href: https://claude.ai/artifact/QZ6VaXc839zYmvxAaK9zwe
+---
+
+## The goal
+
+AppFit needed people to stay before it could charge them: keep users in the app by Q2, start pricing by Q3. To get there I worked on three things: the product's UI and UX, the marketing site, and the sign-up flow.
+
+## What PMs told me
+
+I needed to know what a PM checks first and what makes them give up. I interviewed five product managers, ages 35 to 50, from entry level to 10+ years. Newer PMs lost hours to spreadsheets. Senior PMs wanted a dashboard they could trust.
+
+<Grid cols={3}>
+  <div class="card"><h3>They live in metrics</h3><p>Every decision starts with a number.</p></div>
+  <div class="card"><h3>They want it fast</h3><p>Simple beats powerful when you're busy.</p></div>
+  <div class="card"><h3>First impressions count</h3><p>Onboarding decides if they come back.</p></div>
+</Grid>
+
+## Where AppFit fits
+
+Amplitude is powerful but hard for non-technical teams. Mixpanel is more approachable but still event-based. Firebase Analytics leans toward mobile and marketing. The opening was clear dashboards and fast answers for people who aren't analytics experts.
+
+## Wireframes
+
+Since every decision starts with a number, the summary page leads with Focused Metrics, then other metrics, data connectors, and activity. Detail pages add the trend, permissions by role and comments.
+
+<Grid cols={2}>
+  <Screen label="Summary page wireframe" />
+  <Screen label="Metric detail wireframe" />
+</Grid>
+
+## Before and after: dashboard
+
+The old summary page was static and text-heavy, so PMs had to read to find their number. Now a team focus sits at the top, one focused metric gets the chart, and recommended metrics and activity sit beside it.
+
+<Grid cols={2}>
+  <Screen label="Original text-heavy AppFit dashboard" />
+  <Screen src="/brands/appfit/product/summary-week1.jpg" label="Redesigned Summary page with team focus, a New Installs chart and recommended metrics" frame="browser" />
+</Grid>
+
+## Before and after: onboarding
+
+New users typed in metrics by hand, and the tips vanished once they closed a banner. Now five quick questions set up the project, a checklist stays in the sidebar (Connect Data, Map Events, Invite Team, Finalize), and every field shows a sample value.
+
+<Grid cols={2}>
+  <Screen src="/brands/appfit/product/onboarding.jpg" label="Tell Us About Your Product screen with one-tap answer chips for age, industry, platform, focus and metric" frame="browser" />
+  <Screen src="/brands/appfit/product/summary-start.jpg" label="First-time Summary page with a welcome message and an empty focused metric ready to set up" frame="browser" />
+</Grid>
+
+## A working prototype
+
+Static screens can't show AppFit after a week of data, so I built a React prototype with a demo panel that jumps between first time, 1 day, 1 week and 1 year. Every form, loading state and error works.
+
+<Grid cols={2}>
+  <Screen src="/brands/appfit/product/metrics-week1.jpg" label="Metrics page after one week with New Accounts and New Installs cards and a team metric error" frame="browser" />
+  <Screen src="/brands/appfit/product/metric-details.jpg" label="New Installs detail page with a 12-week bar chart and weekly table" frame="browser" />
+</Grid>
+
+<Grid cols={3}>
+  <Screen src="/brands/appfit/product/summary-mobile.jpg" label="Summary screen on a phone" frame="phone" ratio="390/844" />
+  <Screen src="/brands/appfit/product/metrics-mobile-dark.jpg" label="Metrics list on a phone in dark mode" frame="phone" ratio="390/844" />
+  <Screen src="/brands/appfit/product/metric-editor.jpg" label="New metric side sheet with owner, category, type and value format fields" frame="none" />
+</Grid>
+
+## Testing
+
+I tested with five PMs from the same range as the interviews. Most found the new onboarding simpler. Three of five asked what certain metrics meant during setup. Two of five said onboarding could have fewer steps.
+
+## What I learned
+
+Newer PMs need it simple and senior PMs need oversight, so I led with one focused metric and kept detail one click away. Onboarding is about trust: if setup confuses people, they won't trust the numbers after it.
+
+## Next
+
+Personalization by role, more integrations, and A/B tests on the marketing site's message.
