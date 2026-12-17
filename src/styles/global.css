@@ -200,13 +200,6 @@ section {
   text-transform: uppercase;
   margin: 0 0 12px;
 }
-.t-kicker {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--ink-2);
-  margin: 0 0 20px;
-}
-
 /* Home */
 .t-hero {
   display: flex;
