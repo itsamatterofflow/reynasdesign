@@ -988,7 +988,9 @@ a.work-card:hover .work-card__title {
   border: 1px solid var(--ink-2);
 }
 .screen--phone {
-  max-width: 320px;
+  /* Small enough that a whole phone screen (390x844) fits on screen with room for its caption */
+  max-width: min(280px, calc(70vh * 390 / 844));
+  max-width: min(280px, calc(70svh * 390 / 844));
 }
 .screen--phone img,
 .screen--phone .screen__placeholder {
