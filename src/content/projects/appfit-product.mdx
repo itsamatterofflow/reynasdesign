@@ -65,6 +65,17 @@ New users typed in metrics by hand, and the tips vanished once they closed a ban
   <Screen src="/brands/appfit/product/summary-start.jpg" label="First-time Summary page with a welcome message and an empty focused metric ready to set up" frame="browser" />
 </Grid>
 
+## Built on one design system
+
+Engineers were building on Android, iPhone and the web at once, so every screen had to come from the same parts. I built the AppFit V2 design system on Material 3 and wrote interaction specs and acceptance criteria for each component. The dashboard and onboarding above use only its tokens and components.
+
+<Grid cols={2}>
+  <Screen src="/brands/appfit/design-system/card-docs.jpg" label="Metric card docs showing default, loading and error states and a do and don't pair" caption="The metric card, with every state drawn." frame="browser" />
+  <Screen src="/brands/appfit/design-system/textfield-dark.jpg" label="Text field in dark mode showing the error state with its message" caption="Role tokens make dark mode free." frame="browser" />
+</Grid>
+
+<div class="card"><h3>11 components, light and dark</h3><p>Button, text field, select field, code input, banner, chip, metric list item, metric card, avatar, side navigation and dialog. <a href="https://itsamatterofflow.github.io/appfit-prototype/design-system/">Browse the design system</a></p></div>
+
 ## A working prototype
 
 Static screens can't show AppFit after a week of data, so I built a React prototype with a demo panel that jumps between first time, 1 day, 1 week and 1 year. Every form, loading state and error works.
