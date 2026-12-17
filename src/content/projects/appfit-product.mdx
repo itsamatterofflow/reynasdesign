@@ -78,17 +78,24 @@ Engineers were building on Android, iPhone and the web at once, so every screen 
 
 ## A working prototype
 
-Static screens can't show AppFit after a week of data, so I built a React prototype with a demo panel that jumps between first time, 1 day, 1 week and 1 year. Every form, loading state and error works.
+Static screens can't show AppFit after a week of data, so I built a React prototype with a demo panel that jumps between first time, 1 day, 1 week and 1 year. Every form, loading state and error works. All numbers are demo data.
+
+[Try the prototype](https://itsamatterofflow.github.io/appfit-prototype/)
+
+### Desktop
 
 <Grid cols={2}>
-  <Screen src="/brands/appfit/product/metrics-week1.jpg" label="Metrics page after one week with New Accounts and New Installs cards and a team metric error" frame="browser" />
-  <Screen src="/brands/appfit/product/metric-details.jpg" label="New Installs detail page with a 12-week bar chart and weekly table" frame="browser" />
+  <Screen src="/brands/appfit/product/metrics-week1.jpg" label="Metrics page after one week with New Accounts and New Installs cards and a team metric error" caption="Metrics after one week. Each card leads with its number, and a broken metric says so on the card." frame="browser" />
+  <Screen src="/brands/appfit/product/metric-details.jpg" label="New Installs detail page with a 12-week bar chart and weekly table" caption="Metric details. A 12-week chart with the weekly totals in a table below it." frame="browser" />
 </Grid>
 
-<Grid cols={3}>
-  <Screen src="/brands/appfit/product/summary-mobile.jpg" label="Summary screen on a phone" frame="phone" ratio="390/844" />
-  <Screen src="/brands/appfit/product/metrics-mobile-dark.jpg" label="Metrics list on a phone in dark mode" frame="phone" ratio="390/844" />
-  <Screen src="/brands/appfit/product/metric-editor.jpg" label="New metric side sheet with owner, category, type and value format fields" frame="none" />
+<Screen src="/brands/appfit/product/metric-editor.jpg" label="New metric side sheet with owner, category, type and value format fields" caption="New metric. A side sheet keeps the metrics list in view while you set the name, owner, format and data source." frame="browser" />
+
+### Mobile
+
+<Grid cols={2}>
+  <Screen src="/brands/appfit/product/summary-mobile.jpg" label="Summary screen on a phone" caption="Summary. The team focus and focused metric come first." frame="phone" ratio="390/844" />
+  <Screen src="/brands/appfit/product/metrics-mobile-dark.jpg" label="Metrics list on a phone in dark mode" caption="Metrics in dark mode. Navigation moves to a bottom bar." frame="phone" ratio="390/844" />
 </Grid>
 
 ## Testing
