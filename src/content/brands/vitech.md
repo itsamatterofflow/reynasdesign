@@ -1,4 +1,5 @@
 ---
+hidden: true
 name: Vitech
 tagline: Model-based systems engineering (MBSE) software for enterprise engineers. I lead its design language, from the logo to the products.
 order: 1

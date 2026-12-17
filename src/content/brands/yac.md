@@ -1,4 +1,5 @@
 ---
+hidden: true
 name: Yac
 tagline: Async voice messaging for remote teams. As UX lead, I owned the design system, the product UX and the website.
 order: 6
