@@ -9,8 +9,9 @@ role: Brand and design system designer
 timeline: 2 weeks (inside the 6 week project)
 team: Me, a product manager, a developer
 tools: [Figma, FigJam]
-cover: /brands/slink/design-system/cover.jpg
-coverLabel: Slink component gallery
+cover: /brands/slink/design-system/cover.svg
+coverLabel: The Slink landing page scrolling in a rounded desktop window next to a phone, on a sky blue background with flat half circles, triangles, sparkles and a slink.com/yourword pill
+coverFrame: none
 process: [Mood board, Palette, Type, Components, Document]
 links:
   - label: See the live components
@@ -21,16 +22,164 @@ links:
 
 The old Slink site had decent bones but no system. Colors changed from section to section, spacing was cramped, and every button looked a little different. Before redesigning a single page, I wanted one set of decisions we could reuse everywhere.
 
+## Who it's for
+
+A brand has to win over the people who use it. Slink has two kinds: people who want a link that's easy to remember, and people who will pay to keep one. I wrote a persona for each so every brand choice had someone to answer to.
+
+<Grid cols={2}>
+  <Persona
+    name="Jordan Lee"
+    role="Social media manager for a few local brands"
+    quote="I didn't know if I had to sign up first or just paste my link."
+    goals={[
+      'A short link that fits in a bio and sounds right said out loud',
+      'Set one up in a minute, without making an account first',
+      'See which posts actually get clicks',
+    ]}
+    frustrations={[
+      'Links in posts and videos aren\'t clickable',
+      'The handle or domain they want is already taken',
+      'Long tracking links look like spam',
+    ]}
+    pays="Not at first. Jordan starts with a free Slink and only pays $99 a year once a link proves it works."
+  />
+  <Persona
+    name="Maya Ortiz"
+    role="Owner of Cocoa Roastery, a small chocolate shop"
+    quote="If that word is mine, I want to know what it costs to keep it."
+    goals={[
+      'Own slink.com/cocoa-roastery before someone else claims it',
+      'Send flyer and radio traffic to the shop, the menu and classes with subslinks',
+      'Know when a link renews, before it stops working',
+    ]}
+    frustrations={[
+      'Fees that only show up at checkout',
+      'Tools built for marketers, full of features she\'ll never use',
+      'Finding out a link died after customers hit it',
+    ]}
+    pays="Yes. She pays $99 a year for her main Slink, and would pay $999 a year for a short premium word like slink.com/cafe."
+  />
+</Grid>
+
+Jordan needed the brand to feel friendly and quick. Maya needed it to feel safe enough to trust with money. That tension shaped the palette below.
+
+## Inspiration
+
+Before I picked a single color, I pulled together two kinds of work. First, the link shorteners Slink competes with: Bitly, TinyURL, Tiny.cc and Short.io. Most of them look like banks, all blue and gray, and none of them is memorable. That's the trap I wanted to avoid. Second, bold, playful sites like Gumroad, which was my biggest influence. Its neubrutalist style uses thick black outlines, flat bright colors, hard shadows and chunky shapes, and it still sells to people who are trusting it with their money. That's exactly the balance Slink needed for Jordan and Maya.
+
+<div class="masonry">
+  <div style="--rows:4"><Screen src="/brands/slink/design-system/inspiration/inspo-1.jpg" label="Bitly home page: Short links, big results, with a blue button and a flat illustration" frame="none" /></div>
+  <div style="--rows:4"><Screen src="/brands/slink/design-system/inspiration/inspo-2.jpg" label="TinyURL home page: a dark teal page with a plain link form and a green button" frame="none" /></div>
+  <div style="--rows:4"><Screen src="/brands/slink/design-system/inspiration/inspo-3.jpg" label="Tiny.cc home page: a gray page crowded with a form, a signup box and ads" frame="none" /></div>
+  <div style="--rows:12"><Screen src="/brands/slink/design-system/inspiration/inspo-4.jpg" label="Short.io landing page, full length: hand-drawn illustrations with dotted patterns, cream sections and black buttons" frame="none" /></div>
+  <div style="--rows:4"><Screen src="/brands/slink/design-system/inspiration/inspo-5.jpg" label="Productivity app hero: Collaborate, Manage, Productivity, with phone screens on a rainbow gradient card" frame="none" /></div>
+  <div style="--rows:4"><Screen src="/brands/slink/design-system/inspiration/inspo-6.jpg" label="Reviwo hero: Boost sales with more reviews now, with chunky orange, blue and lavender cards and thick black line drawings" frame="none" /></div>
+  <div style="--rows:4"><Screen src="/brands/slink/design-system/inspiration/inspo-7.jpg" label="UpSkill hero: Learn new skills faster, with cutout photos on yellow and lavender shapes, black outlines and a tilted sticker" frame="none" /></div>
+  <div style="--rows:7"><Screen src="/brands/slink/design-system/inspiration/inspo-8.jpg" label="Gumroad pricing page on a phone: a yellow hero with outlined coins, then a lavender panel with 10% + $0.50 in big type" frame="none" /></div>
+  <div style="--rows:5"><Screen src="/brands/slink/design-system/inspiration/inspo-9.jpg" label="Gumroad features page: a bright yellow hero, Built for new beginnings, with black outlined doodles and a pink panel" frame="none" /></div>
+</div>
+
+What I took from it: the black outlines and offset shadows on Slink's cards and buttons, a few loud colors used flat, and pills and shapes that tilt a little so the page never feels stiff. From the competitors, I took what not to do: no wall of blue, no crowded forms, no ads.
+
+### Graphics, color and type ideas
+
+I also saved neubrutalist work that had the mood I wanted: posters, a website, an app, UI kits and color swatches. Each one taught me something different.
+
+<div class="refboard">
+  <div class="refboard__col">
+    <Screen src="/brands/slink/design-system/inspiration/ref-poster.jpg" label="A pink poster with big chunky black type in outlined window frames, a smiley face, flower shapes, starbursts and a checkerboard strip" caption="Graphics: window frames and stickers." frame="none" />
+    <Screen src="/brands/slink/design-system/inspiration/ref-app.jpg" label="Three phone screens in a neubrutalist finance app: rounded cards in orange, green and pink, thick outlines, pill filters and cartoon food characters" caption="Product: the style in a real app, round and friendly." frame="none" />
+    <Screen src="/brands/slink/design-system/inspiration/ref-components.jpg" label="A neubrutalist UI kit: pill buttons, tabs, toggles, a search field and progress bars, all with bold borders and hard shadows in coral, purple, teal and yellow" caption="Components: bold borders, pills and clear states." frame="none" />
+  </div>
+  <div class="refboard__col">
+    <Screen src="/brands/slink/design-system/inspiration/ref-site.jpg" label="A neubrutalist website: a huge black headline, purple and lime blocks, outlined feature cards, a stats bar and a sign up form" caption="Layout: a whole site built from outlined cards." frame="none" />
+    <Screen src="/brands/slink/design-system/inspiration/ref-swatches.jpg" label="A grid of 24 color swatches on yellow, each in a white outlined card with its hex code, from soft pastels to bright pinks, blues and purples" caption="Color: soft and bright swatches, each with an outline." frame="none" />
+    <Screen src="/brands/slink/design-system/inspiration/ref-joy.jpg" label="The words The Joy Set in bubbly hand-drawn letters, repeated on squares of orange, pink, green, lavender, yellow and blue" caption="Color: one word in many color pairs." frame="none" />
+  </div>
+  <div class="refboard__col">
+    <Screen src="/brands/slink/design-system/inspiration/ref-here.jpg" label="A blue poster: Find peace in the right here, right now, in chunky white letters with black outlines on orange and yellow starburst badges, with smiling clouds" caption="Type: chunky letters on starburst badges." frame="none" />
+    <Screen src="/brands/slink/design-system/inspiration/ref-yes.jpg" label="Yes! It's here! in tall, bouncy hand-drawn white letters with a coral shadow on a blue background" caption="Type: big, bouncy letters with a flat shadow." frame="none" />
+    <Screen src="/brands/slink/design-system/inspiration/ref-slides.jpg" label="A neubrutalist slide template: flat yellow, pink, purple and blue blocks, photos in thick outlined frames, red starbursts and wavy blue strokes" caption="Color: a few loud colors, used flat, in big blocks." frame="none" />
+  </div>
+</div>
+
+My design isn't a copy of any of these. I kept the spirit and made it Slink's own:
+
+- **Color.** The same idea of loud, flat color, but tuned to Slink: navy, purple, sky, yellow, pink and lavender. Every color that holds text passes AA contrast.
+- **Outlines.** Navy instead of black, so the style feels friendly instead of harsh.
+- **Buttons.** Round pills with sparkle icons, in yellow, sky or outlined, instead of hard boxes.
+- **Graphics.** The starbursts became sparkles, and the wavy strokes became the slinky, which ties back to the logo.
+- **Type.** Mulish for headlines and text, because its round letters match the pills. Poppins in all caps for small labels.
+
+<small>Screenshots of other products and designs, collected for reference. The Gumroad screenshots were taken in December 2026. Neo-Brutalism presentation template by Specifik Template (Envato Elements). Neo Brutalism UI Component Library, found on Pinterest. "Self Love" poster by faa (@off.mine_), found on Pinterest. Color swatches by Sepidy (sepidy.com). The other posters, the website and the app were found on Pinterest, and I couldn't find who made them.</small>
+
+## Logo
+
+The logo is a wordmark, not a symbol. Slink sells words, so the name itself should be the thing people remember. A new brand with an abstract icon has to pay to teach people what it means. A word works on day one.
+
+- **The tilde in front came first.** It's what drove the whole logo. Twitter has @ for people and hashtags have # for topics, and I wanted Slink to have its own symbol people could type and say. So a Slink can be written as ~shop or ~chocolate-bar, and anyone who knows the brand reads it as slink.com/shop. Putting the ~ in front of the name teaches that habit every time someone sees the logo.
+- **The period at the end** makes it sound sure of itself. Slink. Done.
+- **Heavy, rounded letters** stay readable at small sizes, like a social avatar or the corner of a banner ad.
+
+### Slinky
+
+The slinky is the wavy line that shows up under links and headings. It's named after the toy: a coil that stretches as long as you need it. It isn't a separate decoration. It's the tilde from the logo, stretched out: the ~ in front of Slink is one piece of the slinky. So every time a link gets underlined, it quietly repeats the logo.
+
+<figure class="slinky">
+  <div class="slinky__hero">
+    <p class="slinky__logo" aria-hidden="true"><span>~</span>Slink.</p>
+    <div class="slinky__piece" aria-hidden="true">
+      <span class="slinky__line"></span>
+      <span class="slinky__line slinky__line--one"></span>
+    </div>
+    <p class="slinky__note">One wave of the slinky is the tilde in the logo.</p>
+  </div>
+  <div class="slinky__use">
+    <p class="slinky__link">slink.com/<b>shop</b><span class="slinky__line"></span></p>
+    <p class="slinky__note">Under a link</p>
+  </div>
+  <div class="slinky__tiles">
+    <div class="slinky__tile" style="background:#221952;color:#FFC900"><span class="slinky__line"></span><span class="slinky__name">Yellow on navy</span></div>
+    <div class="slinky__tile" style="background:#FFC900;color:#221952"><span class="slinky__line"></span><span class="slinky__name">Navy on yellow</span></div>
+    <div class="slinky__tile" style="background:#82D6FF;color:#421E8D"><span class="slinky__line"></span><span class="slinky__name">Purple on sky</span></div>
+    <div class="slinky__tile" style="background:#FF73DE;color:#221952"><span class="slinky__line"></span><span class="slinky__name">Navy on pink</span></div>
+    <div class="slinky__tile" style="background:#AE62FF;color:#FFFFFF"><span class="slinky__line"></span><span class="slinky__name">White on lavender</span></div>
+    <div class="slinky__tile" style="background:#FFFFFF;color:#AE62FF"><span class="slinky__line"></span><span class="slinky__name">Lavender on white</span></div>
+  </div>
+  <figcaption>The slinky in the palette. It's decoration only, so it never carries meaning on its own.</figcaption>
+</figure>
+
+### Sketches
+
+I tried several directions on paper first, so I could throw out ideas quickly before spending time in Figma.
+
+<Grid cols={3}>
+  <Screen src="/brands/slink/design-system/logo/sketch-1.jpg" label="Logo sketch 1 (add later)" ratio="4/3" frame="none" />
+  <Screen src="/brands/slink/design-system/logo/sketch-2.jpg" label="Logo sketch 2 (add later)" ratio="4/3" frame="none" />
+  <Screen src="/brands/slink/design-system/logo/sketch-3.jpg" label="Logo sketch 3 (add later)" ratio="4/3" frame="none" />
+</Grid>
+
+### Skeleton and animation
+
+The skeleton shows the grid and shapes the logo is built on, so it stays the same every time someone redraws or resizes it. The animation gives the logo a moment to come alive in videos and social posts, where things that move get noticed.
+
+<Grid cols={2}>
+  <Screen src="/brands/slink/design-system/logo/skeleton.jpg" label="Logo skeleton: the grid and shapes the logo is built on (add later)" ratio="16/10" frame="none" />
+  <Screen src="/brands/slink/design-system/logo/animation.gif" label="Logo animation (add later)" ratio="16/10" frame="none" />
+</Grid>
+
 ## Palette
 
 Link tools tend to look like banks: navy, gray, done. Slink's users are social media managers and small shops, so I pushed for something friendlier. Deep navy and purple carry the text and trust. Sky blue is the one color that means "click me." Yellow, pink and lavender are for sections and illustrations only, never for actions.
 
-<Grid cols={4}>
-  <div class="card"><h3>Navy #221952</h3><p>Body text and dark sections.</p></div>
-  <div class="card"><h3>Purple #421E8D</h3><p>Headings.</p></div>
-  <div class="card"><h3>Sky #82D6FF</h3><p>Primary buttons only.</p></div>
-  <div class="card"><h3>Yellow #FFC900</h3><p>Section color and tertiary buttons.</p></div>
-</Grid>
+<Palette colors={[
+  { name: 'Navy', hex: '#221952', use: 'Body text and dark sections.' },
+  { name: 'Purple', hex: '#421E8D', use: 'Headings.' },
+  { name: 'Sky', hex: '#82D6FF', use: 'Primary buttons only.' },
+  { name: 'Yellow', hex: '#FFC900', use: 'Section color and tertiary buttons.' },
+  { name: 'Pink', hex: '#FF73DE', use: 'Sections and illustrations.' },
+  { name: 'Lavender', hex: '#AE62FF', use: 'Sections, illustrations and the "Slink" highlight.' },
+]} />
 
 I checked every text pairing against WCAG AA. One label gray failed, so I darkened it until it passed 4.5:1.
 
@@ -38,11 +187,186 @@ I checked every text pairing against WCAG AA. One label gray failed, so I darken
 
 A rounded geometric display face for big, friendly headlines, and a humanist sans for everything you actually read. Buttons are pills. Inputs get an 8px radius. Sections get huge rounded corners, so the page feels soft as you scroll.
 
+### Typography scale
+
+The Figma file uses Lota Grotesque. For the coded site I matched it with Mulish, a free Google font, and kept Poppins for button labels. Seven styles cover every screen.
+
+<TypeScale
+  fontsHref="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;900&family=Poppins:wght@700&display=swap"
+  styles={[
+    { name: 'Header 1', family: 'Mulish', size: 84, weight: 700, lineHeight: 1.05, sample: 'Use Smarter Links', use: 'Hero headline' },
+    { name: 'Header 2', family: 'Mulish', size: 70, weight: 600, lineHeight: 72, sample: 'How to Slink', use: 'Section titles' },
+    { name: 'Sub-header', family: 'Mulish', size: 64, weight: 900, lineHeight: 79, sample: 'Own your words', use: 'Big section statements' },
+    { name: 'Header 3', family: 'Mulish', size: 36, weight: 700, sample: 'Assign, Reserve, Share', use: 'Card and step titles' },
+    { name: 'Text 3', family: 'Mulish', size: 24, weight: 400, lineHeight: 31, sample: 'Turn a long URL into something like slink.com/shop.', use: 'Lead paragraphs' },
+    { name: 'Text 2', family: 'Mulish', size: 16, weight: 600, sample: 'Paste the URL you want people to land on.', use: 'Body text and form fields' },
+    { name: 'Text 1', family: 'Poppins', size: 12, weight: 700, upper: true, sample: 'Claim your Slink', use: 'Buttons and labels' },
+  ]}
+/>
+
+### Graphics
+
+Line illustrations with flat pops of brand color, plus a small kit of shapes: starbursts, sparkles, a slanted box and a curved arrow. The people are always mid-motion, so the brand feels busy in a good way.
+
+<Grid cols={3}>
+  <ArtCard src="/brands/slink/design-system/graphics/hero.svg" label="Hero illustration: a person on a stool typing on a laptop, with speech bubbles and a second person waving" title="Hero" caption="The landing page's first impression." />
+  <ArtCard src="/brands/slink/design-system/graphics/promote.svg" label="Illustration of two people, one holding a laptop and one pointing, surrounded by small shapes" title="Promote" caption="Sits next to the “get and promote” copy." />
+  <ArtCard src="/brands/slink/design-system/graphics/faq-dancers.svg" label="Illustration of two people dancing with swirling lines and shapes" title="Dancers" caption="Keeps the FAQ from feeling dry." />
+  <ArtCard src="/brands/slink/design-system/graphics/graphic-01.svg" label="Illustration of one person walking with a star above" title="Walker" caption="A small spot illustration for cards." />
+  <ArtCard src="/brands/slink/design-system/graphics/flow-deco-top.svg" label="Decorative cluster of a pink half circle, purple triangles and a looping line" title="Flow decoration" caption="Frames the sign-up steps." />
+  <ArtCard
+    src={[
+      '/brands/slink/design-system/graphics/starburst-goback.svg',
+      '/brands/slink/design-system/graphics/star-12.svg',
+      '/brands/slink/design-system/graphics/slant-box.svg',
+      '/brands/slink/design-system/graphics/arrow-curve.svg',
+    ]}
+    label="Brand shapes: a yellow starburst, a twelve point star, a purple slanted box and a curved arrow"
+    title="Shape kit"
+    caption="Starburst, number star, slant box and curved arrow."
+  />
+</Grid>
+
+### Sketches
+
+Rough sketches of the illustrations before they became clean vector art. Sketching first let me get the poses and the energy right before worrying about lines.
+
+<Grid cols={3}>
+  <Screen src="/brands/slink/design-system/sketches/sketch-1.jpg" label="Sketch 1 (add later)" ratio="4/3" frame="none" />
+  <Screen src="/brands/slink/design-system/sketches/sketch-2.jpg" label="Sketch 2 (add later)" ratio="4/3" frame="none" />
+  <Screen src="/brands/slink/design-system/sketches/sketch-3.jpg" label="Sketch 3 (add later)" ratio="4/3" frame="none" />
+</Grid>
+
+## Voice and tone
+
+Slink should sound like a friend who's good with the internet. It's playful when things go right and plain when something goes wrong or costs money. Every message says what happened and what to do next.
+
+- **Name the word.** Messages repeat the person's own slink.com/word, so they never wonder which link we mean.
+- **Say the price.** Real numbers, said up front, never "premium pricing may apply."
+- **Use Slink as a verb.** "How to Slink" and "Paste the link you want to Slink" make the name stick.
+
+<Grid cols={2}>
+  <Screen src="/brands/slink/design-system/voice/right.jpg" label="Yellow graphic titled Playful when things go right. A Slink card reads: Account created. Continue to the dashboard to manage your new Slink! with an Open dashboard button, a slink.com/cocoa-roastery pill and the walker illustration" caption="Playful when things go right: the moment someone gets their word." frame="none" />
+  <Screen src="/brands/slink/design-system/voice/wrong.jpg" label="Sky blue graphic titled Plain when something goes wrong. A Slink card reads: slink.com/chocolate is taken. Try another keyword, with the field and a Try again button. Notes say it names the word, says what to do next, and skips Oops and blame" caption="Plain when something goes wrong: the real taken message." frame="none" />
+</Grid>
+
+<Screen src="/brands/slink/design-system/voice/not.jpg" label="Gray graphic titled Not Slink. A generic error box reads: Oops! Something went wrong. Error 409: The requested resource is unavailable. Please try again later. Premium pricing may apply to certain keywords, with an OK button. Pink notes call out: cute when it hurts, jargon, hidden price, dead end, and never names the word" caption="Not Slink: the same moment in a voice we never use. Every note is a rule it breaks." frame="none" />
+
+<div class="table-scroll">
+<table>
+  <caption class="visually-hidden">Slink microcopy: the moment, what Slink says, and why it's worded that way</caption>
+  <thead>
+    <tr><th scope="col">Moment</th><th scope="col">What Slink says</th><th scope="col">Why</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Main button</th>
+      <td><strong>Claim your Slink</strong></td>
+      <td>"Claim" says you're getting something you own, not just a link a machine made for you.</td>
+    </tr>
+    <tr>
+      <th scope="row">Word is taken</th>
+      <td>"slink.com/chocolate is taken. Try another keyword." The button changes to <strong>Try again</strong>.</td>
+      <td>No "Oops" and no blame. It names the word, says what to do, and puts the cursor back in the field.</td>
+    </tr>
+    <tr>
+      <th scope="row">Short, premium word</th>
+      <td>"Hey, that's a Premium Slink! Short and unique Slinks come with premium prices. These are $999/year."</td>
+      <td>A friendly heads-up first, then the real price before anyone pays. They have to tick a box to agree.</td>
+    </tr>
+    <tr>
+      <th scope="row">Link doesn't work</th>
+      <td>"That doesn't look like a web address. Try something like yoursite.com/page."</td>
+      <td>An example fixes the problem faster than a rule does.</td>
+    </tr>
+    <tr>
+      <th scope="row">Free Slink running out</th>
+      <td>"Your free Slink slink.com/cocoa expires in 3 days. Keep it for $99/year." Button: <strong>Keep it</strong>.</td>
+      <td>It's a reminder, not a threat. "Keep it" talks about what they'd lose, not about paying.</td>
+    </tr>
+    <tr>
+      <th scope="row">Deleting a Slink</th>
+      <td>"It stops redirecting right away, its subslinks are deleted too, and the word becomes available for anyone to claim."</td>
+      <td>No softening here. People should know exactly what they lose before they click.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
 ## Components
 
-Buttons (primary, secondary, tertiary, disabled, loading), text fields with focus, error and password states, pills, an accordion, a dialog, and a few brand pieces: the "slinky" squiggle divider, starburst badges and the ~Slink. wordmark.
+Every component lives in code as well as Figma, so I could hand the developer something real instead of a picture. Try them below: pick a component, change its properties and copy the code.
 
-<Screen src="/brands/slink/design-system/components.jpg" label="Component gallery from the React prototype" caption="The component gallery in the coded prototype. Every state from Figma has a matching coded state." />
+I kept the kit small on purpose. I only built what the landing page, sign-up and dashboard actually needed. A small kit is faster to learn, and every screen ends up looking like it belongs to the same product.
+
+- **States are part of the component.** Buttons come with disabled and loading states, and text fields come with error and hint states. Nobody has to invent them later under a deadline.
+- **Accessibility is built in once.** The dialog traps focus and closes with Esc, and the toast speaks to screen readers. Every screen that uses them gets that for free.
+- **Brand pieces are components too.** The starburst, slinky and pills live in the same kit as the buttons, so the playful parts stay consistent, not just the plain ones.
+
+<Playground src="/playground/slink" title="Slink component playground" />
+
+<Grid cols={3}>
+  <div class="card complist"><h3>Actions</h3><ul><li>Button: primary, secondary, tertiary, two sizes, disabled and loading</li><li>Go back starburst</li></ul></div>
+  <div class="card complist"><h3>Inputs</h3><ul><li>Text field: prefix, hint, error and password states</li><li>Checkbox: round check</li></ul></div>
+  <div class="card complist"><h3>Content</h3><ul><li>Pill: yellow, sky and white, with tilt</li><li>Accordion: one answer open at a time</li><li>Slant box</li></ul></div>
+  <div class="card complist"><h3>Feedback</h3><ul><li>Toast: polite live region</li><li>Dialog: native, traps focus, closes with Esc</li></ul></div>
+  <div class="card complist"><h3>Brand pieces</h3><ul><li>Slinky divider</li><li>Number star</li><li>~Slink. wordmark</li></ul></div>
+  <div class="card complist"><h3>Foundations</h3><ul><li>Color tokens and tints</li><li>Type scale: 7 styles</li><li>Radius: 8px inputs, 24px cards, pill buttons</li></ul></div>
+</Grid>
+
+## Beyond the product
+
+A system earns its keep when it works outside the app too. I used the same colors, type and shapes for the website and for marketing.
+
+### Website sections
+
+The landing page follows the order of the questions people ask before they sign up for anything: What is it? How does it work? Why should I care? What else can it do? What does it cost? What's the catch? Each section answers one question, so nobody has to hunt for the answer they need next.
+
+<Grid cols={2}>
+  <Screen src="/brands/slink/design-system/sections/hero.jpg" label="Landing page hero: Use Smarter Links Everyone Will Remember, a link field with a Claim your Slink button, and the hero illustration" caption="Hero: what is it? One field and one button, so people can try Slink before making an account." />
+  <Screen src="/brands/slink/design-system/sections/how.jpg" label="Yellow How to Slink section with three steps: Assign, Reserve and Share" caption="How to Slink: how does it work? Three steps, three words, readable in a few seconds." />
+  <Screen src="/brands/slink/design-system/sections/own.jpg" label="Own your words section with a video button, two text cards and two illustrations" caption="Own your words: why should I care? A word people can say out loud beats a long link." />
+  <Screen src="/brands/slink/design-system/sections/subslinks.jpg" label="Purple Get the most out of your Slink section with tilted pills like slink.com/chocolate:sale" caption="Subslinks: what else? Once people get the idea, show them one Slink can point many places." />
+  <Screen src="/brands/slink/design-system/sections/pricing.jpg" label="Dark section: Slinks and subslinks can redirect to anything that has a URL, with a yearly price card" caption="Pricing: what does it cost? One plan on one card, so there's nothing to compare or decode." />
+  <Screen src="/brands/slink/design-system/sections/faq.jpg" label="FAQ accordion with one answer open, next to the dancers illustration" caption="FAQ: what's the catch? It answers worries last, right before people decide. The dancers keep it light." />
+</Grid>
+
+### Advertising and social media
+
+An ad has about one second to be noticed and a few more to make sense. So each one does a single job, and its size and place decide what that job is. These are concepts. They haven't run yet, so there are no results to share.
+
+**How the words are written**
+
+- **Start with their problem, not our product.** The feed post opens with "Can't get the handle you want?" That's Jordan's real frustration from the personas. People scroll past features, but they stop for a problem they have.
+- **Show the product in the ad.** Every ad has a slink.com pill with a real word in it, like /shop or /menu. One look explains what Slink does better than a sentence could.
+- **Match the button to the site.** The ads say "Claim your Slink," the same as the landing page button. When the ad and the page match, people trust they're in the right place and keep going.
+- **Fit the words to the space.** The 90 pixel leaderboard gets one line and "Claim yours." The story is tall and gets watched, so it has room to teach the three steps.
+
+**What each ad is for**
+
+<div class="table-scroll">
+
+| Ad | Its job | Why it looks this way |
+| --- | --- | --- |
+| Feed post | Stop the scroll | Purple, the loudest brand color, with a person mid-motion. The question is the biggest thing on it. |
+| Story | Explain how it works | Yellow, with the same three steps as the landing page. "Free for 30 days" sits under the button to make trying it feel safe. |
+| Profile header | Say what we stand for | No button, since people don't click headers. Just the promise, "Links people actually remember," next to the hero illustration. |
+| Leaderboard | Get noticed on a busy page | Navy, so it stands out against white news sites. Logo, line, pill and button, read left to right. |
+| Sidebar banner | Reach small businesses | Sky blue, with slink.com/menu, so a café or shop owner like Maya sees their own use for it. |
+
+</div>
+
+**Why they look like a set**
+
+Each ad uses a different color from the palette, so people don't get tired of seeing the same one. The logo always sits top left, the pill always tilts, and the button is always the same shape. Seen together, they're clearly one brand.
+
+<Grid cols={2}>
+  <ArtCard src="/brands/slink/design-system/ads/in-post.jpg" label="Phone showing a sponsored post in a photo feed app. The square purple ad reads: Can't get the handle you want? Get the word instead, with a slink.com/yourword pill and a Claim your Slink button" title="Feed post" caption="1080 × 1080, shown in a photo feed." />
+  <ArtCard src="/brands/slink/design-system/ads/in-story.jpg" label="Phone showing a full-screen sponsored story. The yellow ad reads: How to Slink, with three purple step cards for Assign, Reserve and Share, and a Claim your Slink button" title="Story" caption="1080 × 1920, shown as a full-screen story." />
+  <ArtCard src="/brands/slink/design-system/ads/in-header.jpg" label="Social profile page for Slink with the wide header banner across the top: Links people actually remember, with a slink.com/you pill and the hero illustration" title="Profile header" caption="1500 × 500, shown on a social profile." />
+  <ArtCard src="/brands/slink/design-system/ads/in-leader.jpg" label="News site with a navy leaderboard ad under the menu: Smart links everyone will remember, a slink.com/shop pill and a Claim yours button" title="Leaderboard banner" caption="728 × 90, shown at the top of a news site." />
+  <ArtCard src="/brands/slink/design-system/ads/in-rect.jpg" label="Article page with a sky blue ad in the sidebar: Turn any link into a word, a slink.com/menu pill and a Claim your Slink button" title="Sidebar banner" caption="300 × 250, shown next to an article." />
+</Grid>
 
 ## What it made possible
 

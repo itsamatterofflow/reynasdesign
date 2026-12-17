@@ -1,0 +1,151 @@
+---
+// A slideshow of screens: one big slide with Previous and Next, a strip of thumbnails, and a
+// full-screen lightbox when you click the slide. Arrow keys move, Esc closes the lightbox.
+// Usage in MDX:
+// <Slideshow label="Original flow" slides={[
+//   { src: '/brands/x/old-1.jpg', label: 'Alt text', caption: '1. Type a word' },
+//   { src: '/brands/x/old-3.jpg', label: '...', caption: '...',
+//     flag: { title: 'Drop-off', note: 'Why people left here', box: [31, 60, 26, 7] } },
+// ]} />
+// flag.box marks an area of the image in percent: [left, top, width, height].
+import { url } from '../lib/url';
+
+interface Flag {
+  title: string;
+  note?: string;
+  box?: [number, number, number, number];
+}
+interface Slide {
+  src: string;
+  label: string;
+  caption?: string;
+  flag?: Flag;
+}
+interface Props {
+  slides: Slide[];
+  label?: string;
+}
+const { slides, label = 'Slideshow' } = Astro.props;
+const n = slides.length;
+---
+
+<figure class="slides" data-slides aria-roledescription="carousel" aria-label={label}>
+  <div class="slides__stage">
+    {slides.map((s, i) => (
+      <div class="slides__slide" data-i={i} hidden={i !== 0} aria-roledescription="slide" aria-label={`${i + 1} of ${n}`}>
+        <div class="slides__frame">
+          <div class="screen__bar" aria-hidden="true"><span /><span /><span /></div>
+          <button type="button" class="slides__open" aria-label={`Open full size: ${s.label}`}>
+            <img src={url(s.src)} alt={s.label} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+            {s.flag?.box && (
+              <span
+                class="slides__ring"
+                aria-hidden="true"
+                style={`left:${s.flag.box[0]}%;top:${s.flag.box[1]}%;width:${s.flag.box[2]}%;height:${s.flag.box[3]}%`}
+              />
+            )}
+            <span class="slides__zoom" aria-hidden="true">⤢ Full size</span>
+          </button>
+        </div>
+      </div>
+    ))}
+    <button type="button" class="slides__nav slides__nav--prev" data-go="-1" aria-label="Previous screen">‹</button>
+    <button type="button" class="slides__nav slides__nav--next" data-go="1" aria-label="Next screen">›</button>
+  </div>
+  <div class="slides__caps">
+    {slides.map((s, i) => (
+      <div class="slides__cap" hidden={i !== 0}>
+          <span class="slides__count">{i + 1} / {n}</span>
+          {s.caption && <span>{s.caption}</span>}
+          {s.flag && (
+            <span class="slides__flag">
+              <strong>⚠ {s.flag.title}</strong>
+              {s.flag.note && <span>{s.flag.note}</span>}
+            </span>
+          )}
+      </div>
+    ))}
+  </div>
+  <ol class="slides__thumbs">
+    {slides.map((s, i) => (
+      <li>
+        <button
+          type="button"
+          class:list={['slides__thumb', { 'slides__thumb--flag': s.flag }]}
+          data-to={i}
+          aria-current={i === 0 ? 'true' : undefined}
+          aria-label={`Show screen ${i + 1}${s.caption ? `: ${s.caption}` : ''}${s.flag ? `. ${s.flag.title}` : ''}`}
+        >
+          <img src={url(s.src)} alt="" loading="lazy" decoding="async" />
+          <span class="slides__num" aria-hidden="true">{i + 1}</span>
+          {s.flag && <span class="slides__tag" aria-hidden="true">{s.flag.title}</span>}
+        </button>
+      </li>
+    ))}
+  </ol>
+  <p class="slides__live visually-hidden" aria-live="polite"></p>
+  <dialog class="slides__box" aria-label={`${label}, full size`}>
+    <div class="slides__boxinner">
+      <div class="slides__boximg"></div>
+      <div class="slides__boxbar">
+        <button type="button" class="btn" data-go="-1">‹ Previous</button>
+        <p class="slides__boxcap"></p>
+        <button type="button" class="btn" data-go="1">Next ›</button>
+        <button type="button" class="btn slides__close" aria-label="Close full size view">✕ Close</button>
+      </div>
+    </div>
+  </dialog>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-slides]').forEach((root) => {
+    const slides = [...root.querySelectorAll<HTMLElement>('.slides__slide')];
+    const caps = [...root.querySelectorAll<HTMLElement>('.slides__cap')];
+    const thumbs = [...root.querySelectorAll<HTMLButtonElement>('.slides__thumb')];
+    const live = root.querySelector('.slides__live')!;
+    const box = root.querySelector<HTMLDialogElement>('.slides__box')!;
+    const boxImg = box.querySelector<HTMLElement>('.slides__boximg')!;
+    const boxCap = box.querySelector<HTMLElement>('.slides__boxcap')!;
+    let cur = 0;
+
+    const fillBox = () => {
+      const s = slides[cur];
+      const img = s.querySelector('img')!.cloneNode() as HTMLImageElement;
+      img.loading = 'eager';
+      const ring = s.querySelector('.slides__ring')?.cloneNode();
+      boxImg.replaceChildren(img, ...(ring ? [ring] : []));
+      boxCap.textContent = [...caps[cur].querySelectorAll(':scope > span, .slides__flag > *')].filter((e) => !e.classList.contains('slides__flag')).map((e) => e.textContent!.trim()).join(' · ');
+    };
+    const show = (i: number) => {
+      cur = (i + slides.length) % slides.length;
+      slides.forEach((s, k) => (s.hidden = k !== cur));
+      caps.forEach((c, k) => (c.hidden = k !== cur));
+      thumbs.forEach((t, k) => (k === cur ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current')));
+      thumbs[cur].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      live.textContent = [...caps[cur].querySelectorAll(':scope > span, .slides__flag > *')].filter((e) => !e.classList.contains('slides__flag')).map((e) => e.textContent!.trim()).join(' · ');
+      if (box.open) fillBox();
+    };
+
+    root.querySelectorAll<HTMLButtonElement>('[data-go]').forEach((b) =>
+      b.addEventListener('click', () => show(cur + Number(b.dataset.go)))
+    );
+    thumbs.forEach((t) => t.addEventListener('click', () => show(Number(t.dataset.to))));
+    root.querySelectorAll('.slides__open').forEach((b) =>
+      b.addEventListener('click', () => {
+        fillBox();
+        box.showModal();
+      })
+    );
+    box.querySelector('.slides__close')!.addEventListener('click', () => box.close());
+    box.addEventListener('click', (e) => e.target === box && box.close());
+    const keys = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowLeft') show(cur - 1);
+      else if (e.key === 'ArrowRight') show(cur + 1);
+      else return;
+      e.preventDefault();
+    };
+    root.querySelector('.slides__stage')!.addEventListener('keydown', keys as EventListener);
+    root.querySelector('.slides__thumbs')!.addEventListener('keydown', keys as EventListener);
+    box.addEventListener('keydown', keys);
+  });
+</script>

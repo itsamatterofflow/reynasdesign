@@ -24,9 +24,86 @@ links:
 
 The old flow asked for an account before you saw any value. Testers pasted a link, hit a sign-up wall and left.
 
+## The original flow
+
+This is where I started. Eight screens to get one short link. The word comes first, but the link you want to shorten comes fourth, and every screen repeats the same big hero, so it never feels like you're moving forward.
+
+<Slideshow label="Original onboarding flow" slides={[
+  { src: '/brands/slink/onboarding/old/old-1.jpg', label: 'Original flow, Step 1: an empty word field under the heading Start slinking', caption: '1. Type a word' },
+  { src: '/brands/slink/onboarding/old/old-2.jpg', label: 'Original flow, Step 1 with the word testslink typed and a small yellow GO button', caption: '2. Press GO' },
+  { src: '/brands/slink/onboarding/old/old-3.jpg', label: 'Original flow, slink.com/testslink is available, with Try For Free, Add to Cart and Cancel buttons', caption: '3. Three choices, one of them a cart', flag: { title: 'Drop-off', note: 'Three buttons and no clear next step. People dropped off here.', box: [31, 61, 26.5, 5.9] } },
+  { src: '/brands/slink/onboarding/old/old-4.jpg', label: 'Original flow, Where would you like to point the slink? with an empty link field', caption: '4. Only now, the link' },
+  { src: '/brands/slink/onboarding/old/old-5.jpg', label: 'Original flow, The link step with a URL filled in', caption: '5. Link filled in' },
+  { src: '/brands/slink/onboarding/old/old-6.jpg', label: 'Original flow, Log in or enter your email, with an empty field', caption: '6. Log in or email' },
+  { src: '/brands/slink/onboarding/old/old-7.jpg', label: 'Original flow, The email step with an address filled in', caption: '7. Email filled in' },
+  { src: '/brands/slink/onboarding/old/old-8.jpg', label: 'Original flow, Please provide the following: first name, last name, password, terms checkbox and a CAPTCHA', caption: '8. Name, password, terms and CAPTCHA' },
+]} />
+
+What I saw, screen by screen:
+
+- **Confusing buttons, and the biggest drop-off.** Screen 3 gave three choices at once: Try For Free, Add to Cart and Cancel. Two looked the same, and "Add to Cart" made a free link feel like a purchase. This is where people dropped off.
+- **The link came late.** People had to remember why they came by step four.
+- **No sense of progress.** Every screen looked the same, and "There's more..." didn't say how much more.
+- **A heavy finish.** Terms, a CAPTCHA and four fields, right when people were most likely to quit.
+- **Low contrast.** White text on teal fields and small yellow buttons were hard to read.
+
 ## The idea
 
 Flip it. Let people pick their word and see their Slink first. Ask for an email only once they have something worth keeping. A "How to Slink" panel stays on the left the whole time, so nobody wonders where they are.
+
+## Requirements
+
+Before drawing anything, I wrote down what the new flow had to do. Each one ties back to a problem in the old flow.
+
+<div class="table-scroll">
+
+| # | Requirement | Why |
+| --- | --- | --- |
+| R1 | Start from the link people paste on the homepage. No account before they pick a word. | The old flow asked for the link fourth. People should see value before we ask for anything. |
+| R2 | Show progress the whole time with a "How to Slink" panel: Assign, Reserve, Share. | Every old screen looked the same. People need to know where they are and what's left. |
+| R3 | If a word is taken, say so in plain words, change the button to **Try again** and put the cursor back in the field. | A dead end with no next step makes people leave. |
+| R4 | Premium pop-up: words of 4 characters or fewer show a dialog with the $999/year price and a checkbox to agree. **Go back** is the easy choice. | Short words cost more. Surprising people with that later breaks trust. |
+| R5 | Fewer, better steps: one question per screen, and no cart. | A cart for one free link felt like a purchase and added a step. |
+| R6 | Say on the email step that free Slinks last 30 days. | People should know the deal before they give their email. |
+| R7 | A lighter account step: first name, last name and password. Show the password rules up front, with show and hide. | The old finish had terms, a CAPTCHA and four fields at the worst moment. |
+| R8 | Accessible: focus moves to each new heading, errors show when you leave a field, AA contrast, works at 375px, and the browser back button works. | The old teal fields failed contrast, and everyone should be able to finish. |
+
+</div>
+
+## User flow
+
+I mapped both flows side by side. The old one is gray. The new one uses Slink's colors, with the problems I fixed marked as wins.
+
+<UserFlow title="Before" tone="old" summary="8 screens, link asked late" steps={[
+  { label: 'Home page', kind: 'start', note: 'Start slinking' },
+  { label: 'Type a word', note: 'Then press GO' },
+  { label: 'Word available?', kind: 'decision', note: 'Try for free, Add to cart or Cancel', flag: 'A cart for one link' },
+  { label: 'Where should it point?', note: 'Paste your link', flag: 'Link asked fourth' },
+  { label: 'Log in or email' },
+  { label: 'Name, password, terms, CAPTCHA', flag: 'Heavy finish' },
+  { label: '"There\'s more..."', kind: 'end', flag: 'No progress shown' },
+]} />
+
+<UserFlow title="After" tone="new" summary="Link first, one question per step" steps={[
+  { label: 'Paste your link', kind: 'start', note: 'On the home page', flag: 'Link first' },
+  { label: 'Pick a word', note: 'slink.com/…' },
+  { label: 'Taken?', kind: 'decision', note: 'Try again, cursor back in the field', flag: 'No dead ends' },
+  { label: 'Short word?', kind: 'dialog', note: 'Premium pop-up, $999/year, tick to agree', flag: 'Price up front' },
+  { label: 'Email', note: 'Free for 30 days', flag: 'Clear deal' },
+  { label: 'Name and password', flag: 'No CAPTCHA' },
+  { label: 'Your dashboard', kind: 'end', flag: 'Progress the whole way' },
+]} />
+
+## Wireframes
+
+I kept the wireframes gray so the talk stayed on order and wording, not color. Each one keeps the "How to Slink" panel on the left, and the active step is the dark one.
+
+<Grid cols={2}>
+  <Screen src="/brands/slink/onboarding/wireframes/word.jpg" label="Wireframe of step 1: the pasted link above the question What word would you like to use for your Slink, a slink.com/ field and a Claim Slink button" caption="Step 1, pick a word. The link they pasted is already there." />
+  <Screen src="/brands/slink/onboarding/wireframes/premium.jpg" label="Wireframe of the premium dialog: Hey, that's a Premium Slink, a checkbox for the $999 per year price, and Go back and Continue buttons" caption="Short word. The price shows before any payment step." />
+  <Screen src="/brands/slink/onboarding/wireframes/email.jpg" label="Wireframe of step 2: a note that free Slinks last 30 days, an email field and a Continue button" caption="Step 2, email. The 30 day limit is said up front." />
+  <Screen src="/brands/slink/onboarding/wireframes/account.jpg" label="Wireframe of step 3: first name, last name and password fields with the rules shown below, and a Finish sign up button" caption="Step 3, account. Three fields, no CAPTCHA." />
+</Grid>
 
 ## The flow
 
@@ -68,8 +145,8 @@ Free Slinks last 30 days, and the email step says so. The account step comes las
 
 I built the flow in React from the Slink design system so we could test the real thing, not a click-through. Focus moves to each new heading, the dialog traps focus, the browser back button works, and it holds up on a 375px phone. I scripted the whole path in Playwright so every change gets clicked through automatically.
 
-<Screen src="/brands/slink/onboarding/mobile.jpg" label="Flow on mobile" frame="phone" />
+<Screen src="/brands/slink/onboarding/dashboard.jpg" label="Slink dashboard in the prototype: totals for active Slinks, clicks and subslinks, a yellow banner for an expired Slink, and a Slink card with its clicks, expiry and actions" caption="Where the flow lands: the dashboard, loaded with the prototype's demo account (made-up data)." frame="browser" />
 
 ## Next
 
-The dashboard. Right now "Open dashboard" lands on a simple list of your Slinks. That's the next piece of the journey.
+The dashboard, where people manage what they just claimed. That's the next stop on the journey.

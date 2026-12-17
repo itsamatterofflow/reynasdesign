@@ -1,0 +1,56 @@
+---
+// A color palette: one column per color, the base swatch on top and its tints below.
+// Usage in MDX: <Palette colors={[{ name: 'Navy', hex: '#221952', use: 'Body text' }]} />
+// Tints are the color mixed with white. Text on each swatch is dark or white, whichever contrasts more.
+interface Props {
+  colors: { name: string; hex: string; use?: string }[];
+  tints?: number[]; // percent of the color kept, e.g. [80, 60, 40, 20]
+}
+const { colors, tints = [80, 60, 40, 20] } = Astro.props;
+
+const toRgb = (hex: string) => {
+  const h = hex.replace('#', '');
+  return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+};
+const toHex = (rgb: number[]) => '#' + rgb.map((c) => Math.round(c).toString(16).padStart(2, '0')).join('').toUpperCase();
+const tint = (hex: string, pct: number) => toHex(toRgb(hex).map((c) => 255 - (255 - c) * (pct / 100)));
+const luminance = (hex: string) => {
+  const [r, g, b] = toRgb(hex).map((c) => {
+    const s = c / 255;
+    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const DARK = '#1A1A1A';
+const contrast = (a: string, b: string) => {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+};
+const textOn = (bg: string) => (contrast(bg, DARK) >= contrast(bg, '#FFFFFF') ? DARK : '#FFFFFF');
+---
+
+<div class="palette" style={`--palette-cols:${colors.length}`}>
+  {colors.map((c) => {
+    const base = c.hex.toUpperCase();
+    return (
+      <figure class="palette__color">
+        <div class="palette__base" style={`background:${base};color:${textOn(base)}`}>
+          <span class="palette__name">{c.name}</span>
+          <span class="palette__hex">{base}</span>
+        </div>
+        <ol class="palette__tints" aria-label={`${c.name} tints`}>
+          {tints.map((pct) => {
+            const t = tint(base, pct);
+            return (
+              <li style={`background:${t};color:${textOn(t)}`}>
+                <span>{pct}</span>
+                <span>{t}</span>
+              </li>
+            );
+          })}
+        </ol>
+        {c.use && <figcaption>{c.use}</figcaption>}
+      </figure>
+    );
+  })}
+</div>

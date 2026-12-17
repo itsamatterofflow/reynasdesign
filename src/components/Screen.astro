@@ -11,9 +11,10 @@ interface Props {
   caption?: string;
   ratio?: string; // used for placeholders, e.g. "16/10"
   crop?: boolean; // also force real images to `ratio`, cropped from the top (for thumbnails)
+  scroll?: boolean; // show a tall full-page capture in a `ratio` window that scrolls inside
   frame?: 'browser' | 'phone' | 'none';
 }
-const { src, label, caption, ratio = '16/10', frame = 'browser', crop = false } = Astro.props;
+const { src, label, caption, ratio = '16/10', frame = 'browser', crop = false, scroll = false } = Astro.props;
 const exists = src ? fs.existsSync(path.join(process.cwd(), 'public', src)) : false;
 ---
 
@@ -23,7 +24,11 @@ const exists = src ? fs.existsSync(path.join(process.cwd(), 'public', src)) : fa
       <span /><span /><span />
     </div>
   )}
-  {exists ? (
+  {exists && scroll ? (
+    <div class="screen__scroll" style={`aspect-ratio:${ratio}`} tabindex="0" role="region" aria-label={`${label}. Scroll to see the whole page.`}>
+      <img src={url(src!)} alt={label} loading="lazy" decoding="async" />
+    </div>
+  ) : exists ? (
     <img src={url(src!)} alt={label} loading="lazy" decoding="async" class={crop ? 'screen__crop' : undefined} style={crop ? `aspect-ratio:${ratio}` : undefined} />
   ) : (
     <div class="screen__placeholder" style={`aspect-ratio:${ratio}`} role="img" aria-label={`Placeholder: ${label}`}>

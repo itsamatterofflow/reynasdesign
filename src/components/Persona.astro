@@ -1,0 +1,49 @@
+---
+// A user persona card. Usage in MDX:
+// <Persona name="Jordan Lee" role="Social media manager" quote="..." goals={['...']} frustrations={['...']} pays="..." />
+interface Props {
+  name: string;
+  role: string;
+  quote?: string;
+  about?: string;
+  goals?: string[];
+  frustrations?: string[];
+  pays?: string; // how and when they would pay
+}
+const { name, role, quote, about, goals = [], frustrations = [], pays } = Astro.props;
+const initials = name
+  .split(' ')
+  .map((w) => w[0])
+  .join('')
+  .slice(0, 2)
+  .toUpperCase();
+---
+
+<article class="persona">
+  <header class="persona__head">
+    <span class="persona__avatar" aria-hidden="true">{initials}</span>
+    <div>
+      <h3 class="persona__name">{name}</h3>
+      <p class="persona__role">{role}</p>
+    </div>
+  </header>
+  {quote && <blockquote class="persona__quote">“{quote}”</blockquote>}
+  {about && <p>{about}</p>}
+  {goals.length > 0 && (
+    <>
+      <h4>Goals</h4>
+      <ul>{goals.map((g) => <li>{g}</li>)}</ul>
+    </>
+  )}
+  {frustrations.length > 0 && (
+    <>
+      <h4>Frustrations</h4>
+      <ul>{frustrations.map((f) => <li>{f}</li>)}</ul>
+    </>
+  )}
+  {pays && (
+    <p class="persona__pays">
+      <strong>Will they pay?</strong> {pays}
+    </p>
+  )}
+</article>

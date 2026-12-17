@@ -49,15 +49,97 @@ I asked five people with different levels of experience with link tools to sign 
 
 Bitly and Rebrandly are powerful but heavy. TinyURL is light but tells you almost nothing. The gap was a tool that's fast on day one and still gives you real numbers.
 
+I rated each tool on the four things people told us mattered most: how fast you get a link, what it tells you, what it costs and how much you can make it yours.
+
+<div class="table-scroll">
+  <table>
+    <caption class="visually-hidden">Competitive analysis: Bitly, Rebrandly, TinyURL and Slink rated on speed, analytics, price and customizing, from 1 to 3 dots</caption>
+    <thead>
+      <tr>
+        <th scope="col">Tool</th>
+        <th scope="col">Speed</th>
+        <th scope="col">Analytics</th>
+        <th scope="col">Price</th>
+        <th scope="col">Customizing</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Bitly</th>
+        <td><span class="dots" aria-hidden="true">●●○</span> OK<small>You can paste a link on the home page, but free links show an ad page first.</small></td>
+        <td><span class="dots" aria-hidden="true">●●●</span> Strong<small>Detailed click data, its main selling point.</small></td>
+        <td><span class="dots" aria-hidden="true">●●○</span> OK<small>Free plan is tiny. Paid plans start around $10 a month.</small></td>
+        <td><span class="dots" aria-hidden="true">●●○</span> OK<small>Custom back-halves on paid plans.</small></td>
+      </tr>
+      <tr>
+        <th scope="row">Rebrandly</th>
+        <td><span class="dots" aria-hidden="true">●○○</span> Weak<small>The home page asks you to make an account first.</small></td>
+        <td><span class="dots" aria-hidden="true">●●●</span> Strong<small>Full analytics built for marketing teams.</small></td>
+        <td><span class="dots" aria-hidden="true">●●○</span> OK<small>A small free plan. Paid plans start around $11 a month.</small></td>
+        <td><span class="dots" aria-hidden="true">●●●</span> Strong<small>Built around branded domains.</small></td>
+      </tr>
+      <tr>
+        <th scope="row">TinyURL</th>
+        <td><span class="dots" aria-hidden="true">●●●</span> Strong<small>Paste and shorten, no account needed.</small></td>
+        <td><span class="dots" aria-hidden="true">●○○</span> Weak<small>Analytics are a paid feature.</small></td>
+        <td><span class="dots" aria-hidden="true">●●●</span> Strong<small>Basic shortening is free.</small></td>
+        <td><span class="dots" aria-hidden="true">●●○</span> OK<small>Free custom alias on its own domain.</small></td>
+      </tr>
+      <tr class="is-us">
+        <th scope="row">Slink</th>
+        <td><span class="dots" aria-hidden="true">●●●</span> Strong<small>Link first, account second.</small></td>
+        <td><span class="dots" aria-hidden="true">●●○</span> OK<small>Clicks per Slink and a 30-day chart.</small></td>
+        <td><span class="dots" aria-hidden="true">●●○</span> OK<small>Free for 30 days, then $99 a year per Slink, shown up front.</small></td>
+        <td><span class="dots" aria-hidden="true">●●●</span> Strong<small>The word is the product, plus subslinks.</small></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<Grid cols={3}>
+  <Screen src="/brands/slink/landing/competitors/bitly.jpg" label="Bitly home page: Understand what clicks with your audience, with a Shorten a long link form" caption="Bitly: a link form on the home page, analytics up front." />
+  <Screen src="/brands/slink/landing/competitors/rebrandly.jpg" label="Rebrandly home page: Smarter links, better results, with Create Free Account and Start Free Trial buttons" caption="Rebrandly: account first, branded links for teams." />
+  <Screen src="/brands/slink/landing/competitors/tinyurl.jpg" label="TinyURL home page with a Shorten a Link form, a domain menu and an optional alias field" caption="TinyURL: shorten instantly, little to measure." />
+</Grid>
+
+## Wireframes
+
+Testing showed people didn't know where to start, so I wireframed the first screen with the same layout and different words. That kept the focus on the copy: what Slink is, what the button does, and if you need an account first.
+
+<Grid cols={2}>
+  <Screen src="/brands/slink/landing/wireframe-a.jpg" label="Wireframe A: headline Smart links everyone will remember, a Get started button, and a note that a free account is required" caption="Wireframe A: a feature headline and a generic Get started button. It asks for an account first." frame="browser" />
+  <Screen src="/brands/slink/landing/wireframe-b.jpg" label="Wireframe B: headline Turn any link into a word people remember, a Claim your Slink button, and a note that it is free for 30 days with no account needed to start" caption="Wireframe B: says what you get in one line, and the button names the result. No account needed to start." frame="browser" />
+</Grid>
+
 ## The redesign
 
 One input and one button at the top: paste your link, **Claim Your Slink**. Below it, the whole product in three words: Reserve, Assign, Share. Then subslinks, a single pricing card, an FAQ and a closing call to action, so the page ends with a next step instead of a footer.
 
-<Screen src="/brands/slink/landing/home-full.jpg" label="Full new landing page" caption="The full page, built from the Slink design system." />
+### Desktop
 
 <Grid cols={2}>
-  <Screen src="/brands/slink/landing/old-home.jpg" label="Original landing page (add screenshot from Figma)" />
-  <Screen src="/brands/slink/landing/home-mobile.jpg" label="New landing page on mobile" frame="phone" />
+  <Screen src="/brands/slink/landing/old-home.jpg" label="Original Slink landing page: a small link input under the headline, a How section, a Why section with explainer videos, subslinks, a price, and a diagram of what a slink can point to" caption="Before: the link input came after the headline and three questions, and the page ended on a footer." ratio="16/10" scroll />
+  <Screen src="/brands/slink/landing/home-full.jpg" label="Full new landing page" caption="After: the full page, built from the Slink design system." ratio="16/10" scroll />
+</Grid>
+
+### Mobile
+
+<Screen src="/brands/slink/landing/home-mobile.jpg" label="New landing page on mobile" caption="Scroll inside the phone to see the whole page." frame="phone" ratio="390/844" scroll />
+
+## A/B testing above the fold
+
+The button is the one thing everyone should see first, so I tested two versions of it. The page stayed the same. Only the button color and text changed.
+
+<Grid cols={2}>
+  <Screen src="/brands/slink/landing/ab-a.jpg" label="Version A of the hero: a yellow Get started button under the link field" caption="Version A: yellow button, Get started." frame="browser" />
+  <Screen src="/brands/slink/landing/ab-b.jpg" label="Version B of the hero: a sky blue Claim your Slink button under the link field" caption="Version B: sky blue button, Claim your Slink." frame="browser" />
+</Grid>
+
+An attention heatmap shows where people looked on each version. Red is the most attention, blue the least. The box marks the link field and button.
+
+<Grid cols={2}>
+  <Screen src="/brands/slink/landing/heatmap-a.jpg" label="Attention heatmap on version A: the hottest spots are the headline and the illustration. The box around the link field and yellow Get started button reads CTA: 4%" caption="Version A heatmap: eyes went to the headline and the illustration. The field and button got 4% of attention, so yellow didn't read as the main action. (recreation)" frame="browser" />
+  <Screen src="/brands/slink/landing/heatmap-b.jpg" label="Attention heatmap on version B: the hottest spot is the sky blue Claim your Slink button. The box around the link field and button reads CTA: 31%" caption="Version B heatmap: the field and Claim your Slink got 31% of attention. People knew what to do first. (recreation)" frame="browser" />
 </Grid>
 
 ## Results
