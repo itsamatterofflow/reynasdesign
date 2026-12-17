@@ -1,0 +1,11 @@
+---
+// Small print that credits images and work by other people. One line per source.
+// Usage in MDX: <Credits items={['Gumroad screenshots taken in December 2026.', 'Swatches by Sepidy (sepidy.com).']} />
+interface Props {
+  items: string[];
+  intro?: string;
+}
+const { items, intro = 'Screenshots of other products and designs, collected for reference.' } = Astro.props;
+---
+
+<p class="credits"><small>{intro} {items.join(' ')}</small></p>

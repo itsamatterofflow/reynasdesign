@@ -1,0 +1,52 @@
+---
+// A competitive analysis table: each tool rated 1 to 3 on a few criteria, with a short note.
+// Mark your own product with `us: true` and it gets a shaded row.
+// Usage in MDX:
+// <Comparison caption="Link tools rated on speed and price" criteria={['Speed', 'Price']} rows={[
+//   { name: 'Bitly', scores: [{ score: 2, note: 'Paste on the home page, ad page first.' }, { score: 2, note: '...' }] },
+//   { name: 'Slink', us: true, scores: [...] },
+// ]} />
+interface Score {
+  score: 1 | 2 | 3;
+  note?: string;
+}
+interface Row {
+  name: string;
+  us?: boolean;
+  scores: Score[];
+}
+interface Props {
+  caption: string;
+  criteria: string[];
+  rows: Row[];
+  first?: string; // heading of the first column
+  scale?: [string, string, string];
+}
+const { caption, criteria, rows, first = 'Tool', scale = ['Weak', 'OK', 'Strong'] } = Astro.props;
+const dots = (n: number) => '●'.repeat(n) + '○'.repeat(3 - n);
+---
+
+<div class="table-scroll" role="region" aria-label={caption} tabindex="0">
+  <table>
+    <caption class="visually-hidden">{caption}, rated {scale.join(', ')}</caption>
+    <thead>
+      <tr>
+        <th scope="col">{first}</th>
+        {criteria.map((c) => <th scope="col">{c}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr class:list={{ 'is-us': r.us }}>
+          <th scope="row">{r.name}</th>
+          {r.scores.map((s) => (
+            <td>
+              <span class="dots" aria-hidden="true">{dots(s.score)}</span> {scale[s.score - 1]}
+              {s.note && <small>{s.note}</small>}
+            </td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

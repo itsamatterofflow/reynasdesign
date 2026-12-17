@@ -55,7 +55,7 @@ Flip it. Let people pick their word and see their Slink first. Ask for an email 
 
 Before drawing anything, I wrote down what the new flow had to do. Each one ties back to a problem in the old flow.
 
-<div class="table-scroll">
+<Table caption="Requirements for the new onboarding flow, with the reason for each">
 
 | # | Requirement | Why |
 | --- | --- | --- |
@@ -68,11 +68,11 @@ Before drawing anything, I wrote down what the new flow had to do. Each one ties
 | R7 | A lighter account step: first name, last name and password. Show the password rules up front, with show and hide. | The old finish had terms, a CAPTCHA and four fields at the worst moment. |
 | R8 | Accessible: focus moves to each new heading, errors show when you leave a field, AA contrast, works at 375px, and the browser back button works. | The old teal fields failed contrast, and everyone should be able to finish. |
 
-</div>
+</Table>
 
 ## User flow
 
-I mapped both flows side by side. The old one is gray. The new one uses Slink's colors, with the problems I fixed marked as wins.
+I mapped both flows, one above the other. The old one is gray, with its problems marked. The new one marks what each step fixes.
 
 <UserFlow title="Before" tone="old" summary="8 screens, link asked late" steps={[
   { label: 'Home page', kind: 'start', note: 'Start slinking' },

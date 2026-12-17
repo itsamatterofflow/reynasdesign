@@ -1,0 +1,35 @@
+---
+// The old design next to the new one, tagged Before and After, at the same size.
+// Usage in MDX:
+// <BeforeAfter
+//   before={{ src: '/brands/x/old.jpg', label: 'Alt text', caption: 'Before: ...' }}
+//   after={{ src: '/brands/x/new.jpg', label: 'Alt text', caption: 'After: ...' }}
+//   frame="browser" ratio="16/10" scroll />
+import Screen from './Screen.astro';
+
+interface Side {
+  src?: string;
+  label: string;
+  caption?: string;
+}
+interface Props {
+  before: Side;
+  after: Side;
+  frame?: 'browser' | 'phone' | 'none';
+  ratio?: string;
+  scroll?: boolean;
+  crop?: boolean;
+}
+const { before, after, frame = 'browser', ratio = '16/10', scroll = false, crop = false } = Astro.props;
+---
+
+<div class="grid grid--2 beforeafter">
+  <div class="beforeafter__side">
+    <span class="beforeafter__tag">Before</span>
+    <Screen {...before} frame={frame} ratio={ratio} scroll={scroll} crop={crop} />
+  </div>
+  <div class="beforeafter__side beforeafter__side--after">
+    <span class="beforeafter__tag">After</span>
+    <Screen {...after} frame={frame} ratio={ratio} scroll={scroll} crop={crop} />
+  </div>
+</div>

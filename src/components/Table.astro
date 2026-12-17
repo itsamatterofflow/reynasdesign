@@ -1,0 +1,20 @@
+---
+// A wide table that scrolls sideways on phones instead of squeezing. Put a markdown table inside,
+// with a blank line before and after it. `caption` is read by screen readers.
+// Usage in MDX:
+// <Table caption="What each ad is for">
+//
+// | Ad | Its job |
+// | --- | --- |
+// | Feed post | Stop the scroll |
+//
+// </Table>
+interface Props {
+  caption: string;
+}
+const { caption } = Astro.props;
+---
+
+<div class="table-scroll" role="region" aria-label={caption} tabindex="0">
+  <slot />
+</div>

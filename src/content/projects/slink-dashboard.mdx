@@ -20,46 +20,39 @@ links:
 Once someone claims a Slink, they need a place to keep it alive. I wanted four things from the dashboard:
 
 <Grid cols={2}>
-  <div class="card"><h3>See status at a glance</h3><p>Is each Slink free, paid, about to expire or already expired?</p></div>
-  <div class="card"><h3>Add new Slinks fast</h3><p>Claiming another one should be one click from anywhere.</p></div>
-  <div class="card"><h3>Add subslinks</h3><p>One Slink, many destinations, like slink.com/cafe:menu.</p></div>
-  <div class="card"><h3>Pure transparency pricing</h3><p>Every price shows up before you click. No surprises at checkout.</p></div>
+  <Card title="See status at a glance" text="Is each Slink free, paid, about to expire or already expired?" />
+  <Card title="Add new Slinks fast" text="Claiming another one should be one click from anywhere." />
+  <Card title="Add subslinks" text="One Slink, many destinations, like slink.com/cafe:menu." />
+  <Card title="Pure transparency pricing" text="Every price shows up before you click. No surprises at checkout." />
 </Grid>
 
 ## Features as user stories
 
 I turned the goals into features, and wrote each one as a user story for one of the two personas from the brand work: Jordan, who manages links for a few local brands, and Maya, who owns a chocolate shop and pays for her Slink. Each story ends with "done when," so everyone agrees on what finished means.
 
-<Legend label="Story colors" groups={[{ title: 'Colors', items: [
-  { label: 'Links', color: '#82D6FF', shape: 'bar' },
-  { label: 'Subslinks', color: '#AE62FF', shape: 'bar' },
-  { label: 'Renewals', color: '#FFC900', shape: 'bar' },
-  { label: 'Analytics', color: '#FF73DE', shape: 'bar' },
-]}]} />
-
 <Grid cols={2}>
-  <UserStory title="Claim another Slink" area="Links" color="#82D6FF"
+  <UserStory title="Claim another Slink" area="Links"
     who="Jordan, a social media manager" want="claim a new Slink right from the dashboard" so="I can set one up for each brand I manage without starting over"
     done={['A "Claim a new Slink" button sits in the top bar on every visit', 'It starts with the link, then the word', 'The new Slink shows up first in the list']} />
-  <UserStory title="Change where a Slink points" area="Links" color="#82D6FF"
+  <UserStory title="Change where a Slink points" area="Links"
     who="Jordan, a social media manager" want="change where a Slink goes" so="the same link in a bio works for every new campaign"
     done={['"Edit destination" opens a form inside the card', 'A bad web address shows an error before it saves', 'Esc or Cancel closes it with nothing changed']} />
-  <UserStory title="Share a link fast" area="Links" color="#82D6FF"
+  <UserStory title="Share a link fast" area="Links"
     who="Jordan, a social media manager" want="copy a Slink in one click" so="I can paste it into a post in seconds"
     done={['Every card has a "Copy link" button', 'A message confirms it was copied']} />
-  <UserStory title="Point one word to many pages" area="Subslinks" color="#AE62FF"
+  <UserStory title="Point one word to many pages" area="Subslinks"
     who="Maya, a shop owner" want="add subslinks like slink.com/cocoa-roastery:menu" so="my flyers and radio ads can send people to the menu or classes with one word"
     done={['"Add subslink" asks for a word and where it goes', 'It shows the full subslink as I type', 'A counter shows how many I\'ve used, like 1 of 2']} />
-  <UserStory title="Get more subslinks" area="Subslinks" color="#AE62FF"
+  <UserStory title="Get more subslinks" area="Subslinks"
     who="Maya, a shop owner" want="add more subslinks when I run out" so="I don't have to buy a second Slink"
     done={['When all are used, it offers 3 more', 'The price, $5.99 a year, is on the button']} />
-  <UserStory title="Know before a link stops working" area="Renewals" color="#FFC900"
+  <UserStory title="Know before a link stops working" area="Renewals"
     who="Maya, a shop owner" want="see when each Slink expires or renews" so="customers never land on a dead link"
     done={['Each card has a status, like "Free · 3 days left"', 'A banner at the top names the Slink closest to expiring', 'Expired Slinks look different from active ones']} />
-  <UserStory title="See the price before I pay" area="Renewals" color="#FFC900"
+  <UserStory title="See the price before I pay" area="Renewals"
     who="Maya, a shop owner" want="see the full price before I confirm" so="no fees show up at checkout"
     done={['The price is on the "Keep it" button', 'The dialog repeats the price and says it renews yearly', 'Nothing happens until I click "Pay $99/year"']} />
-  <UserStory title="See which posts get clicks" area="Analytics" color="#FF73DE"
+  <UserStory title="See which posts get clicks" area="Analytics"
     who="Jordan, a social media manager" want="see clicks for each Slink" so="I know which posts and brands are working"
     done={['Totals for all Slinks sit at the top', 'Each card shows clicks in the last 30 days and a 14 day chart', 'A Slink with no clicks gets a tip to share it']} />
 </Grid>
@@ -73,7 +66,7 @@ Everything lives on one page, so nobody has to hunt for a setting. Each Slink is
   rootNote="/dashboard"
   caption="The four areas match the user stories above."
   branches={[
-    { name: 'Links', note: 'One card per Slink', color: '#82D6FF', items: [
+    { name: 'Links', note: 'One card per Slink', items: [
       { label: 'Slink card', note: 'slink.com/word and where it points' },
       { label: 'Copy link', note: 'A message confirms the copy' },
       { label: 'Edit destination', note: 'Form opens in the card', kind: 'inline' },
@@ -81,19 +74,19 @@ Everything lives on one page, so nobody has to hunt for a setting. Each Slink is
       { label: 'Claim a new Slink', note: 'From the top bar: link, then word', kind: 'page' },
       { label: 'Empty state', note: 'Shows before the first Slink' },
     ]},
-    { name: 'Subslinks', note: 'Inside each card', color: '#AE62FF', items: [
+    { name: 'Subslinks', note: 'Inside each card', items: [
       { label: 'Subslink list', note: 'Shows how many are used, 2 included' },
       { label: 'Add subslink', note: 'A word and where it goes', kind: 'inline' },
       { label: 'Copy or remove', note: 'On each subslink' },
       { label: 'Add 3 more', note: 'Shows when full, $5.99/year' },
     ]},
-    { name: 'Renewals', note: 'Status on every card', color: '#FFC900', items: [
+    { name: 'Renewals', note: 'Status on every card', items: [
       { label: 'Status badge', note: 'Free with days left, $99/yr, Premium or Expired' },
       { label: 'Dates', note: 'Created, then Expires or Renews' },
       { label: 'Renewal banner', note: 'Top of the page, for the Slink closest to expiring' },
       { label: 'Keep it or Renew', note: 'Confirms $99/year before paying', kind: 'dialog' },
     ]},
-    { name: 'Analytics', note: 'Totals up top, details per card', color: '#FF73DE', items: [
+    { name: 'Analytics', note: 'Totals up top, details per card', items: [
       { label: 'Totals', note: 'Active Slinks, clicks in 30 days, subslinks' },
       { label: 'Clicks per Slink', note: 'Last 30 days' },
       { label: '14 day chart', note: 'Clicks per day' },

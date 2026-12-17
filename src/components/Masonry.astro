@@ -1,0 +1,28 @@
+---
+// A mood board that ends in a neat rectangle. Tiles fill column by column (4 columns on desktop,
+// 2 on phones). Give each tile `rows`; every column's rows must add up to 12. Photos are cropped.
+// Usage in MDX:
+// <Masonry tiles={[
+//   { src: '/brands/x/inspo-1.jpg', label: 'Alt text', rows: 4 },
+//   { src: '/brands/x/inspo-2.jpg', label: 'Alt text', rows: 8 },
+// ]} />
+import Screen from './Screen.astro';
+
+interface Tile {
+  src: string;
+  label: string;
+  rows: number;
+}
+interface Props {
+  tiles: Tile[];
+}
+const { tiles } = Astro.props;
+---
+
+<div class="masonry">
+  {tiles.map((t) => (
+    <div style={`--rows:${t.rows}`}>
+      <Screen src={t.src} label={t.label} frame="none" />
+    </div>
+  ))}
+</div>

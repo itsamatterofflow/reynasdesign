@@ -29,9 +29,9 @@ AppFit needed people to stay before it could charge them: keep users in the app 
 I needed to know what a PM checks first and what makes them give up. I interviewed five product managers, ages 35 to 50, from entry level to 10+ years. Newer PMs lost hours to spreadsheets. Senior PMs wanted a dashboard they could trust.
 
 <Grid cols={3}>
-  <div class="card"><h3>They live in metrics</h3><p>Every decision starts with a number.</p></div>
-  <div class="card"><h3>They want it fast</h3><p>Simple beats powerful when you're busy.</p></div>
-  <div class="card"><h3>First impressions count</h3><p>Onboarding decides if they come back.</p></div>
+  <Card title="They live in metrics" text="Every decision starts with a number." />
+  <Card title="They want it fast" text="Simple beats powerful when you're busy." />
+  <Card title="First impressions count" text="Onboarding decides if they come back." />
 </Grid>
 
 ## Where AppFit fits
@@ -51,10 +51,9 @@ Since every decision starts with a number, the summary page leads with Focused M
 
 The old summary page wasn't busy, but it was hard to tell what to do first. Every metric card looked the same, so nothing stood out. Now a team focus sits at the top, one focused metric gets the chart, and recommended metrics and activity sit beside it.
 
-<Grid cols={2}>
-  <Screen src="/brands/appfit/product/original-dashboard.jpg" label="Original AppFit weekly summary on a dark blue background: a Focus section and an Other Metrics section, each a stack of matching cards with a number and a small trend line" frame="browser" />
-  <Screen src="/brands/appfit/product/summary-week1.jpg" label="Redesigned Summary page with team focus, a New Installs chart and recommended metrics" frame="browser" />
-</Grid>
+<BeforeAfter
+  before={{ src: "/brands/appfit/product/original-dashboard.jpg", label: "Original AppFit weekly summary on a dark blue background: a Focus section and an Other Metrics section, each a stack of matching cards with a number and a small trend line" }}
+  after={{ src: "/brands/appfit/product/summary-week1.jpg", label: "Redesigned Summary page with team focus, a New Installs chart and recommended metrics" }} />
 
 ## Before and after: onboarding
 
@@ -74,7 +73,7 @@ Engineers were building on Android, iPhone and the web at once, so every screen 
   <Screen src="/brands/appfit/design-system/textfield-dark.jpg" label="Text field in dark mode showing the error state with its message" caption="Role tokens make dark mode free." frame="browser" />
 </Grid>
 
-<div class="card"><h3>11 components, light and dark</h3><p>Button, text field, select field, code input, banner, chip, metric list item, metric card, avatar, side navigation and dialog. <a href="https://itsamatterofflow.github.io/appfit-prototype/design-system/">Browse the design system</a></p></div>
+<Card title="11 components, light and dark">Button, text field, select field, code input, banner, chip, metric list item, metric card, avatar, side navigation and dialog. [Browse the design system](https://itsamatterofflow.github.io/appfit-prototype/design-system/)</Card>
 
 ## A working prototype
 

@@ -1,0 +1,20 @@
+---
+// A simple card: a title and one short line, or a title and a list. Put several in a <Grid>.
+// Usage in MDX:
+// <Card title="No clear way in" text="Sign-up and paste your link competed for attention." />
+// <Card title="Actions" items={['Button: primary, secondary and tertiary', 'Go back starburst']} />
+// Longer content can go inside: <Card title="...">Any markdown</Card>
+interface Props {
+  title: string;
+  text?: string;
+  items?: string[];
+}
+const { title, text, items } = Astro.props;
+---
+
+<div class:list={['card', { 'card--list': items }]}>
+  <h3>{title}</h3>
+  {text && <p>{text}</p>}
+  {items && <ul>{items.map((i) => <li>{i}</li>)}</ul>}
+  {Astro.slots.has('default') && <div class="card__body"><slot /></div>}
+</div>

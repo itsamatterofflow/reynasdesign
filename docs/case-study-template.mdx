@@ -1,0 +1,86 @@
+---
+# Copy this file to src/content/projects/<brand>-<name>.mdx and fill it in.
+# Delete any section you don't have. Never make up numbers: leave Metrics out instead.
+title: Project title
+headline: One sentence on what changed and why it matters.
+brand: brand-id
+type: Product # Branding, Marketing, Design System, Product or Development
+order: 1 # its place in the brand's journey
+summary: One line for cards and search.
+role: Product designer
+timeline: 6 weeks
+team: Me, a product manager and a developer
+tools: [Figma]
+cover: /brands/brand-id/project/cover.jpg
+coverLabel: Alt text for the cover image
+process: [Research, Define, Design, Test]
+builtOn: [] # ids of projects this one reuses, like the design system
+links: []
+---
+
+## The goal
+
+Why this project existed, in two or three sentences.
+
+<Grid cols={2}>
+  <Card title="First goal" text="What it had to do." />
+  <Card title="Second goal" text="What it had to do." />
+</Grid>
+
+## Research
+
+How I learned what people needed.
+
+<Quote who="Role of the person">What they said, word for word.</Quote>
+
+## What I found
+
+<Grid cols={2}>
+  <Card title="Finding" text="What it means for the design." />
+  <Card title="Finding" text="What it means for the design." />
+</Grid>
+
+## Competitors
+
+<Comparison
+  caption="Competitive analysis: tools rated on the things people care about"
+  criteria={['Speed', 'Price']}
+  rows={[
+    { name: 'Competitor', scores: [{ score: 2, note: 'Why.' }, { score: 2, note: 'Why.' }] },
+    { name: 'Our product', us: true, scores: [{ score: 3, note: 'Why.' }, { score: 2, note: 'Why.' }] },
+  ]}
+/>
+
+## Requirements
+
+<Table caption="Requirements and why each one matters">
+
+| # | Requirement | Why |
+| --- | --- | --- |
+| R1 | What it must do. | The problem it fixes. |
+
+</Table>
+
+## Design
+
+<Grid cols={2}>
+  <Screen src="/brands/brand-id/project/wireframe-1.jpg" label="Wireframe alt text" caption="What this option tried." />
+  <Screen src="/brands/brand-id/project/wireframe-2.jpg" label="Wireframe alt text" caption="What this option tried." />
+</Grid>
+
+<BeforeAfter
+  before={{ src: '/brands/brand-id/project/old.jpg', label: 'Alt text', caption: 'What was wrong.' }}
+  after={{ src: '/brands/brand-id/project/new.jpg', label: 'Alt text', caption: 'What changed.' }}
+/>
+
+## Testing
+
+What I tested, with whom, and what they did.
+
+## Results
+
+<Metrics items={[{ value: 'Real number', label: 'what it measures' }]} />
+
+## Next
+
+What I'd do next, in one short paragraph.
