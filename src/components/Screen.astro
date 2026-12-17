@@ -10,9 +10,10 @@ interface Props {
   label: string;
   caption?: string;
   ratio?: string; // used for placeholders, e.g. "16/10"
+  crop?: boolean; // also force real images to `ratio`, cropped from the top (for thumbnails)
   frame?: 'browser' | 'phone' | 'none';
 }
-const { src, label, caption, ratio = '16/10', frame = 'browser' } = Astro.props;
+const { src, label, caption, ratio = '16/10', frame = 'browser', crop = false } = Astro.props;
 const exists = src ? fs.existsSync(path.join(process.cwd(), 'public', src)) : false;
 ---
 
@@ -23,7 +24,7 @@ const exists = src ? fs.existsSync(path.join(process.cwd(), 'public', src)) : fa
     </div>
   )}
   {exists ? (
-    <img src={url(src!)} alt={label} loading="lazy" decoding="async" />
+    <img src={url(src!)} alt={label} loading="lazy" decoding="async" class={crop ? 'screen__crop' : undefined} style={crop ? `aspect-ratio:${ratio}` : undefined} />
   ) : (
     <div class="screen__placeholder" style={`aspect-ratio:${ratio}`} role="img" aria-label={`Placeholder: ${label}`}>
       <span>{label}</span>

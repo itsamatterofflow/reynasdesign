@@ -86,7 +86,7 @@ const MAX_IN_ROW = 4;
                       return (
                         <li class={planned ? 'stop stop--planned' : 'stop'}>
                           <span class="stop__dot" aria-hidden="true" />
-                          <Screen src={p.data.cover} label={p.data.coverLabel ?? `${p.data.title} preview`} ratio="4/3" frame="none" />
+                          <Screen src={p.data.cover} label={p.data.coverLabel ?? `${p.data.title} preview`} ratio="16/10" crop frame="none" />
                           <span class="stop__head">
                             <span class="stop__num">{pad(k + 1)}</span>
                             {planned ? <span class="stop__title">{p.data.title}</span> : <a class="stop__title" href={url(projectHref(p))}>{p.data.title}</a>}
