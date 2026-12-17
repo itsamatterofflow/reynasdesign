@@ -1000,6 +1000,11 @@ a.work-card:hover .work-card__title {
 .screen--none .screen__placeholder {
   border: 1px solid var(--line);
 }
+.screen__crop {
+  width: 100%;
+  object-fit: cover;
+  object-position: top;
+}
 .screen__placeholder {
   display: grid;
   place-items: center;
