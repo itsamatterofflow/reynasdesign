@@ -1088,6 +1088,7 @@ a.work-card:hover .work-card__title {
 }
 .palette__name {
   font-weight: 700;
+  overflow-wrap: anywhere; /* last resort: names already break after each / */
 }
 .palette__hex,
 .palette__tints span {
@@ -1298,7 +1299,7 @@ a.work-card:hover .work-card__title {
 }
 .typescale__sample {
   margin: 0;
-  color: #221952;
+  color: var(--type-color, var(--ink));
   overflow-wrap: anywhere;
 }
 @media (max-width: 640px) {

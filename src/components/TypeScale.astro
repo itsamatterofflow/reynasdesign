@@ -4,6 +4,7 @@
 // <TypeScale fontsHref="https://fonts.googleapis.com/css2?family=..." styles={[
 //   { name: 'Header 1', family: 'Mulish', size: 84, weight: 700, lineHeight: 1.1, sample: '...' },
 // ]} />
+// color sets the sample text color, like color="#221952".
 // Big sizes shrink on small screens so a row never overflows.
 interface Style {
   name: string;
@@ -18,13 +19,14 @@ interface Style {
 interface Props {
   styles: Style[];
   fontsHref?: string; // stylesheet that loads the fonts used in the samples
+  color?: string; // the brand's text color for the samples (defaults to the site ink)
 }
-const { styles, fontsHref } = Astro.props;
+const { styles, fontsHref, color } = Astro.props;
 const lh = (s: Style) => (s.lineHeight ? `${s.lineHeight}${typeof s.lineHeight === 'number' && s.lineHeight > 4 ? 'px' : ''}` : 'normal');
 ---
 
 {fontsHref && <link rel="stylesheet" href={fontsHref} />}
-<div class="typescale">
+<div class="typescale" style={color ? `--type-color:${color}` : undefined}>
   {styles.map((s) => (
     <div class="typescale__row">
       <div class="typescale__meta">

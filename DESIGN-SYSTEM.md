@@ -47,11 +47,11 @@ requirements and structure, design (wireframes, then before and after), testing,
 
 ### Brand and system
 - `<Palette colors={[{ name, hex, use }]} />` with tints.
-- `<TypeScale fontsHref styles={[{ name, family, size, weight, lineHeight, sample, use, upper }]} />`
+- `<TypeScale fontsHref color styles={[{ name, family, size, weight, lineHeight, sample, use, upper }]} />` `color` is the brand's text color for the samples.
 - `<ArtCard src label title caption />` illustrations and ads in same-size cards. Several `src` make a 2 x 2 kit.
 - `<Masonry tiles={[{ src, label, rows }]} />` mood board. Each column's `rows` add up to 12 (4 columns).
 - `<RefBoard columns={[[{ src, label, caption }], ...]} />` captioned references in columns that end even.
-- `<Playground src="/playground/<brand>" title />` live coded components. Desktop only.
+- `<Playground src="/playground/<brand>" title caption />` live coded components. Desktop only.
 
 ## Adding a component
 
