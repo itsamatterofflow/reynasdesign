@@ -16,6 +16,7 @@ const brands = defineCollection({
     myRole: z.string(),
     logo: z.string().optional(), // path under public/, e.g. /brands/slink/logo.svg
     accent: z.string().default('#111111'), // used sparingly on the brand page
+    hidden: z.boolean().default(false), // true keeps the files but leaves the brand and its projects off the site
   }),
 });
 

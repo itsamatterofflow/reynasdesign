@@ -1,4 +1,5 @@
 ---
+hidden: true
 name: PrismLabs
 tagline: 3D body scanning on a phone. I designed an embeddable scan flow for partner apps.
 order: 4

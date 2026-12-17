@@ -1,19 +1,19 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getBrands, getProjects, projectHref } from '../../lib/content';
+import { getBrands, getBrandProjects, projectHref, brandHref } from '../../lib/content';
 import { url } from '../../lib/url';
 
-const brands = await getBrands();
-const brandName = Object.fromEntries(brands.map((b) => [b.id, b.data.name]));
-const projects = await getProjects();
-const types = ['All', ...new Set(projects.map((p) => p.data.type))];
+// Brands A to Z. Inside each brand, projects stay in journey order.
+const brands = (await getBrands()).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const groups = await Promise.all(brands.map(async (b) => ({ brand: b, projects: await getBrandProjects(b.id) })));
+const types = ['All', ...new Set(groups.flatMap((g) => g.projects.map((p) => p.data.type)))];
 ---
 
 <Base title="All work">
   <div class="project-head">
     <p class="eyebrow">Every case study</p>
     <h1>All work</h1>
-    <p class="lede">Filter by the kind of work. Dashed items are on the way.</p>
+    <p class="lede">Grouped by brand, A to Z. Filter by the kind of work. Dashed cards are on the way.</p>
   </div>
 
   <div class="filters" role="group" aria-label="Filter by type">
@@ -24,37 +24,73 @@ const types = ['All', ...new Set(projects.map((p) => p.data.type))];
     ))}
   </div>
 
-  <ul class="work-list" id="work-list">
-    {projects.map((p) =>
-      p.data.status === 'published' ? (
-        <li data-type={p.data.type}>
-          <a href={url(projectHref(p))}>
-            <span class="work-brand">{brandName[p.data.brand]}</span>
-            <span class="work-title">{p.data.title}</span>
-            <span class="tag">{p.data.type}</span>
-          </a>
-        </li>
-      ) : (
-        <li data-type={p.data.type}>
-          <div class="work-row">
-            <span class="work-brand">{brandName[p.data.brand]}</span>
-            <span class="work-title">{p.data.title}</span>
-            <span class="tag tag--planned">Coming soon</span>
-          </div>
-        </li>
-      ),
-    )}
-  </ul>
+  <div class="brand-groups" id="work-list">
+    {groups.map(({ brand, projects }) => (
+      <details class="brand-group" open data-brand={brand.id}>
+        <summary>
+          <span class="brand-group__name">{brand.data.name}</span>
+          <span class="brand-group__meta">
+            {[brand.data.years, brand.data.relationship].filter(Boolean).join(' · ')}
+          </span>
+          <span class="brand-group__count">
+            {projects.length} {projects.length === 1 ? 'project' : 'projects'}
+          </span>
+        </summary>
+
+        <ul class="work-cards">
+          {projects.map((p) => {
+            const planned = p.data.status === 'planned';
+            const body = (
+              <>
+                <span class="work-card__top">
+                  <span class="tag">{p.data.type}</span>
+                  {planned && <span class="tag tag--planned">Coming soon</span>}
+                </span>
+                <span class="work-card__title">{p.data.title}</span>
+                <span class="work-card__headline">{p.data.headline}</span>
+                {p.data.timeline && (
+                  <span class="work-card__fact">
+                    <span class="work-card__label">Timeline</span> {p.data.timeline}
+                  </span>
+                )}
+              </>
+            );
+            return (
+              <li data-type={p.data.type}>
+                {planned ? (
+                  <div class="work-card is-planned">{body}</div>
+                ) : (
+                  <a class="work-card" href={url(projectHref(p))}>{body}</a>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+        <p class="brand-group__link">
+          <a href={url(brandHref(brand.id))}>See the {brand.data.name} journey →</a>
+        </p>
+      </details>
+    ))}
+  </div>
 </Base>
 
 <script>
   const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
-  const items = document.querySelectorAll<HTMLLIElement>('#work-list li');
+  const groups = document.querySelectorAll<HTMLDetailsElement>('#work-list .brand-group');
   buttons.forEach((btn) =>
     btn.addEventListener('click', () => {
       const f = btn.dataset.filter;
       buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      items.forEach((li) => (li.hidden = f !== 'All' && li.dataset.type !== f));
+      groups.forEach((g) => {
+        const items = g.querySelectorAll<HTMLLIElement>('li[data-type]');
+        let shown = 0;
+        items.forEach((li) => {
+          li.hidden = f !== 'All' && li.dataset.type !== f;
+          if (!li.hidden) shown++;
+        });
+        // Hide a brand with nothing left to show for this filter.
+        g.hidden = shown === 0;
+      });
     }),
   );
 </script>
