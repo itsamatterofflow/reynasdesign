@@ -8,14 +8,19 @@
 //   ] },
 // ]} />
 // kind: 'section' (part of the page, the default), 'inline' (opens in place), 'dialog', 'page' (its own screen)
+// Releases (optional): set `current="v1"` on the Sitemap, then `release: 'v2'` on any item or branch
+// that comes later. Current ones are white, later ones are faded with a tag, and the key explains it.
+// A branch's release applies to all of its items.
 interface Item {
   label: string;
   note?: string;
   kind?: 'section' | 'inline' | 'dialog' | 'page';
+  release?: string;
 }
 interface Branch {
   name: string;
   note?: string;
+  release?: string;
   items: Item[];
 }
 interface Props {
@@ -23,9 +28,10 @@ interface Props {
   rootNote?: string;
   branches: Branch[];
   caption?: string;
+  current?: string;
 }
 import Legend from './Legend.astro';
-const { root, rootNote, branches, caption } = Astro.props;
+const { root, rootNote, branches, caption, current } = Astro.props;
 const KINDS = { section: 'Section', inline: 'Inline', dialog: 'Dialog', page: 'Page' } as const;
 const used = new Set(branches.flatMap((b) => b.items.map((i) => i.kind ?? 'section')));
 const BOXES = [
@@ -34,31 +40,48 @@ const BOXES = [
   { kind: 'dialog', label: 'Pop-up', border: 'dashed' },
   { kind: 'page', label: 'New page', border: 'heavy' },
 ] as const;
+const later = (r?: string) => (current && r && r !== current ? r : undefined);
+const laterReleases = [
+  ...new Set(branches.flatMap((b) => [later(b.release), ...b.items.map((i) => later(i.release ?? b.release))]).filter(Boolean)),
+] as string[];
 const groups = [
   { title: 'Boxes', items: BOXES.filter((k) => used.has(k.kind)).map(({ kind, ...k }) => k) },
+  {
+    title: 'Release',
+    items: current
+      ? [{ label: `In ${current}` }, ...laterReleases.map((r) => ({ label: `Planned for ${r}`, border: 'soft' as const }))]
+      : [],
+  },
 ].filter((g) => g.items.length);
 ---
 
-<figure class="sitemap">
+<figure class:list={['sitemap', { 'sitemap--releases': current }]}>
   <div class="sitemap__root">
     <strong>{root}</strong>
     {rootNote && <span>{rootNote}</span>}
   </div>
   <ol class="sitemap__branches" style={`--n:${branches.length}`}>
     {branches.map((b) => (
-      <li class="sitemap__branch">
+      <li class:list={['sitemap__branch', { 'sitemap__branch--later': later(b.release) }]}>
         <h3 class="sitemap__name">
           {b.name}
           {b.note && <span>{b.note}</span>}
+          {later(b.release) && <span class="sitemap__release">{b.release}</span>}
         </h3>
         <ul>
-          {b.items.map((i) => (
-            <li class={`sitemap__node sitemap__node--${i.kind ?? 'section'}`}>
-              <span class="sitemap__label">{i.label}</span>
-              {i.note && <span class="sitemap__note">{i.note}</span>}
-              <span class="sitemap__kind">{KINDS[i.kind ?? 'section']}</span>
-            </li>
-          ))}
+          {b.items.map((i) => {
+            const r = later(i.release ?? b.release);
+            return (
+              <li class:list={['sitemap__node', `sitemap__node--${i.kind ?? 'section'}`, { 'sitemap__node--later': r }]}>
+                <span class="sitemap__label">{i.label}</span>
+                {i.note && <span class="sitemap__note">{i.note}</span>}
+                <span class="sitemap__kind">
+                  {KINDS[i.kind ?? 'section']}
+                  {r && !later(b.release) && ` · ${r}`}
+                </span>
+              </li>
+            );
+          })}
         </ul>
       </li>
     ))}

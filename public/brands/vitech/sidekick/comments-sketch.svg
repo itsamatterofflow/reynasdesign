@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" font-family="Archivo, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Comment sketch: a comment card with priority, type and reply, and one threaded reply</title>
+  <defs>
+    <marker id="g" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6"><circle cx="5" cy="5" r="4" fill="#2e6a4c"/></marker>
+    <marker id="h" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2e6a4c"/></marker>
+  </defs>
+  <rect width="960" height="520" rx="12" fill="#fffdf8"/>
+  <text x="32" y="44" font-size="13" font-weight="600" letter-spacing="1.5" fill="#2e6a4c">COMMENT SKETCH</text>
+
+  <!-- comment -->
+  <rect x="190" y="110" width="400" height="128" rx="6" fill="#fff" stroke="#1d2620" stroke-width="2"/>
+  <circle cx="216" cy="138" r="10" fill="#f3f0e8" stroke="#1d2620" stroke-width="1.5"/>
+  <text x="234" y="143" font-size="15" font-weight="700" fill="#1d2620">User name</text>
+  <text x="210" y="174" font-size="14" font-weight="600" fill="#2e6a4c">@mention</text>
+  <text x="282" y="174" font-size="14" fill="#1d2620">owner</text>
+  <rect x="330" y="166" width="160" height="7" rx="3.5" fill="#cfc9bc"/>
+  <rect x="210" y="190" width="300" height="7" rx="3.5" fill="#cfc9bc"/>
+  <!-- priority and type -->
+  <rect x="496" y="126" width="32" height="20" rx="10" fill="#f3f0e8" stroke="#1d2620" stroke-width="1.5"/>
+  <text x="512" y="141" font-size="13" font-weight="800" fill="#1d2620" text-anchor="middle">!!</text>
+  <rect x="534" y="126" width="40" height="20" rx="10" fill="#fbe7a1" stroke="#1d2620" stroke-width="1.5"/>
+  <text x="554" y="141" font-size="13" font-weight="800" fill="#1d2620" text-anchor="middle">?</text>
+  <!-- reply button -->
+  <rect x="514" y="206" width="60" height="22" rx="11" fill="#fff" stroke="#1d2620" stroke-width="1.5"/>
+  <text x="544" y="221" font-size="12" fill="#1d2620" text-anchor="middle">Reply</text>
+
+  <!-- thread -->
+  <line x1="212" y1="246" x2="212" y2="380" stroke="#1d2620" stroke-width="2"/>
+  <rect x="236" y="280" width="400" height="110" rx="6" fill="#fff" stroke="#1d2620" stroke-width="2"/>
+  <circle cx="262" cy="308" r="10" fill="#f3f0e8" stroke="#1d2620" stroke-width="1.5"/>
+  <text x="280" y="313" font-size="15" font-weight="700" fill="#1d2620">User name</text>
+  <g fill="#1d2620"><circle cx="618" cy="300" r="1.6"/><circle cx="618" cy="306" r="1.6"/><circle cx="618" cy="312" r="1.6"/></g>
+  <rect x="256" y="334" width="350" height="7" rx="3.5" fill="#cfc9bc"/>
+  <rect x="256" y="358" width="300" height="7" rx="3.5" fill="#cfc9bc"/>
+  <text x="566" y="366" font-size="16" font-weight="700" fill="#1d2620">…</text>
+
+  <!-- annotations -->
+  <g stroke="#2e6a4c" stroke-width="1.5" fill="none">
+    <path d="M512 84V120" marker-end="url(#g)"/>
+    <path d="M620 136H580" marker-end="url(#g)"/>
+    <path d="M544 256V234" marker-end="url(#g)"/>
+    <path d="M660 306H626" marker-end="url(#g)"/>
+    <path d="M660 362H588" marker-end="url(#g)"/>
+    <path d="M150 200C118 250 128 318 196 340" marker-end="url(#h)"/>
+  </g>
+  <g font-size="14" fill="#1d2620">
+    <text x="512" y="74" font-weight="700" text-anchor="middle">Priority: !  !!  !!!</text>
+
+    <text x="628" y="132" font-weight="700">Comment type</text>
+    <rect x="628" y="146" width="14" height="14" rx="3" fill="#fbe7a1" stroke="#1d2620"/>
+    <text x="650" y="158" fill="#56605a">Question ?</text>
+    <rect x="628" y="168" width="14" height="14" rx="3" fill="#fff" stroke="#1d2620"/>
+    <text x="650" y="180" fill="#56605a">Comment</text>
+    <rect x="628" y="190" width="14" height="14" rx="3" fill="#a6dccf" stroke="#1d2620"/>
+    <text x="650" y="202" fill="#56605a">Decision ✓</text>
+    <text x="628" y="226" fill="#56605a" font-size="12">Yellow marks where to make a decision</text>
+
+    <text x="544" y="270" font-weight="700" text-anchor="middle">Reply</text>
+
+    <text x="668" y="302" font-weight="700">Options</text>
+    <text x="668" y="322" fill="#56605a">Edit?  Delete  Copy link?</text>
+    <text x="668" y="358" font-weight="700">Truncation for</text>
+    <text x="668" y="378" font-weight="700">long text</text>
+
+    <text x="32" y="172" font-weight="700">One level</text>
+    <text x="32" y="192" font-weight="700">threaded</text>
+  </g>
+</svg>

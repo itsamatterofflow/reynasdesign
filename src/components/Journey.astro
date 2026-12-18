@@ -1,0 +1,71 @@
+---
+// A user journey across people or apps: one lane per person, one column per stage. Shows who acts
+// when, and where the work is handed off. In the site style, never brand colors. Usage in MDX:
+// <Journey title="From GENESYS to Sidekick" lanes={[
+//   { name: 'Engineer', place: 'GENESYS Desktop' },
+//   { name: 'Reviewer', place: 'Sidekick' },
+// ]} stages={[
+//   { name: 'Set up', lane: 0, steps: ['Begin a review', 'Set a due date'], handoff: 'The review shows up in Sidekick' },
+//   { name: 'Respond', lane: 1, steps: ['Ask a question, comment or decide'] },
+// ]} />
+// lane is the index of the lane the stage happens in. handoff marks work passing to another lane.
+// On phones the lanes fold into one list, and each card names its lane.
+interface Lane {
+  name: string;
+  place?: string;
+}
+interface Stage {
+  name: string;
+  lane: number;
+  steps: string[];
+  handoff?: string;
+}
+interface Props {
+  title: string;
+  summary?: string;
+  lanes: Lane[];
+  stages: Stage[];
+}
+const { title, summary, lanes, stages } = Astro.props;
+const laneText = (l: Lane) => (l.place ? `${l.name} in ${l.place}` : l.name);
+---
+
+<figure class="journey">
+  <figcaption class="journey__head">
+    <strong>{title}</strong>
+    {summary && <span>{summary}</span>}
+  </figcaption>
+  <div class="journey__map" style={`--stages:${stages.length}`}>
+    {stages.map((s, i) => (
+      <div class="journey__stage" style={`--c:${i + 2}`} aria-hidden="true">
+        <span class="journey__num">{String(i + 1).padStart(2, '0')}</span>
+        {s.name}
+      </div>
+    ))}
+    {lanes.map((l, i) => (
+      <>
+        <div class="journey__lane" style={`--r:${i + 2}`} aria-hidden="true">
+          <strong>{l.name}</strong>
+          {l.place && <span>{l.place}</span>}
+        </div>
+        <div class="journey__track" style={`--r:${i + 2}`} aria-hidden="true" />
+      </>
+    ))}
+    <ol class="journey__cards">
+      {stages.map((s, i) => (
+        <li class="journey__card" style={`--r:${s.lane + 2};--c:${i + 2}`}>
+          {/* The headers and lanes say this on wide screens, so it only shows on phones (screen readers always get it). */}
+          <span class="journey__meta">
+            <span class="journey__num">{String(i + 1).padStart(2, '0')}</span>
+            <strong>{s.name}</strong>
+            {lanes[s.lane] && <span>{laneText(lanes[s.lane])}</span>}
+          </span>
+          <ul class="journey__steps">
+            {s.steps.map((step) => <li>{step}</li>)}
+          </ul>
+          {s.handoff && <span class="journey__handoff">Handoff: {s.handoff}</span>}
+        </li>
+      ))}
+    </ol>
+  </div>
+</figure>

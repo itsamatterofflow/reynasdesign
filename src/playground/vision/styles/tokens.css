@@ -1,0 +1,60 @@
+/* Design tokens for Vision, Vitech's design system.
+ * Colors, type, spacing and elevation are the Figma variables from the Vitech UI Library (Fluent 2),
+ * with the Figma names kept: color pages 159:822, units 159:1582, typography 207:3724. */
+:root {
+  /* primary/* */
+  --primary: #0798e8;
+  --on-primary: #f2faff;
+  --primary-container: #097ab8; /* hover */
+  --primary-pressed: #0a4a73; /* clicked, sampled from the button states board */
+  --primary-variant: #daf2ff; /* tertiary buttons, selected rows */
+  --primary-outline: #81d2ff;
+  --blue100: #05a6ff;
+  --blue120: #0588d3;
+  --blue085: #2ab3ff;
+
+  /* surfaces/* */
+  --surface: #ffffff;
+  --surface-variant: #fafafb;
+  --surface-container: #e6f7ff;
+  --surface-dim: #ebedee; /* disabled */
+  --outline: #ebedee;
+  --outline-variant: #d9d9d9;
+  --on-surface: #2b2e30;
+  --on-surface-variant: #70797e;
+  --inverse-surface: #1d1f20;
+
+  /* feedback */
+  --red100: #d31145; /* error */
+  --yellow100: #ffd800; /* warning */
+  --gray100: #99a5ac;
+
+  /* units: 4px grid, md = 16px = 1rem */
+  --xxxxs: 4px;
+  --xxxs: 6px;
+  --xxs: 8px;
+  --xs: 10px;
+  --sm: 12px;
+  --md: 16px;
+  --lg: 20px;
+  --xl: 24px;
+  --xxl: 28px;
+  --xxxl: 32px;
+  --xxxxl: 36px;
+
+  --radius: 2px;
+  --shadow-16: 0 0 2px #0000001f, 0 8px 16px #00000024;
+  --focus-ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--primary-container);
+
+  /* typography: Instrument Sans, [name] [size] - size / line height weight */
+  --font: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
+  --heading-lg: 700 20px/1.2 var(--font);
+  --heading-md: 700 18px/1.2 var(--font);
+  --heading-sm: 600 16px/1.25 var(--font);
+  --label-lg: 500 16px/1.25 var(--font);
+  --label-md: 500 14px/1.25 var(--font);
+  --label-sm: 500 12px/1.25 var(--font);
+  --body-lg: 400 16px/1.5 var(--font);
+  --body-md: 400 14px/1.45 var(--font); /* default */
+  --body-sm: 400 12px/1.4 var(--font);
+}
