@@ -1,0 +1,82 @@
+---
+// A spacing scale: one bar per unit drawn at its real size, then two live examples of when to use it.
+// Small units nest to show things that belong together. Large units sit between things that don't.
+// Usage in MDX:
+// <SpacingScale base="md" units={[{ name: 'sm', px: 12 }, { name: 'md', px: 16 }]} near={['md', 'sm', 'xs']} far={['xxxl', 'xl']} />
+interface Props {
+  units: { name: string; px: number }[];
+  base?: string; // the default unit, marked in the scale (its px is 1rem)
+  near?: string[]; // small units for the nested example, outside in
+  far?: string[]; // large units for the separation example: [outer gap, inner gap]
+}
+const { units, base, near = [], far = [] } = Astro.props;
+const basePx = units.find((u) => u.name === base)?.px ?? 16;
+const px = (name: string) => units.find((u) => u.name === name)?.px ?? 0;
+const rem = (n: number) => `${+(n / basePx).toFixed(3)}rem`;
+
+// the nested example: each box uses the next smaller unit as its padding
+const nest = (list: string[]): any =>
+  list.length === 0 ? null : { name: list[0], pad: px(list[0]), child: nest(list.slice(1)) };
+const tree = nest(near);
+---
+
+<div class="spacing">
+  <ol class="spacing__scale">
+    {
+      units.map((u) => (
+        <li class:list={{ 'is-base': u.name === base }}>
+          <code class="spacing__name">{u.name}</code>
+          <span class="spacing__bar" style={`width: ${u.px * 3}px`} />
+          <span class="spacing__val">
+            {u.px}px · {rem(u.px)}
+            {u.name === base && <b> default</b>}
+          </span>
+        </li>
+      ))
+    }
+  </ol>
+
+  <div class="spacing__examples">
+    {
+      tree && (
+        <figure class="spacing__ex">
+          <div class="spacing__stage">
+            {(function box(b: any): any {
+              return (
+                <div class="spacing__box" style={`padding: ${b.pad}px`}>
+                  <span class="spacing__tag">{b.name}</span>
+                  {b.child && <div style={`margin-top: ${b.pad}px`}>{box(b.child)}</div>}
+                </div>
+              );
+            })(tree)}
+          </div>
+          <figcaption>
+            <b>Small spaces show a relationship.</b> Things that belong together sit closer. Each box steps down one unit.
+          </figcaption>
+        </figure>
+      )
+    }
+    {
+      far.length === 2 && (
+        <figure class="spacing__ex">
+          <div class="spacing__stage">
+            <div class="spacing__box" style={`padding: ${px(far[0])}px; display: grid; gap: ${px(far[0])}px`}>
+              <span class="spacing__tag">{far[0]}</span>
+              <div class="spacing__pair" style={`gap: ${px(far[1])}px`}>
+                <div class="spacing__box spacing__box--solid" style={`padding: ${px(far[1])}px`}>
+                  <span class="spacing__tag">{far[1]}</span>
+                </div>
+                <div class="spacing__box spacing__box--solid" style={`padding: ${px(far[1])}px`}>
+                  <span class="spacing__tag">{far[1]}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption>
+            <b>Large spaces show separation.</b> Things that don't belong together sit further apart.
+          </figcaption>
+        </figure>
+      )
+    }
+  </div>
+</div>

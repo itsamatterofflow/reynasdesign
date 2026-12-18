@@ -41,12 +41,16 @@ requirements and structure, design (wireframes, then before and after), testing,
 ### Research and planning
 - `<Persona name role quote goals frustrations pays />` two in a `<Grid cols={2}>`.
 - `<UserStory title area who want so done />` features as user stories, in the site style (no brand colors). `area` groups them.
-- `<UserFlow title tone="old|new" summary steps={[{ label, kind: start|step|decision|dialog|end, note, flag }]} />` old is gray with problems, new is the site style with wins. No brand colors.
-- `<Sitemap root rootNote branches={[{ name, note, items: [{ label, note, kind: section|inline|dialog|page }] }]} />` in the site style. No brand colors.
+- `<UserFlow title tone="old|new" summary current perRow steps={[{ label, kind: start|step|decision|dialog|end, note, flag, release }]} />` old is gray with problems, new is the site style with wins. No brand colors. Releases work like Sitemap: `current="v1"`, `release: 'v2'` on later steps. For more than about 7 steps, set `perRow={6}`: the flow wraps into rows that snake, with arrows that turn at each row end.
+- `<Journey title summary lanes={[{ name, place }]} stages={[{ name, lane, steps: ['...'], handoff }]} />` a user journey when work passes between people or apps: a lane per person, a column per stage. `lane` is the lane's index, `handoff` marks the work moving to another lane. Use UserFlow for one person's steps. On phones it folds into one list.
+- `<Sitemap root rootNote current branches={[{ name, note, release, items: [{ label, note, kind: section|inline|dialog|page, release }] }]} />` in the site style. No brand colors. For an MVP, set `current="v1"` and `release: 'v2'` on later items or whole branches: they show faded and tagged, and the key explains it.
 - `<Legend groups={[{ title, items: [{ label, color, shape: box|pill|bar|line, border: solid|dashed|heavy }] }]} />` a one-row key. Labels are a word or two.
 
 ### Brand and system
 - `<Palette colors={[{ name, hex, use }]} />` with tints.
+- `<ColorScale dark hues={[{ name, hex }]} pair={{ bg, text }} />` a numbered 200 to 000 scale per hue, built from the pure hue (100). Click a step to check contrast live.
+- `<AtomicLevels levels={[{ name, examples }]} caption />` Atomic Design as five drawn panels, each built from the one before. Give five levels.
+- `<SpacingScale base units={[{ name, px }]} near={[...]} far={[outer, inner]} />` spacing units drawn at real size, with nested and separated examples.
 - `<TypeScale fontsHref color styles={[{ name, family, size, weight, lineHeight, sample, use, upper }]} />` `color` is the brand's text color for the samples.
 - `<ArtCard src label title caption />` illustrations and ads in same-size cards. Several `src` make a 2 x 2 kit.
 - `<Masonry tiles={[{ src, label, rows }]} />` mood board. Each column's `rows` add up to 12 (4 columns).

@@ -5,8 +5,8 @@ import Base from '../layouts/Base.astro';
 import { mdxComponents } from '../components/mdx';
 
 const {
-  ArtCard, BeforeAfter, Card, Comparison, Credits, Grid, Legend, Masonry, Metrics, Palette, Persona,
-  Quote, RefBoard, Screen, Sitemap, Slideshow, Table, TypeScale, UserFlow, UserStory,
+  ArtCard, AtomicLevels, BeforeAfter, Card, ColorScale, Comparison, Credits, Grid, Journey, Legend, Masonry, Metrics, Palette, Persona,
+  Quote, RefBoard, Screen, Sitemap, Slideshow, SpacingScale, Table, TypeScale, UserFlow, UserStory,
 } = mdxComponents;
 
 const tokens = [
@@ -23,8 +23,8 @@ const S = '/brands/slink';
 const groups = [
   { id: 'layout', name: 'Layout and media', items: ['Grid', 'Card', 'Screen', 'BeforeAfter', 'Slideshow'] },
   { id: 'data', name: 'Data and proof', items: ['Table', 'Comparison', 'Metrics', 'Quote', 'Credits'] },
-  { id: 'research', name: 'Research and planning', items: ['Persona', 'UserStory', 'UserFlow', 'Sitemap', 'Legend'] },
-  { id: 'brand', name: 'Brand and system', items: ['Palette', 'TypeScale', 'ArtCard', 'Masonry', 'RefBoard', 'Playground'] },
+  { id: 'research', name: 'Research and planning', items: ['Persona', 'UserStory', 'UserFlow', 'Journey', 'Sitemap', 'Legend'] },
+  { id: 'brand', name: 'Brand and system', items: ['Palette', 'ColorScale', 'TypeScale', 'SpacingScale', 'AtomicLevels', 'ArtCard', 'Masonry', 'RefBoard', 'Playground'] },
 ];
 
 const code: Record<string, string> = {
@@ -71,10 +71,18 @@ const code: Record<string, string> = {
   { label: 'Taken?', kind: 'decision', note: 'Try again' },
   { label: 'Dashboard', kind: 'end' },
 ]} />`,
-  Sitemap: `<Sitemap root="Dashboard" rootNote="/dashboard" branches={[
+  Journey: `<Journey title="One review, two apps" lanes={[
+  { name: 'Engineer', place: 'Desktop app' },
+  { name: 'Reviewer', place: 'Web app' },
+]} stages={[
+  { name: 'Set up', lane: 0, steps: ['Begin a review', 'Save'], handoff: 'Shows up for the reviewer' },
+  { name: 'Respond', lane: 1, steps: ['Read the details', 'Comment'] },
+]} />`,
+  Sitemap: `<Sitemap root="Dashboard" rootNote="/dashboard" current="v1" branches={[
   { name: 'Links', note: 'One card per Slink', items: [
     { label: 'Edit destination', kind: 'inline' },
     { label: 'Delete', kind: 'dialog' },
+    { label: 'Bulk edit', release: 'v2' },
   ] },
 ]} />`,
   Legend: `<Legend groups={[{ title: 'Colors', items: [
@@ -82,6 +90,9 @@ const code: Record<string, string> = {
   { label: 'Pop-up', border: 'dashed' },
 ] }]} />`,
   Palette: `<Palette colors={[{ name: 'Navy', hex: '#221952', use: 'Body text' }]} />`,
+  ColorScale: `<ColorScale dark="#0F1012" hues={[{ name: 'blue', hex: '#05A6FF' }]} pair={{ bg: 'blue 190', text: 'blue 100' }} />`,
+  AtomicLevels: `<AtomicLevels levels={[{ name: 'Atoms', examples: 'Button, input' }, ...]} />`,
+  SpacingScale: `<SpacingScale base="md" units={[{ name: 'sm', px: 12 }, { name: 'md', px: 16 }]} near={['md', 'sm']} far={['xl', 'md']} />`,
   TypeScale: `<TypeScale color="#221952" fontsHref="https://fonts.googleapis.com/css2?family=Mulish:wght@700" styles={[
   { name: 'Header 1', family: 'Mulish', size: 84, weight: 700, sample: 'Use Smarter Links', use: 'Hero' },
 ]} />`,
@@ -112,9 +123,13 @@ const when: Record<string, string> = {
   Persona: 'Who the product is for. Put two in a 2 column grid.',
   UserStory: 'Features written as "As a..., I want..., so that..." with a done-when list. Always in the site style, never brand colors. `area` groups them.',
   UserFlow: 'A flow as steps and arrows. tone="old" is gray with problems, tone="new" is the site style with wins. Never brand colors.',
+  Journey: 'A user journey across people or apps: a lane per person, a column per stage, with handoffs marked. Use it when work passes between people. Use UserFlow for one person\'s steps.',
   Sitemap: 'The structure of a product or site: a root, branches and what lives in each.',
   Legend: 'A one-row key above any set of color-coded cards. Sitemap and UserFlow draw their own.',
   Palette: 'Brand colors with their 80, 60, 40 and 20% tints.',
+  ColorScale: 'A full numbered color scale with a live contrast check. Use it to explain how a color system is built.',
+  AtomicLevels: 'How small parts build up to full pages, in five drawn panels. Use it to explain a component library.',
+  SpacingScale: 'A spacing scale drawn at real size, with examples of small and large spaces.',
   TypeScale: 'A brand type scale, drawn in the real fonts.',
   ArtCard: 'Illustrations and ads in same-size cards. SVG shapes settle into place on scroll, with a replay button.',
   Masonry: 'A mood board that ends in a neat rectangle. Photos are cropped to fit.',
@@ -241,14 +256,37 @@ const when: Record<string, string> = {
                   { label: 'Premium pop-up', kind: 'dialog', note: '$999/year' },
                   { label: 'Dashboard', kind: 'end' },
                 ]} />
+                <UserFlow title="With releases" current="v1" steps={[
+                  { label: 'Paste your link', kind: 'start' },
+                  { label: 'Use a template?', kind: 'decision', release: 'v2' },
+                  { label: 'Pick a word' },
+                  { label: 'Dashboard', kind: 'end' },
+                ]} />
+              )}
+              {n === 'Journey' && (
+                <Journey title="One review, two apps" summary="Set up in one, answered in the other" lanes={[
+                  { name: 'Engineer', place: 'Desktop app' },
+                  { name: 'Reviewer', place: 'Web app' },
+                ]} stages={[
+                  { name: 'Set up', lane: 0, steps: ['Begin a review', 'Add people', 'Save'], handoff: 'Shows up for the reviewer' },
+                  { name: 'Respond', lane: 1, steps: ['Read the details', 'Ask a question or comment'], handoff: 'Goes back to the engineer' },
+                  { name: 'See the answers', lane: 0, steps: ['Read the replies'] },
+                ]} />
               )}
               {n === 'Sitemap' && (
                 <Sitemap root="Dashboard" rootNote="/dashboard" branches={[
                   { name: 'Links', note: 'One card per Slink', items: [{ label: 'Slink card' }, { label: 'Edit destination', kind: 'inline' }, { label: 'Delete', kind: 'dialog' }] },
                   { name: 'Renewals', note: 'Status on every card', items: [{ label: 'Status badge' }, { label: 'Claim a new Slink', kind: 'page' }] },
                 ]} />
+                <Sitemap root="Dashboard" rootNote="With releases" current="v1" branches={[
+                  { name: 'Links', items: [{ label: 'Slink card' }, { label: 'Bulk edit', release: 'v2' }] },
+                  { name: 'Teams', release: 'v2', items: [{ label: 'Invite people', kind: 'dialog' }] },
+                ]} />
               )}
               {n === 'Legend' && <Legend groups={[{ title: 'Colors', items: [{ label: 'Links', color: '#82D6FF', shape: 'bar' }, { label: 'Renewals', color: '#FFC900', shape: 'bar' }] }, { title: 'Boxes', items: [{ label: 'Pop-up', border: 'dashed' }, { label: 'New page', border: 'heavy' }] }]} />}
+              {n === 'ColorScale' && <ColorScale dark="#0F1012" hues={[{ name: 'blue', hex: '#05A6FF' }, { name: 'yellow', hex: '#FFD800' }]} pair={{ bg: 'blue 190', text: 'blue 100' }} />}
+              {n === 'AtomicLevels' && <AtomicLevels levels={[{ name: 'Atoms', examples: 'Button, input, icon' }, { name: 'Molecules', examples: 'Search field' }, { name: 'Organisms', examples: 'Toolbar' }, { name: 'Templates', examples: 'Page layout' }, { name: 'Pages', examples: 'Real screens' }]} />}
+              {n === 'SpacingScale' && <SpacingScale base="md" units={[{ name: 'xxs', px: 8 }, { name: 'sm', px: 12 }, { name: 'md', px: 16 }, { name: 'xl', px: 24 }, { name: 'xxxl', px: 32 }]} near={['md', 'sm', 'xxs']} far={['xxxl', 'xl']} />}
               {n === 'Palette' && <Palette colors={[{ name: 'Navy', hex: '#221952', use: 'Body text' }, { name: 'Sky', hex: '#82D6FF', use: 'Primary buttons only' }]} />}
               {n === 'TypeScale' && (
                 <TypeScale

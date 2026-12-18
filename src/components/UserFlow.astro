@@ -7,20 +7,35 @@
 //   { label: 'Done', kind: 'end' },
 // ]} />
 // kind: start | step | decision | dialog | end. note: small detail. flag: a problem (old) or a win (new).
+// Releases (optional): set `current="v1"`, then `release: 'v2'` on steps that come later. Current steps
+// are white, later ones are faded and tagged, and the key explains it (same as Sitemap).
+// perRow (optional): wrap a long flow into rows that snake (left to right, then right to left). Desktop only.
 interface Step {
   label: string;
   kind?: 'start' | 'step' | 'decision' | 'dialog' | 'end';
   note?: string;
   flag?: string;
+  release?: string;
 }
 interface Props {
   title: string;
   tone?: 'old' | 'new';
   summary?: string;
   steps: Step[];
+  current?: string;
+  perRow?: number;
 }
 import Legend from './Legend.astro';
-const { title, tone = 'new', summary, steps } = Astro.props;
+const { title, tone = 'new', summary, steps, current, perRow } = Astro.props;
+// For perRow: each step's row and column, and which way its arrow points (right, left or down).
+const place = (i: number) => {
+  if (!perRow) return {};
+  const row = Math.floor(i / perRow);
+  const pos = i % perRow;
+  const col = row % 2 === 0 ? pos + 1 : perRow - pos;
+  const arrow = pos === perRow - 1 ? 'down' : row % 2 === 0 ? 'right' : 'left';
+  return { style: `--r:${row + 1};--c:${col}`, arrow };
+};
 const used = new Set(steps.map((s) => s.kind ?? 'step'));
 const old = tone === 'old';
 // Site tokens only, never brand colors. Old is all gray; new marks start in the accent and end in ink.
@@ -31,20 +46,31 @@ const SHAPES = [
   { kind: 'dialog', label: 'Pop-up', border: 'dashed', color: 'var(--paper)' },
   { kind: 'end', label: 'End', shape: 'pill', color: old ? 'var(--paper)' : 'var(--ink)' },
 ] as const;
-const groups = [{ title: 'Boxes', items: SHAPES.filter((k) => used.has(k.kind)).map(({ kind, ...k }) => k) }];
+const later = (r?: string) => (current && r && r !== current ? r : undefined);
+const laterReleases = [...new Set(steps.map((s) => later(s.release)).filter(Boolean))] as string[];
+const groups = [
+  { title: 'Boxes', items: SHAPES.filter((k) => used.has(k.kind)).map(({ kind, ...k }) => k) },
+  {
+    title: 'Release',
+    items: current
+      ? [{ label: `In ${current}` }, ...laterReleases.map((r) => ({ label: `Planned for ${r}`, border: 'soft' as const }))]
+      : [],
+  },
+].filter((g) => g.items.length);
 ---
 
-<figure class={`uflow uflow--${tone}`}>
+<figure class:list={['uflow', `uflow--${tone}`, { 'uflow--releases': current }]}>
   <figcaption class="uflow__head">
     <strong>{title}</strong>
     {summary && <span>{summary}</span>}
   </figcaption>
-  <ol class="uflow__steps">
-    {steps.map((s) => (
-      <li class={`uflow__step uflow__step--${s.kind ?? 'step'}`}>
+  <ol class:list={['uflow__steps', { 'uflow__steps--rows': perRow }]} style={perRow ? `--per:${perRow}` : undefined}>
+    {steps.map((s, i) => (
+      <li class:list={['uflow__step', `uflow__step--${s.kind ?? 'step'}`, { 'uflow__step--later': later(s.release) }, place(i).arrow && `uflow__step--to-${place(i).arrow}`]} style={place(i).style}>
         <span class="uflow__box">
           <span class="uflow__label">{s.label}</span>
           {s.note && <span class="uflow__note">{s.note}</span>}
+          {later(s.release) && <span class="uflow__release">{s.release}</span>}
         </span>
         {s.flag && <span class="uflow__flag">{s.flag}</span>}
       </li>

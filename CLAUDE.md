@@ -1,5 +1,8 @@
 # reynasdesign: how to work in this repo
 
+**Every code change follows `.claude/skills/focused-edits/SKILL.md`:** change only what the
+current topic needs, edit instead of rewrite, rework only when necessary.
+
 Reyna Perez's portfolio. Astro static site, deployed to GitHub Pages on every push to `main`.
 Work is organized by **brand** (a client, company or product family), and each brand has a
 **journey** of projects in the order they were built: brand, then system, then products.

@@ -1,0 +1,77 @@
+---
+// Atomic Design (Brad Frost's method) as five panels. Each panel is drawn from the pieces of the one before:
+// loose atoms, a molecule made of three atoms, an organism made of molecules, an empty template, a filled page.
+// The drawings are fixed; the names and examples come from the project.
+// Usage in MDX:
+// <AtomicLevels caption="..." levels={[{ name: 'Atoms', examples: 'Button, input, icon' }, ...]} />  (five levels)
+interface Props {
+  levels: { name: string; examples: string }[];
+  caption?: string;
+}
+const { levels, caption } = Astro.props;
+---
+
+<figure class="atomic">
+  <ol class="atomic__levels">
+    {
+      levels.slice(0, 5).map((l, i) => (
+        <li class={`atomic__level atomic__level--${i + 1}`}>
+          <div class="atomic__art" aria-hidden="true">
+            {i === 0 && (
+              <div class="atomic__parts">
+                <span class="a-btn" />
+                <span class="a-input" />
+                <span class="a-icon" />
+                <span class="a-label" />
+              </div>
+            )}
+            {i === 1 && (
+              <div class="a-search">
+                <span class="a-icon" />
+                <span class="a-input" />
+                <span class="a-btn" />
+              </div>
+            )}
+            {i === 2 && (
+              <div class="a-bar">
+                <span class="a-icon a-icon--solid" />
+                <div class="a-search a-search--sm">
+                  <span class="a-icon" />
+                  <span class="a-input" />
+                </div>
+                <span class="a-drop" />
+                <span class="a-drop" />
+                <span class="a-btn" />
+              </div>
+            )}
+            {(i === 3 || i === 4) && (
+              <div class:list={['a-page', { 'a-page--filled': i === 4 }]}>
+                <div class="a-bar a-bar--mini">
+                  <span class="a-icon a-icon--solid" />
+                  <span class="a-drop" />
+                  <span class="a-drop" />
+                  <span class="a-btn" />
+                </div>
+                <div class="a-page__body">
+                  <div class="a-page__main">
+                    <span />
+                    <span />
+                    <span />
+                  </div>
+                  <div class="a-page__side">
+                    <span />
+                    <span />
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+          <p class="atomic__step">{String(i + 1).padStart(2, '0')}</p>
+          <p class="atomic__name">{l.name}</p>
+          <p class="atomic__ex">{l.examples}</p>
+        </li>
+      ))
+    }
+  </ol>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
