@@ -2,14 +2,16 @@
 // A numbered color scale, built from each pure hue: 100 is the hue, 000 is white, 200 is the darkest shade.
 // Tints mix the hue with white and shades mix it with `dark`, in 5% steps, so blue 150 is half hue, half dark.
 // Click a step to try it as a background or text color and see the contrast ratio live.
+// Dots then mark every step that passes AA as small text on that background.
 // Usage in MDX:
 // <ColorScale dark="#0F1012" hues={[{ name: 'blue', hex: '#05A6FF' }]} pair={{ bg: 'blue 190', text: 'blue 100' }} />
 interface Props {
   hues: { name: string; hex: string }[];
   dark?: string; // what the 200 end mixes toward
   pair?: { bg: string; text: string }; // the starting example, by step name
+  layout?: 'stacked' | 'sidebar'; // sidebar puts the controls in a dark panel beside the scale
 }
-const { hues, dark = '#000000', pair } = Astro.props;
+const { hues, dark = '#000000', pair, layout = 'stacked' } = Astro.props;
 
 const toRgb = (hex: string) => [0, 2, 4].map((i) => parseInt(hex.replace('#', '').slice(i, i + 2), 16));
 const toHex = (rgb: number[]) => '#' + rgb.map((c) => Math.round(c).toString(16).padStart(2, '0')).join('').toUpperCase();
@@ -18,13 +20,18 @@ const pad = (n: number) => String(n).padStart(3, '0');
 
 // 200, 195 ... 105 are shades; 100 is the pure hue; 095 ... 000 are tints
 const steps = Array.from({ length: 41 }, (_, i) => 200 - i * 5);
+// Relative luminance, so each step knows if a dark or light label reads on it
+const lum = (hex: string) =>
+  toRgb(hex)
+    .map((c) => c / 255)
+    .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+    .reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);
 const rows = hues.map((h) => ({
   name: h.name,
-  cells: steps.map((n) => ({
-    name: `${h.name} ${pad(n)}`,
-    hex: n > 100 ? mix(h.hex, dark, (200 - n) / 100) : mix(h.hex, '#FFFFFF', n / 100),
-    n,
-  })),
+  cells: steps.map((n) => {
+    const hex = n > 100 ? mix(h.hex, dark, (200 - n) / 100) : mix(h.hex, '#FFFFFF', n / 100);
+    return { name: `${h.name} ${pad(n)}`, hex, n, light: lum(hex) > 0.2 };
+  }),
 }));
 const all = rows.flatMap((r) => r.cells);
 const find = (name?: string) => all.find((c) => c.name === name);
@@ -33,49 +40,70 @@ const text = find(pair?.text) ?? rows[0].cells[20];
 const id = `cs-${Math.random().toString(36).slice(2, 8)}`;
 ---
 
-<div class="cscale" id={id}>
-  <div class="cscale__axis" aria-hidden="true">
-    <span>200</span><span>Shades for dark themes</span><span class="cscale__pure">100 pure hue</span><span>Tints</span><span>000</span>
+<div class:list={['cscale', `cscale--${layout}`]} id={id}>
+  <div class="cscale__scale">
+    <div class="cscale__axis" aria-hidden="true">
+      <span>Shades for dark themes</span><span class="cscale__pure">100 pure hue</span><span>Tints</span>
+    </div>
+    <div class="cscale__row cscale__row--ruler" aria-hidden="true">
+      <span></span>
+      <ol class="cscale__ruler" style={`--cells: ${steps.length}`}>
+        {steps.map((n) => <li class:list={{ 'is-major': n % 20 === 0, 'is-mid': n % 50 === 0, 'is-pure': n === 100 }}>{n % 20 === 0 && <span>{pad(n)}</span>}</li>)}
+      </ol>
+    </div>
+    {
+      rows.map((r) => (
+        <div class="cscale__row">
+          <p class="cscale__name">{r.name}</p>
+          <ul class="cscale__strip" style={`--cells: ${r.cells.length}`}>
+            {r.cells.map((c) => (
+              <li>
+                <button
+                  type="button"
+                  class:list={['cscale__cell', { 'is-pure': c.n === 100, 'is-light': c.light }]}
+                  style={`background: ${c.hex}`}
+                  data-name={c.name}
+                  data-hex={c.hex}
+                  aria-label={`${c.name}, ${c.hex}`}
+                  title={`${c.name} ${c.hex}`}
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+    <p class="cscale__legend"><span class="cscale__dot" aria-hidden="true"></span> Dots mark every step that passes AA as small text on the background you picked.</p>
   </div>
-  {
-    rows.map((r) => (
-      <div class="cscale__row">
-        <p class="cscale__name">{r.name}</p>
-        <ul class="cscale__strip" style={`--cells: ${r.cells.length}`}>
-          {r.cells.map((c) => (
-            <li>
-              <button
-                type="button"
-                class:list={['cscale__cell', { 'is-pure': c.n === 100 }]}
-                style={`background: ${c.hex}`}
-                data-name={c.name}
-                data-hex={c.hex}
-                aria-label={`${c.name}, ${c.hex}`}
-                title={`${c.name} ${c.hex}`}
-              />
-            </li>
-          ))}
-        </ul>
-      </div>
-    ))
-  }
 
   <div class="cscale__try">
     <div class="cscale__preview" style={`background: ${bg.hex}; color: ${text.hex}`}>
+      <p class="cscale__tag">Preview</p>
       <p class="cscale__big">Large text</p>
-      <p>Small text on this background.</p>
+      <p>Small text on this background. Most of a product's words look like this.</p>
+      <span class="cscale__btn">Create Review</span>
     </div>
     <div class="cscale__panel">
-      <div class="cscale__pick" role="radiogroup" aria-label="A click sets the">
-        <button type="button" role="radio" aria-checked="true" data-pick="bg">Background</button>
-        <button type="button" role="radio" aria-checked="false" data-pick="text">Text</button>
+      <p class="cscale__title">Contrast check</p>
+      <div class="cscale__slots" role="radiogroup" aria-label="A click on the scale sets the">
+        <button type="button" role="radio" aria-checked="true" class="cscale__slot" data-pick="bg">
+          <i data-swatch="bg"></i>
+          <span><small>Background</small><span data-out="bg">{bg.name} <code>{bg.hex}</code></span></span>
+        </button>
+        <button type="button" class="cscale__swap" data-swap aria-label="Swap background and text" title="Swap">⇅</button>
+        <button type="button" role="radio" aria-checked="false" class="cscale__slot" data-pick="text">
+          <i data-swatch="text"></i>
+          <span><small>Text</small><span data-out="text">{text.name} <code>{text.hex}</code></span></span>
+        </button>
       </div>
-      <p class="cscale__hint">Pick one, then click any step above.</p>
-      <dl>
-        <dt>Background</dt><dd data-out="bg">{bg.name} <code>{bg.hex}</code></dd>
-        <dt>Text</dt><dd data-out="text">{text.name} <code>{text.hex}</code></dd>
-        <dt>Contrast</dt><dd><b data-out="ratio"></b></dd>
-      </dl>
+      <p class="cscale__hint" data-out="hint">Click any step on the scale to set the background.</p>
+      <p class="cscale__ratio"><b data-out="ratio"></b> contrast</p>
+      <div class="cscale__meter" aria-hidden="true">
+        <div class="cscale__track"><span class="cscale__fill" data-out="fill"></span></div>
+        <span class="cscale__mark" style="--at: 36.1%">3<span> large</span></span>
+        <span class="cscale__mark" style="--at: 49.4%">4.5<span> AA</span></span>
+        <span class="cscale__mark" style="--at: 63.9%">7<span> AAA</span></span>
+      </div>
       <p class="cscale__checks">
         <span data-out="small"></span>
         <span data-out="large"></span>
@@ -105,6 +133,13 @@ const id = `cs-${Math.random().toString(36).slice(2, 8)}`;
     const prev = root.querySelector('.cscale__preview');
     prev.style.background = state.bg.hex;
     prev.style.color = state.text.hex;
+    prev.style.setProperty('--on', state.text.hex);
+    prev.style.setProperty('--under', state.bg.hex);
+    root.querySelector('[data-swatch="bg"]').style.background = state.bg.hex;
+    root.querySelector('[data-swatch="text"]').style.background = state.text.hex;
+    // 1 to 21 on a log scale, so 3, 4.5 and 7 spread out
+    out('fill').style.width = `${(Math.log(r) / Math.log(21)) * 100}%`;
+    out('fill').className = `cscale__fill ${r >= 4.5 ? 'is-pass' : r >= 3 ? 'is-mid' : 'is-fail'}`;
     out('bg').innerHTML = `${state.bg.name} <code>${state.bg.hex}</code>`;
     out('text').innerHTML = `${state.text.name} <code>${state.text.hex}</code>`;
     out('ratio').textContent = `${r.toFixed(2)}:1`;
@@ -116,19 +151,50 @@ const id = `cs-${Math.random().toString(36).slice(2, 8)}`;
     root.querySelectorAll('.cscale__cell').forEach((c) => {
       c.classList.toggle('is-bg', c.dataset.name === state.bg.name);
       c.classList.toggle('is-text', c.dataset.name === state.text.name);
+      const ok = c.dataset.name !== state.bg.name && ratio(c.dataset.hex, state.bg.hex) >= 4.5;
+      c.classList.toggle('is-ok', ok);
+      c.setAttribute('aria-label', `${c.dataset.name}, ${c.dataset.hex}${ok ? ', passes as text' : ''}`);
     });
   };
-  root.querySelectorAll('[data-pick]').forEach((b) =>
-    b.addEventListener('click', () => {
-      state.pick = b.dataset.pick;
-      root.querySelectorAll('[data-pick]').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
-    }),
-  );
+  const hints = {
+    bg: 'Click any step on the scale to set the background.',
+    text: 'Now click a step for the text. Dots show the ones that pass.',
+  };
+  const setPick = (pick) => {
+    state.pick = pick;
+    root.querySelectorAll('[data-pick]').forEach((x) => x.setAttribute('aria-checked', String(x.dataset.pick === pick)));
+    out('hint').textContent = hints[pick];
+  };
+  root.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => setPick(b.dataset.pick)));
+  root.querySelector('[data-swap]').addEventListener('click', () => {
+    [state.bg, state.text] = [state.text, state.bg];
+    render();
+  });
   root.querySelectorAll('.cscale__cell').forEach((c) =>
     c.addEventListener('click', () => {
       state[state.pick] = { name: c.dataset.name, hex: c.dataset.hex };
       render();
+      // After a background, the next click is most likely the text
+      if (state.pick === 'bg') setPick('text');
     }),
   );
+  // One tab stop per strip: arrows move along it, up and down jump between hues
+  const strips = [...root.querySelectorAll('.cscale__strip')].map((s) => [...s.querySelectorAll('.cscale__cell')]);
+  strips.forEach((cells, row) => {
+    cells.forEach((c, i) => {
+      c.tabIndex = c.classList.contains('is-pure') ? 0 : -1;
+      c.addEventListener('keydown', (e) => {
+        const moves = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0], Home: [0, -i], End: [0, cells.length - 1 - i] };
+        const m = moves[e.key];
+        if (!m) return;
+        e.preventDefault();
+        const r = Math.min(Math.max(row + m[0], 0), strips.length - 1);
+        const next = strips[r][Math.min(Math.max(i + m[1], 0), cells.length - 1)];
+        strips[r].forEach((x) => (x.tabIndex = -1));
+        next.tabIndex = 0;
+        next.focus();
+      });
+    });
+  });
   render();
 </script>

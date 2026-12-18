@@ -9,11 +9,11 @@ role: Design systems designer and developer
 timeline: 12 weeks
 team: 5 people, with the product team manager, product manager and product owner
 tools: [Figma, Storybook, Fluent UI, Claude Code]
-cover: /brands/vitech/vision/cover-tints.jpg
-coverLabel: Vision color tints in blue, yellow and gray
+cover: /brands/vitech/vision/cover-grid.jpg
+coverLabel: 'Masonry grid of Vision components from Sidekick: buttons, a comment card, a review package with progress, a toast, navigation, a search field, a tooltip, color tints, surfaces and the Instrument Sans type sample'
 coverFrame: none
 process: [Audit, Define, Design, Build, Adopt, Evolve]
-builtOn: [vitech-logo]
+builtOn: [vitech-brand]
 demo: /playground/vision
 demoTips: [Pick a component, Change its controls, Open Docs to see every state]
 links:
@@ -57,7 +57,7 @@ The last redesign was in 2014, so users had more than ten years of habits built 
 <Screen src="/brands/vitech/vision/legacy-genesys.jpg" label="The legacy GENESYS desktop app: a ribbon toolbar, a project explorer tree, an entity browser and a diagram" caption="The legacy product, last redesigned in 2014." frame="browser" />
 
 <Grid cols={2}>
-  <Screen src="/brands/vitech/vision/legacy-explorer.jpg" label="Legacy project explorer tree and entity browser with a filter and sort at the bottom" caption="The project explorer. Users rely on this tree every day." frame="none" />
+  <Screen src="/brands/vitech/vision/legacy-explorer.jpg" label="Legacy project explorer tree beside the entity browser list" caption="The project explorer. Users rely on this tree every day." frame="none" />
   <Screen src="/brands/vitech/vision/legacy-properties.jpg" label="Legacy property sheet: a long form of labeled fields, dropdowns and radio buttons" caption="The property sheet. Dense, and every field looks the same." frame="none" />
 </Grid>
 
@@ -78,45 +78,50 @@ A system no one agrees on is a system no one uses. I interviewed product manager
 
 The interviews shaped the workflow too. The team agreed that designs get approved in Figma, then built in Storybook for senior developers. That gave product a clear review point, gave engineers one place to build from, and cut the back-and-forth that slowed handoff.
 
+## Methodology
+
+Before designing anything, I picked a method. I used Atomic Design by Brad Frost: small pieces combine into larger components, which combine into full screens. That makes the system easy to extend. When a new MBSE feature needs a new pattern, it is built from parts that are already tested and approved.
+
+<AtomicLevels caption="Atomic Design, a method by Brad Frost, applied to Vision." levels={[
+  { name: 'Atoms', examples: 'Button, input, icon, label' },
+  { name: 'Molecules', examples: 'Search field, dropdown, tag' },
+  { name: 'Organisms', examples: 'Toolbar, properties panel, comment' },
+  { name: 'Templates', examples: 'Review page layout' },
+  { name: 'Pages', examples: 'Sidekick and NxtGn screens' },
+]} />
+
 ## Tokens
 
-Tokens are the cheapest place to make a decision. Every component is built from the same four foundations: color, type, units and elevation. A change made once at the token level updates every product, instead of being hunted down screen by screen.
+Tokens are the cheapest place to make a decision. A change made once at the token level updates every product, instead of being hunted down screen by screen. Every component is built from the same four foundations: color, type, units and elevation.
 
-### Primitive color
+### Color starts with primitives
 
 I applied the Zuken brand colors to a set of tokens built on accessibility rules, then wrote standards from those rules. With accessibility built into the palette itself, teams can't ship text people can't read by accident.
 
-Every brand color starts at 100, its pure hue. Tints step down to 000 by adding white, 5% at a time, so blue 040 is 40% blue on white. Shades step up to 200 for dark themes. The number tells you how light or dark a color is, so it also tells you what can sit on it.
+The names do the math for you. Every brand color starts at 100, its pure hue. Tints step down to 000 by adding white, 5% at a time, so blue 040 is 40% blue on white. Shades step up to 200 for dark themes. The number tells you how light or dark a color is, so it also tells you what can sit on it.
 
 <ColorScale dark="#0F1012" hues={[
   { name: 'blue', hex: '#05A6FF' },
   { name: 'yellow', hex: '#FFD800' },
   { name: 'gray', hex: '#99A5AC' },
   { name: 'red', hex: '#D31145' },
-]} pair={{ bg: 'blue 190', text: 'blue 100' }} />
+]} pair={{ bg: 'blue 190', text: 'blue 100' }} layout="sidebar" />
 
-I checked pairs like these with a contrast tool and turned the results into rules anyone can follow. For example, backgrounds at 190 and above take text at 100 and below. Try it: set blue 160 as the background and watch small text fail.
+I checked pairs like these with a contrast tool and turned the results into rules anyone can follow. For example: backgrounds at 190 and above take text at 100 and below. Try it: set blue 160 as the background and watch small text fail.
 
-### Color tokens
+### Then each color gets a job
 
-I based the color tokens on Google Material's naming, so every color has a clear job, like surface, primary or error. Developers pick a color by what it does, not by a hex code. That keeps products consistent and makes future themes, like dark mode, possible.
+Developers shouldn't have to pick a hex code. The products were built in Blazor with Fluent UI, so I based the token names on Microsoft Fluent's naming. Every color has a clear job, like surface, primary or error. Developers pick a color by what it does. That keeps products consistent and makes future themes, like dark mode, possible.
 
-<Grid cols={2}>
-  <Screen src="/brands/vitech/vision/surfaces.jpg" label="Slide: a surface is a background color. The highest contrast surfaces are the most important. Surfaces come from a grayscale palette" frame="none" />
-  <Screen src="/brands/vitech/vision/surface-variables.jpg" label="Slide: surface, surface variant, surface container, surface dim and inverse surface, each with an on color for text" frame="none" />
-  <Screen src="/brands/vitech/vision/brand-colors.jpg" label="Slide: primary, secondary and tertiary colors are brand colors for interactive elements. Vision uses Zuken's colors" frame="none" />
-  <Screen src="/brands/vitech/vision/color-variables.jpg" label="Slide: primary, secondary and error, each with a container and an on color for text" frame="none" />
-</Grid>
+Here is how the core colors travel from the scale to the screen:
 
-Here are the core color tokens as they ship:
-
-<Palette colors={[
-  { name: 'primary', hex: '#0798E8', use: 'Key actions, links' },
-  { name: 'primary container', hex: '#097AB8', use: 'Hover' },
-  { name: 'on surface', hex: '#2B2E30', use: 'Body text' },
-  { name: 'on surface variant', hex: '#70797E', use: 'Secondary text' },
-  { name: 'red 100', hex: '#D31145', use: 'Errors' },
-  { name: 'yellow 100', hex: '#FFD800', use: 'Warnings' },
+<TokenFlow font="Instrument Sans" tokens={[
+  { from: 'blue 110', name: 'primary', hex: '#0798E8', use: 'Key actions, links', sample: 'Create Review', as: 'fill' },
+  { from: 'blue 130', name: 'primary container', hex: '#097AB8', use: 'Hover', sample: 'Create Review', as: 'fill' },
+  { from: 'gray 180', name: 'on surface', hex: '#2B2E30', use: 'Body text', sample: 'Select an entity to see a view.', as: 'text' },
+  { from: 'gray 130', name: 'on surface variant', hex: '#70797E', use: 'Secondary text', sample: 'Modified by John Smith', as: 'text' },
+  { from: 'red 100', hex: '#D31145', use: 'Errors', sample: 'This field is required.', as: 'text' },
+  { from: 'yellow 100', hex: '#FFD800', use: 'Warnings', sample: 'Warning', as: 'fill' },
 ]} />
 
 <Grid cols={2}>
@@ -124,7 +129,7 @@ Here are the core color tokens as they ship:
   <Screen src="/brands/vitech/vision/ui-comment.jpg" label="Comment card built from the tokens: avatar, name, time, a blue mention and body text" caption="Tokens in use: a comment." frame="none" />
 </Grid>
 
-### Typography
+### Type made for long reading
 
 Engineers spend long hours reading dense data in these tools. I chose Instrument Sans, an accessible, modern interface font, and a clear type scale, so screens stay readable and easy to scan, even at small sizes. Body medium at 14px is the default.
 
@@ -137,7 +142,7 @@ Engineers spend long hours reading dense data in these tools. I chose Instrument
   { name: 'body small', family: 'Instrument Sans', size: 12, weight: 400, sample: 'Modified by John Smith' },
 ]} />
 
-### Units
+### Units you can say out loud
 
 Padding, margins, corners and heights all follow one scale on a 4px grid. A shared scale takes small judgment calls out of every screen, so layouts line up across products and developers never have to guess a number.
 
@@ -159,18 +164,6 @@ The names are short so designers and developers can say them out loud. md is the
 ]} near={['md', 'sm', 'xs', 'xxs', 'xxxs', 'xxxxs']} far={['xxxl', 'xl']} />
 
 Pick spacing by what it means, not by what looks nice. Use none when there should be no space at all.
-
-## Design
-
-This is where the foundations come together as working pieces of the interface. I used Atomic Design by Brad Frost: small pieces combine into larger components, which combine into full screens. That makes the system easy to extend. When a new MBSE feature needs a new pattern, it is built from parts that are already tested and approved.
-
-<AtomicLevels caption="Atomic Design, a method by Brad Frost, applied to Vision." levels={[
-  { name: 'Atoms', examples: 'Button, input, icon, label' },
-  { name: 'Molecules', examples: 'Search field, dropdown, tag' },
-  { name: 'Organisms', examples: 'Toolbar, properties panel, comment' },
-  { name: 'Templates', examples: 'Review page layout' },
-  { name: 'Pages', examples: 'Sidekick and NxtGn screens' },
-]} />
 
 ## States and accessibility
 

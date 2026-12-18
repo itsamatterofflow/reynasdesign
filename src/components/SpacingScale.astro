@@ -1,5 +1,5 @@
 ---
-// A spacing scale: one bar per unit drawn at its real size, then two live examples of when to use it.
+// A spacing scale: one square per unit, drawn at 2x so it reads as a staircase, then one live example: large units outside, small units nested inside.
 // Small units nest to show things that belong together. Large units sit between things that don't.
 // Usage in MDX:
 // <SpacingScale base="md" units={[{ name: 'sm', px: 12 }, { name: 'md', px: 16 }]} near={['md', 'sm', 'xs']} far={['xxxl', 'xl']} />
@@ -26,9 +26,9 @@ const tree = nest(near);
       units.map((u) => (
         <li class:list={{ 'is-base': u.name === base }}>
           <code class="spacing__name">{u.name}</code>
-          <span class="spacing__bar" style={`width: ${u.px * 3}px`} />
+          <span class="spacing__bar" style={`width: ${u.px * 2}px; height: ${u.px * 2}px`} />
           <span class="spacing__val">
-            {u.px}px · {rem(u.px)}
+            {u.px}px<br />{rem(u.px)}
             {u.name === base && <b> default</b>}
           </span>
         </li>
@@ -36,47 +36,42 @@ const tree = nest(near);
     }
   </ol>
 
-  <div class="spacing__examples">
-    {
-      tree && (
-        <figure class="spacing__ex">
-          <div class="spacing__stage">
-            {(function box(b: any): any {
-              return (
-                <div class="spacing__box" style={`padding: ${b.pad}px`}>
-                  <span class="spacing__tag">{b.name}</span>
-                  {b.child && <div style={`margin-top: ${b.pad}px`}>{box(b.child)}</div>}
-                </div>
-              );
-            })(tree)}
+  {
+    (tree || far.length === 2) &&
+      (() => {
+        // each nested box uses the next smaller unit as its padding
+        const box = (b: any): any => (
+          <div class="spacing__box spacing__box--solid" style={`padding: ${b.pad}px`}>
+            <span class="spacing__tag">{b.name}</span>
+            {b.child && <div style={`margin-top: ${b.pad}px`}>{box(b.child)}</div>}
           </div>
-          <figcaption>
-            <b>Small spaces show a relationship.</b> Things that belong together sit closer. Each box steps down one unit.
-          </figcaption>
-        </figure>
-      )
-    }
-    {
-      far.length === 2 && (
-        <figure class="spacing__ex">
-          <div class="spacing__stage">
+        );
+        return (
+      <figure class="spacing__ex">
+        <div class="spacing__stage">
+          {far.length === 2 ? (
             <div class="spacing__box" style={`padding: ${px(far[0])}px; display: grid; gap: ${px(far[0])}px`}>
               <span class="spacing__tag">{far[0]}</span>
               <div class="spacing__pair" style={`gap: ${px(far[1])}px`}>
-                <div class="spacing__box spacing__box--solid" style={`padding: ${px(far[1])}px`}>
-                  <span class="spacing__tag">{far[1]}</span>
-                </div>
-                <div class="spacing__box spacing__box--solid" style={`padding: ${px(far[1])}px`}>
-                  <span class="spacing__tag">{far[1]}</span>
-                </div>
+                {[0, 1].map(() =>
+                  tree ? box(tree) : (
+                    <div class="spacing__box spacing__box--solid" style={`padding: ${px(far[1])}px`}>
+                      <span class="spacing__tag">{far[1]}</span>
+                    </div>
+                  )
+                )}
               </div>
             </div>
-          </div>
-          <figcaption>
-            <b>Large spaces show separation.</b> Things that don't belong together sit further apart.
-          </figcaption>
-        </figure>
-      )
-    }
-  </div>
+          ) : (
+            box(tree)
+          )}
+        </div>
+        <figcaption>
+          <b>Large spaces separate, small spaces group.</b> The outer space keeps groups apart. Inside each group, things
+          that belong together sit closer, and each box steps down one unit.
+        </figcaption>
+      </figure>
+        );
+      })()
+  }
 </div>

@@ -1,0 +1,34 @@
+---
+// A 2 x 2 positioning map: competitors placed on two axes, your product marked.
+// x and y run 0 to 100 from the left and bottom. Mark your own product with `us: true`.
+// Usage in MDX:
+// <PositionMap caption="Writing tools by focus and feel" x={['Tech-focused', 'Craft-focused']} y={['Cool', 'Warm']} items={[
+//   { name: 'Amber', x: 80, y: 85, us: true },
+//   { name: 'Tool A', x: 20, y: 20 },
+// ]} />
+interface Item {
+  name: string;
+  x: number;
+  y: number;
+  us?: boolean;
+}
+interface Props {
+  caption: string;
+  x: [string, string]; // left, right
+  y: [string, string]; // bottom, top
+  items: Item[];
+}
+const { caption, x, y, items } = Astro.props;
+---
+<figure class="posmap">
+  <div class="posmap__plot" role="img" aria-label={`${caption}. ${items.map((i) => `${i.name}: ${i.x < 50 ? x[0] : x[1]}, ${i.y < 50 ? y[0] : y[1]}`).join('. ')}.`}>
+    <span class="posmap__axis posmap__axis--top">{y[1]}</span>
+    <span class="posmap__axis posmap__axis--bottom">{y[0]}</span>
+    <span class="posmap__axis posmap__axis--left">{x[0]}</span>
+    <span class="posmap__axis posmap__axis--right">{x[1]}</span>
+    {items.map((i) => (
+      <span class:list={['posmap__dot', { 'is-us': i.us }]} style={`left:${i.x}%;bottom:${i.y}%`}>{i.name}</span>
+    ))}
+  </div>
+  <figcaption>{caption}</figcaption>
+</figure>

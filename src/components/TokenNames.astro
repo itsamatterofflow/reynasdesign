@@ -1,0 +1,131 @@
+---
+// How color token names are built: a role (what it is for) plus an optional version, and "on" for
+// the text that sits on it. A grid shows every token. Click one to see its name split into parts,
+// what each part means, and a live sample with its contrast.
+// Usage in MDX:
+// <TokenNames font="Instrument Sans"
+//   roles={[{ name: 'surface', note: 'Backgrounds, from the gray scale.' }]}
+//   versions={[{ name: 'container', note: 'A fill that holds things, like a card.' }]}
+//   tokens={[{ name: 'surface container', bg: '#EBEDEE', on: '#2B2E31' }]} />
+// Each token name is its role, with a version before or after it ('inverse surface', 'primary container').
+// `bg` is the token's color, `on` is its "on" token, the text color that goes on it.
+interface Part {
+  name: string;
+  note: string;
+}
+interface Props {
+  roles: Part[];
+  versions: Part[];
+  tokens: { name: string; bg: string; on: string }[];
+  font?: string; // the product font for the samples
+}
+const { roles, versions, tokens, font } = Astro.props;
+
+const words = (name: string) => name.split(' ');
+const roleOf = (name: string) => roles.find((r) => words(name).includes(r.name))!;
+const versionOf = (name: string) => versions.find((v) => words(name).includes(v.name));
+const find = (role: string, version?: string) =>
+  tokens.find((t) => roleOf(t.name)?.name === role && versionOf(t.name)?.name === version);
+const first = tokens[0];
+const id = `tn-${Math.random().toString(36).slice(2, 8)}`;
+const notes = Object.fromEntries([...roles, ...versions].map((p) => [p.name, p.note]));
+---
+
+<div class="tnames" id={id} style={font ? `--tnames-font:'${font}'` : undefined}>
+  <div class="tnames__grid" style={`--cols: ${versions.length + 1}`}>
+    <span></span>
+    <span class="tnames__col">base</span>
+    {versions.map((v) => <span class="tnames__col">{v.name}</span>)}
+    {
+      roles.map((r) => (
+        <>
+          <span class="tnames__role">{r.name}</span>
+          {[undefined, ...versions.map((v) => v.name)].map((v) => {
+            const t = find(r.name, v);
+            return t ? (
+              <button
+                type="button"
+                class="tnames__cell"
+                style={`background:${t.bg};color:${t.on}`}
+                data-name={t.name}
+                data-bg={t.bg}
+                data-on={t.on}
+                aria-pressed={String(t === first)}
+                aria-label={t.name}
+                title={t.name}
+              >
+                Aa
+              </button>
+            ) : (
+              <span class="tnames__none" aria-hidden="true" />
+            );
+          })}
+        </>
+      ))
+    }
+  </div>
+
+  <div class="tnames__panel">
+    <div class="tnames__mode" role="radiogroup" aria-label="Show the token for the">
+      <button type="button" role="radio" aria-checked="true" data-mode="bg">Background</button>
+      <button type="button" role="radio" aria-checked="false" data-mode="on">Text on it</button>
+    </div>
+    <p class="tnames__label">The name, part by part</p>
+    <p class="tnames__parts" data-out="parts"></p>
+    <div class="tnames__sample" data-out="sample">
+      <p data-out="sample-name"></p>
+      <p>Every background comes with its text color.</p>
+    </div>
+    <p class="tnames__hex" data-out="hex"></p>
+    <p class="visually-hidden" aria-live="polite" data-out="live"></p>
+  </div>
+</div>
+
+<script define:vars={{ id, notes, roleNames: roles.map((r) => r.name), first }}>
+  const root = document.getElementById(id);
+  const state = { token: { name: first.name, bg: first.bg, on: first.on }, mode: 'bg' };
+  const out = (k) => root.querySelector(`[data-out="${k}"]`);
+  const lum = (hex) =>
+    [1, 3, 5]
+      .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+      .map((s) => (s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4))
+      .reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);
+  const ratio = (a, b) => {
+    const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+    return (hi + 0.05) / (lo + 0.05);
+  };
+  const part = (word, note, kind) =>
+    `<span class="tnames__part tnames__part--${kind}"><b>${word}</b><small>${note}</small></span>`;
+  const render = () => {
+    const { name, bg, on } = state.token;
+    const parts = name.split(' ').map((w) => part(w, notes[w], roleNames.includes(w) ? 'role' : 'version'));
+    if (state.mode === 'on') parts.unshift(part('on', 'The text and icons that sit on it.', 'on'));
+    out('parts').innerHTML = parts.join('<span class="tnames__plus" aria-hidden="true">+</span>');
+    const full = state.mode === 'on' ? `on ${name}` : name;
+    const r = ratio(bg, on);
+    out('sample').style.background = bg;
+    out('sample').style.color = on;
+    out('sample').classList.toggle('is-text', state.mode === 'on');
+    out('sample-name').textContent = full;
+    out('hex').innerHTML =
+      `<span><i style="background:${bg}"></i>${name} <code>${bg}</code></span>` +
+      `<span><i style="background:${on}"></i>on ${name} <code>${on}</code></span>` +
+      `<span class="${r >= 4.5 ? 'is-pass' : 'is-fail'}">${r.toFixed(2)}:1, ${r >= 4.5 ? 'passes' : 'fails'} AA</span>`;
+    out('live').textContent = `${full}: ${r.toFixed(2)} to 1 contrast`;
+    root.querySelectorAll('.tnames__cell').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.name === name)));
+  };
+  root.querySelectorAll('.tnames__cell').forEach((c) =>
+    c.addEventListener('click', () => {
+      state.token = { name: c.dataset.name, bg: c.dataset.bg, on: c.dataset.on };
+      render();
+    }),
+  );
+  root.querySelectorAll('[data-mode]').forEach((b) =>
+    b.addEventListener('click', () => {
+      state.mode = b.dataset.mode;
+      root.querySelectorAll('[data-mode]').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+      render();
+    }),
+  );
+  render();
+</script>

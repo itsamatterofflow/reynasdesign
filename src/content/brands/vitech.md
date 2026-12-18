@@ -10,4 +10,4 @@ accent: '#111111'
 
 Vitech makes Model Based Systems Engineering (MBSE) software. Our users design things like satellites and defense systems, in aerospace, automotive and defense, with medical and startups as the next market. They live in dense screens all day. When I joined, the products were built on Microsoft templates from 2014.
 
-My work here covers the whole chain: a refreshed logo, marketing for an industry event, Vision (the design system), and two products built on Vision: Sidekick and NxtGn.
+My work here covers the whole chain: a brand refresh (the logo and the event that launched it), Vision (the design system), and two products built on Vision: Sidekick and NxtGn.

@@ -1,0 +1,63 @@
+---
+// How a color travels: the primitive step it comes from, the token that gives it a job, and a live
+// piece of UI that uses it. One row per token, joined by a thread.
+// Usage in MDX:
+// <TokenFlow font="Instrument Sans" tokens={[
+//   { from: 'blue 110', name: 'primary', hex: '#0798E8', use: 'Key actions, links', sample: 'Create Review', as: 'fill' },
+//   { from: 'gray 180', name: 'on surface', hex: '#2B2E30', use: 'Body text', sample: 'Select an entity.', as: 'text' },
+// ]} />
+// as: 'fill' draws a button in the color, 'text' sets the sample text in it. Leave out `name` when a
+// primitive is used as is.
+interface Token {
+  from: string; // the primitive step, like 'blue 110'
+  name?: string; // the token, like 'primary'
+  hex: string;
+  use: string;
+  sample: string;
+  as?: 'fill' | 'text';
+}
+interface Props {
+  tokens: Token[];
+  font?: string; // the product font for the samples
+}
+const { tokens, font } = Astro.props;
+
+const toRgb = (hex: string) => [0, 2, 4].map((i) => parseInt(hex.replace('#', '').slice(i, i + 2), 16));
+const lum = (hex: string) => {
+  const [r, g, b] = toRgb(hex).map((c) => {
+    const s = c / 255;
+    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+// dark or white text, whichever contrasts more
+const textOn = (hex: string) => ((lum(hex) + 0.05) / 0.05 >= 1.05 / (lum(hex) + 0.05) ? '#1A1A1A' : '#FFFFFF');
+---
+
+<div class="tflow" style={font ? `--tflow-font:'${font}'` : undefined}>
+  <p class="tflow__head" aria-hidden="true"><span>Primitive</span><span>Token</span><span>In the product</span></p>
+  <ol class="tflow__rows">
+    {tokens.map((t) => (
+      <li class="tflow__row">
+        <p class="tflow__from">
+          <span class="tflow__chip" style={`background:${t.hex}`} />
+          <code>{t.from}</code>
+        </p>
+        <p class="tflow__name">
+          {t.name ? <b>{t.name}</b> : <span class="tflow__as-is">used as is</span>}
+          <code>{t.hex.toUpperCase()}</code>
+        </p>
+        <div class="tflow__use">
+          <p class="tflow__sample">
+            {t.as === 'fill' ? (
+              <span class="tflow__btn" style={`background:${t.hex};color:${textOn(t.hex)}`}>{t.sample}</span>
+            ) : (
+              <span style={`color:${t.hex}`}>{t.sample}</span>
+            )}
+          </p>
+          <p class="tflow__why">{t.use}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</div>
