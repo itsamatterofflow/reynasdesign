@@ -9,11 +9,15 @@ role: Lead product designer
 tools: [Figma, React, Claude Code]
 cover: /brands/cleft-ai/design-system/cover.jpg
 coverLabel: Amber design system page with the Ask bar and paragraph menu
+demo: https://itsamatterofflow.github.io/amber-prototype/design-system.html
+demoTips: [Pick a component on the left, Change its props below, Switch to Docs, Try the dark theme]
 process: [Audit, Define, Design, Build, Adopt]
 builtOn: [cleft-ai-brand]
 links:
-  - label: Browse the design system
-    href: https://claude.ai/artifact/8nZJnRRFXpTazvxpbeGsyz
+  - label: Learn more
+    href: '#study'
+  - label: Open full screen
+    href: https://itsamatterofflow.github.io/amber-prototype/design-system.html
 ---
 
 ## The goal
@@ -29,22 +33,6 @@ Amber had to feel at home on a Mac and an iPhone. Writers shouldn't have to lear
 ## Why Apple's patterns
 
 I named tokens the way Apple does (primary, secondary, tertiary) and used SF type, then tinted everything with the brand's parchment and amber. A developer who knows Apple's system already knows where things go.
-
-## What the audit found
-
-I went through the Figma file before adding anything new.
-
-<Table caption="What I found in the Figma file and what I changed">
-
-| Area | What I found | What I did |
-| --- | --- | --- |
-| Small text | Secondary text was 3.8:1, used for small labels. That fails WCAG AA. | Added an AA-safe secondary color for anything under 18px. |
-| Token names | Variables were named by role, like Apple's. | Kept the names, so Figma and code match. |
-| Delete alerts | The button said OK. | Changed it to Delete, so the button names the action. |
-
-</Table>
-
-{/* Add any other audit findings here. */}
 
 ## Three principles
 
@@ -76,8 +64,6 @@ The original secondary text color stays for icons and large text. Anything under
   after={{ src: '/brands/cleft-ai/design-system/contrast-after.jpg', label: 'Same label in the AA-safe secondary color (add later)', caption: 'The AA-safe color for small text.' }}
 />
 
-<Screen src="/brands/cleft-ai/design-system/color.jpg" label="Color page with contrast badges for each token" caption="Every swatch shows its contrast, worked out live." frame="browser" />
-
 ## Type scale
 
 Apple's text styles for the interface, and New York for the manuscript.
@@ -101,8 +87,6 @@ Twelve components, each with docs, do and don't pairs and accessibility notes.
   <Card title="Writing space" items={['Section thumbnail', 'Notes panel', 'Stats', 'Tab item']} />
   <Card title="Controls" items={['Button', 'Template chip', 'Text field', 'Alert', 'Bottom sheet']} />
 </Grid>
-
-<Screen src="/brands/cleft-ai/design-system/ask-docs.jpg" label="Docs page for the Ask Amber bar with variants and states" caption="Storybook-style docs with live props." frame="browser" />
 
 ## Built in code
 

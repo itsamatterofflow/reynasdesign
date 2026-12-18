@@ -29,7 +29,7 @@ const contrast = (a: string, b: string) => {
 const textOn = (bg: string) => (contrast(bg, DARK) >= contrast(bg, '#FFFFFF') ? DARK : '#FFFFFF');
 ---
 
-<div class="palette" style={`--palette-cols:${colors.length}`}>
+<div class:list={['palette', { 'palette--flat': !tints.length }]} style={`--palette-cols:${colors.length}`}>
   {colors.map((c) => {
     const base = c.hex.toUpperCase();
     return (
@@ -38,7 +38,7 @@ const textOn = (bg: string) => (contrast(bg, DARK) >= contrast(bg, '#FFFFFF') ? 
           <span class="palette__name">{c.name.split('/').map((part, i) => (i ? <>/<wbr />{part}</> : part))}</span>
           <span class="palette__hex">{base}</span>
         </div>
-        <ol class="palette__tints" aria-label={`${c.name} tints`}>
+        {tints.length > 0 && <ol class="palette__tints" aria-label={`${c.name} tints`}>
           {tints.map((pct) => {
             const t = tint(base, pct);
             return (
@@ -48,7 +48,7 @@ const textOn = (bg: string) => (contrast(bg, DARK) >= contrast(bg, '#FFFFFF') ? 
               </li>
             );
           })}
-        </ol>
+        </ol>}
         {c.use && <figcaption>{c.use}</figcaption>}
       </figure>
     );

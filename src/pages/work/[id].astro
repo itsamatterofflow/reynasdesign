@@ -42,9 +42,21 @@ const next = siblings[i + 1];
     )}
   </div>
 
-  <Screen src={d.cover} label={d.coverLabel ?? `${d.title} hero image`} ratio="16/9" frame={d.coverFrame ?? 'browser'} />
+  {d.demo && (
+    <figure class="demo">
+      <figcaption>
+        <strong>Try out the demo</strong>
+        {d.demoTips.length > 0 && <span>{d.demoTips.join(' · ')}</span>}
+        <a href={url(d.demo)} target="_blank" rel="noopener">Open full screen</a>
+      </figcaption>
+      <iframe src={url(d.demo)} title={`${d.title} live prototype`} loading="lazy"></iframe>
+    </figure>
+  )}
+  <div class={d.demo ? 'demo-cover' : undefined}>
+    <Screen src={d.cover} label={d.coverLabel ?? `${d.title} hero image`} ratio="16/9" frame={d.coverFrame ?? 'browser'} />
+  </div>
 
-  <dl class="brief">
+  <dl class="brief" id="study">
     {d.role && <div><dt>Role</dt><dd>{d.role}</dd></div>}
     {d.timeline && <div><dt>Timeline</dt><dd>{d.timeline}</dd></div>}
     {d.team && <div><dt>Team</dt><dd>{d.team}</dd></div>}

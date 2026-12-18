@@ -47,7 +47,7 @@ requirements and structure, design (wireframes, then before and after), testing,
 - `<Legend groups={[{ title, items: [{ label, color, shape: box|pill|bar|line, border: solid|dashed|heavy }] }]} />` a one-row key. Labels are a word or two.
 
 ### Brand and system
-- `<Palette colors={[{ name, hex, use }]} />` with tints.
+- `<Palette colors={[{ name, hex, use }]} tints />` with tints. `tints={[]}` shows swatches only, for dark tokens.
 - `<ColorScale dark hues={[{ name, hex }]} pair={{ bg, text }} />` a numbered 200 to 000 scale per hue, built from the pure hue (100). Click a step to check contrast live.
 - `<AtomicLevels levels={[{ name, examples }]} caption />` Atomic Design as five drawn panels, each built from the one before. Give five levels.
 - `<SpacingScale base units={[{ name, px }]} near={[...]} far={[outer, inner]} />` spacing units drawn at real size, with nested and separated examples.

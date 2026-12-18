@@ -37,6 +37,8 @@ const projects = defineCollection({
     cover: z.string().optional(),
     coverLabel: z.string().optional(),
     coverFrame: z.enum(['browser', 'phone', 'none']).optional(), // 'none' for a banner that isn't a screen
+    demo: z.string().optional(), // live prototype URL: shown in place of the cover on desktop
+    demoTips: z.array(z.string()).default([]), // short things to try, shown above the demo
     process: z.array(z.string()).default([]),
     metrics: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
     links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),

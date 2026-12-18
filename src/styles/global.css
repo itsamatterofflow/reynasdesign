@@ -1090,6 +1090,10 @@ a.work-card:hover .work-card__title {
   border-radius: var(--radius) var(--radius) 0 0;
   border-bottom: 0;
 }
+.palette--flat .palette__base {
+  border-radius: var(--radius);
+  border-bottom: 1px solid var(--line);
+}
 .palette__name {
   font-weight: 700;
   overflow-wrap: anywhere; /* last resort: names already break after each / */
@@ -1917,6 +1921,44 @@ a.work-card:hover .work-card__title {
 }
 @media (max-width: 899px) {
   .playground {
+    display: none;
+  }
+}
+/* Live demo in place of the cover: desktop only, the cover shows on small screens */
+.demo {
+  margin: 0;
+}
+.demo figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  font-size: 0.875rem;
+  color: var(--ink-2);
+  margin-bottom: 8px;
+}
+.demo figcaption strong {
+  color: var(--ink);
+}
+.demo figcaption a {
+  margin-left: auto;
+}
+.demo iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  min-height: 560px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: #fff;
+}
+@media (min-width: 900px) {
+  .demo-cover {
+    display: none;
+  }
+}
+@media (max-width: 899px) {
+  .demo {
     display: none;
   }
 }

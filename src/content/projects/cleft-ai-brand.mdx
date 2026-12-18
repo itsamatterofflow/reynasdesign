@@ -12,7 +12,7 @@ coverLabel: Amber app icon above the Amber app on a warm gradient
 process: [Audit, Define, Design, Apply]
 links:
   - label: Design system page
-    href: https://claude.ai/artifact/8nZJnRRFXpTazvxpbeGsyz
+    href: https://itsamatterofflow.github.io/amber-prototype/design-system.html
 ---
 
 ## The goal
@@ -76,7 +76,28 @@ I sampled the gem's highlight, body and shadow for three amber accents. Everythi
   { name: 'Ink', hex: '#443F2D', use: 'Main text' },
 ]} />
 
-<Screen src="/brands/cleft-ai/branding/palette-dark.jpg" label="Dark mode color variables with names and hex values" caption="Color variables, named by role so light and dark share one set." frame="none" />
+Dark mode tokens are named by role, so light and dark share one set.
+
+<Palette tints={[]} colors={[
+  { name: 'Background/Primary', hex: '#1D1B15', use: 'Clickable elements' },
+  { name: 'Background/Secondary', hex: '#3E3B2F', use: 'Borders' },
+  { name: 'Background/Tertiary', hex: '#070603', use: 'Selected or disabled' },
+  { name: 'Background/Quaternary', hex: '#0E0C05', use: 'Menus, navigation' },
+]} />
+
+<Palette tints={[]} colors={[
+  { name: 'Background/Quinary', hex: '#242219', use: 'Menus, navigation' },
+  { name: 'Brand/Primary', hex: '#FEBC2E', use: 'Links and clickable elements' },
+  { name: 'Brand/Secondary', hex: '#2C2A24', use: 'Outline for brand elements' },
+  { name: 'Brand/Tertiary', hex: '#211F15', use: 'Light background for brand elements' },
+]} />
+
+<Palette tints={[]} colors={[
+  { name: 'Text/Primary', hex: '#EDEAE1', use: 'Main text' },
+  { name: 'Text/Secondary', hex: '#888064', use: 'Icons, secondary links' },
+  { name: 'Text/Tertiary', hex: '#B8AE8D', use: 'Disabled text' },
+  { name: 'Blur', hex: '#070603', use: 'Ultrathin at 36%, ultrathick at 84%' },
+]} />
 
 ## Type
 
