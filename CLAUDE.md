@@ -48,7 +48,6 @@ Schemas live in `src/content.config.ts`. Read it before adding fields.
 
 ## Data rules
 
-- Vitech screens and data are always made up. Label placeholders "(made-up data)".
 - Keep real customer names and private numbers out of every screen.
 
 ## Accessibility

@@ -65,4 +65,4 @@ requirements and structure, design (wireframes, then before and after), testing,
 
 - Alt text on every image (`label`), visible focus, WCAG AA contrast, works at 375px.
 - No raw HTML patterns in `.mdx` files. Use a component.
-- Never make up metrics. Recreations say "(recreation)". Vitech data is always "(made-up data)".
+- Never make up metrics. Recreations say "(recreation)".
