@@ -3,9 +3,10 @@
 // Not linked in the menu. Keep it in step with src/components/mdx.ts and DESIGN-SYSTEM.md.
 import Base from '../layouts/Base.astro';
 import { mdxComponents } from '../components/mdx';
+import Tldr from '../components/Tldr.astro';
 
 const {
-  ArtCard, AtomicLevels, BeforeAfter, BrandMotion, Card, ColorScale, Comparison, Credits, Grid, IconLadder, Journey, Legend, Masonry, Metrics, Palette, Persona, PositionMap,
+  ArtCard, AtomicLevels, BeforeAfter, ScreenTabs, BrandMotion, Card, ColorScale, Comparison, Credits, Grid, IconLadder, Journey, Legend, Masonry, Metrics, Palette, Persona, PositionMap,
   Quote, RefBoard, Screen, Sitemap, Slideshow, SpacingScale, Table, TokenFlow, TokenNames, TypeScale, UserFlow, UserStory,
 } = mdxComponents;
 
@@ -21,7 +22,7 @@ const tokens = [
 
 const S = '/brands/slink';
 const groups = [
-  { id: 'layout', name: 'Layout and media', items: ['Grid', 'Card', 'Screen', 'BeforeAfter', 'Slideshow'] },
+  { id: 'layout', name: 'Layout and media', items: ['Grid', 'Card', 'Screen', 'BeforeAfter', 'ScreenTabs', 'Slideshow'] },
   { id: 'data', name: 'Data and proof', items: ['Table', 'PositionMap', 'Comparison', 'Metrics', 'Quote', 'Credits'] },
   { id: 'research', name: 'Research and planning', items: ['Persona', 'UserStory', 'UserFlow', 'Journey', 'Sitemap', 'Legend'] },
   { id: 'brand', name: 'Brand and system', items: ['Palette', 'ColorScale', 'TokenFlow', 'TokenNames', 'TypeScale', 'SpacingScale', 'AtomicLevels', 'IconLadder', 'BrandMotion', 'ArtCard', 'Masonry', 'RefBoard', 'Playground'] },
@@ -42,6 +43,11 @@ const code: Record<string, string> = {
   before={{ src: '/brands/x/old.jpg', label: 'Alt text', caption: 'What was wrong' }}
   after={{ src: '/brands/x/new.jpg', label: 'Alt text', caption: 'What changed' }}
   ratio="16/10" scroll />`,
+  ScreenTabs: `<ScreenTabs label="Final designs" pages={[
+  { name: 'Home', note: 'Why it looks this way.',
+    before: { src: '/brands/x/wireframe-home.jpg', label: 'Alt text' },
+    after: { src: '/brands/x/final-home.jpg', label: 'Alt text' } },
+]} />`,
   Slideshow: `<Slideshow label="Original flow" slides={[
   { src: '/brands/x/old-1.jpg', label: 'Alt text', caption: '1. Type a word' },
   { src: '/brands/x/old-3.jpg', label: 'Alt text', caption: '3. ...',
@@ -120,6 +126,7 @@ const when: Record<string, string> = {
   Card: 'Goals, findings, principles or a component list. One idea per card, a short line or a short list.',
   Screen: 'Any screenshot or image. A missing file shows a labeled placeholder, so you can plan pages before the art exists.',
   BeforeAfter: 'The old design next to the new one, same size, tagged Before and After.',
+  ScreenTabs: 'Wireframes next to final designs, one tab per page. A switch flips each page between Wireframe and Final design.',
   Slideshow: 'A flow of many screens, like an old onboarding. Thumbnails, arrows, a full-size lightbox, and a red ring to mark a problem.',
   Table: 'Any wide table. It scrolls sideways on phones instead of squeezing.',
   Comparison: 'Competitive analysis: tools rated 1 to 3 on a few criteria, with your product shaded.',
@@ -165,7 +172,9 @@ const when: Record<string, string> = {
     </ul>
 
     <h2 id="template">Page template</h2>
-    <p>A case study is one <code>.mdx</code> file in <code>src/content/projects/</code>. Use this section order and skip what you don't have:</p>
+    <p>A case study is one <code>.mdx</code> file in <code>src/content/projects/</code>. Every page opens with a three-line summary from the <code>tldr</code> frontmatter, so someone who leaves after 30 seconds still knows what you did:</p>
+    <Tldr problem="The old flow asked for an account before people saw any value." did="I flipped it: pick your word and see your Slink first, give an email last." result="Eight screens became four short steps, with no dead ends." />
+    <p>Then use this section order and skip what you don't have:</p>
     <ol>
       <li><strong>The goal</strong>: Cards with what it had to do.</li>
       <li><strong>Research</strong>: Quote, Persona.</li>
@@ -212,6 +221,15 @@ const when: Record<string, string> = {
                   before={{ src: `${S}/landing/old-home.jpg`, label: 'Original Slink landing page', caption: 'The link input came late.' }}
                   after={{ src: `${S}/landing/home-full.jpg`, label: 'New Slink landing page', caption: 'One field and one button up top.' }}
                   scroll
+                />
+              )}
+              {n === 'ScreenTabs' && (
+                <ScreenTabs
+                  label="Example pages"
+                  pages={[
+                    { name: 'Landing', note: 'The old page, then the new one.', before: { src: `${S}/landing/old-home.jpg`, label: 'Original Slink landing page' }, after: { src: `${S}/landing/hero.jpg`, label: 'New Slink landing page hero' } },
+                    { name: 'Not drawn yet', before: { label: 'A planned wireframe' }, after: { label: 'A planned final design' } },
+                  ]}
                 />
               )}
               {n === 'Slideshow' && (

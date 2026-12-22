@@ -2,9 +2,14 @@
 title: 'Vision: a design system for engineers'
 headline: One set of decisions, made once, for three products that used to disagree.
 brand: vitech
+featured: 2
 type: Design System
 order: 3
 summary: Tokens, components and Storybook docs that replaced 2014-era Microsoft templates.
+tldr:
+  problem: "Vitech's UI still ran on Microsoft templates from 2014, and three products solved the same UI problems in different ways."
+  did: "I audited the old UI, interviewed the team, then designed and built the tokens, components and Storybook docs myself."
+  result: "After rollout, UX feedback was 40% more positive and UI builds were 50% faster."
 role: Design systems designer and developer
 timeline: 12 weeks
 team: 5 people, with the product team manager, product manager and product owner
@@ -77,6 +82,37 @@ A system no one agrees on is a system no one uses. I interviewed product manager
 </Grid>
 
 The interviews shaped the workflow too. The team agreed that designs get approved in Figma, then built in Storybook for senior developers. That gave product a clear review point, gave engineers one place to build from, and cut the back-and-forth that slowed handoff.
+
+## Mood board
+
+Leadership pointed to modern enterprise products, so I gathered apps that already make teamwork feel easy. Sidekick would be the first product built on Vision, and its reviewers use tools like these every day. A look they already know helps them feel at home on day one.
+
+<Masonry tiles={[
+  { src: '/brands/vitech/sidekick/moodboard/ref-1.jpg', label: 'Projector dashboard: a sidebar with nested spaces, task cards with colored edges and avatar stacks, and a calendar on the right', rows: 4 },
+  { src: '/brands/vitech/sidekick/moodboard/ref-2.jpg', label: 'ProgressHub board: task columns with pill tags, and a detail panel with properties, sub-tasks and attachments', rows: 4 },
+  { src: '/brands/vitech/sidekick/moodboard/ref-3.jpg', label: 'Untitled UI onboarding: a step list on the left and a welcome video with a Finish up button', rows: 4 },
+  { src: '/brands/vitech/sidekick/moodboard/ref-4.jpg', label: 'Tuduu project board: a breadcrumb, a big project title with avatars, tabs and To Do, In Progress, In Review and Complete columns', rows: 4 },
+  { src: '/brands/vitech/sidekick/moodboard/ref-5.jpg', label: 'Presio team view: a week timeline with rounded project bars, team projects and a dark hours chart', rows: 4 },
+  { src: '/brands/vitech/sidekick/moodboard/ref-6.jpg', label: 'Settings page: a sidebar with count badges, a profile menu, brand colors and theme choices', rows: 4 },
+  { src: '/brands/vitech/sidekick/moodboard/ref-7.jpg', label: 'Promax project page: an orange sidebar, a property list with priority, assignees and tags, then a board', rows: 4 },
+  { src: '/brands/vitech/sidekick/moodboard/ref-8.jpg', label: 'Tasketeh dashboard: a big headline, progress rings, a task list and a dark project timeline', rows: 4 },
+  { src: '/brands/vitech/sidekick/moodboard/ref-9.jpg', label: 'Dashboard widgets: rounded blue and lime cards for meetings, revenue, sales and a day schedule', rows: 4 },
+  { src: '/brands/vitech/sidekick/moodboard/ref-10.jpg', label: 'Dark project board: task columns with progress bars, a calendar and a time spent gauge', rows: 4 },
+  { src: '/brands/vitech/sidekick/moodboard/ref-11.jpg', label: 'HR app on dark green: candidate cards and tables with colored status pills', rows: 4 },
+  { src: '/brands/vitech/sidekick/moodboard/ref-12.jpg', label: 'Ronas IT promo: bold type on a lavender field with bright geometric shapes', rows: 4 },
+]} />
+
+What I'm taking from them:
+
+<Grid cols={3}>
+  <Card title="Calm layout" text="A light gray canvas, white rounded cards and a quiet sidebar. The model needs the attention, not the frame around it." />
+  <Card title="Status at a glance" text="Pill tags, count badges and avatar stacks show where each review stands and who is on it, without opening it." />
+  <Card title="Details on the side" text="A right panel with properties and threads, like ProgressHub. Reviewers keep the diagram in view while they comment." />
+</Grid>
+
+I took layout and patterns from the board, not colors. Color and type come from Vision's own tokens, below, so every product stays part of the GENESYS family.
+
+<Credits items={['These shots were found online. The products shown, like Untitled UI, Projector, Presio, Tasketeh, Tuduu, Promax, ProgressHub and Ronas IT, belong to their makers.']} />
 
 ## Methodology
 

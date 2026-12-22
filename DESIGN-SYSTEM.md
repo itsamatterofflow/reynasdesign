@@ -24,6 +24,10 @@ requirements and structure, design (wireframes, then before and after), testing,
 In a design system case study, a Methodology section (how the system is organized, like
 `<AtomicLevels>`) comes right before the foundations (tokens, color, type, units).
 
+Every published case study opens with a three-line summary under the title: problem, what I did,
+result. Write it in the `tldr` frontmatter and the page shows it with `<Tldr>`. Don't add it in the
+body. One sentence each, and the result only uses real outcomes.
+
 ## Components
 
 ### Layout and media
@@ -31,6 +35,7 @@ In a design system case study, a Methodology section (how the system is organize
 - `<Card title text />` or `<Card title items={[...]} />` one idea per card: goals, findings, principles, component lists. Content can also go inside.
 - `<Screen src label caption frame="browser|phone|none" ratio scroll crop />` any image. A missing `src` shows a labeled placeholder.
 - `<BeforeAfter before={{ src, label, caption }} after={{...}} frame ratio scroll />` old and new at the same size, tagged.
+- `<ScreenTabs label pages={[{ name, note, before: { src, label }, after: { src, label } }]} frame ratio />` several pages in tabs, each with a Wireframe / Final design switch. For more than two stages, give a page `stages: [{ name, src, label, note }]` instead of before and after (for example Wireframe, Mockup v1, Mockup v2). A stage's `note` shows while it is picked. The last stage shows first.
 - `<Slideshow label slides={[{ src, label, caption, flag: { title, note, box: [left, top, width, height] } }]} />` a flow of many screens with a lightbox. `flag` marks a problem screen with a red ring.
 
 ### Data and proof

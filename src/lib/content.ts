@@ -9,7 +9,7 @@ export async function getBrands() {
 
 export async function getProjects() {
   const rank = Object.fromEntries((await getBrands()).map((b) => [b.id, b.data.order]));
-  return (await getCollection('projects', (p) => p.data.brand in rank)).sort((a, b) =>
+  return (await getCollection('projects', (p) => p.data.brand in rank && !p.data.hidden)).sort((a, b) =>
     a.data.brand === b.data.brand ? a.data.order - b.data.order : (rank[a.data.brand] ?? 99) - (rank[b.data.brand] ?? 99),
   );
 }

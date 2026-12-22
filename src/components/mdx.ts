@@ -21,6 +21,7 @@ import PositionMap from './PositionMap.astro';
 import Quote from './Quote.astro';
 import RefBoard from './RefBoard.astro';
 import Screen from './Screen.astro';
+import ScreenTabs from './ScreenTabs.astro';
 import Sitemap from './Sitemap.astro';
 import Slideshow from './Slideshow.astro';
 import SpacingScale from './SpacingScale.astro';
@@ -53,6 +54,7 @@ export const mdxComponents = {
   Quote,
   RefBoard,
   Screen,
+  ScreenTabs,
   Sitemap,
   Slideshow,
   SpacingScale,

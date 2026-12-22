@@ -4,9 +4,13 @@ headline: A cleaner mark that works at 16px in a toolbar and on a trade show ban
 brand: vitech
 type: Branding
 order: 1
-# Flip to published once the Figma content is in. Planned shows "Coming soon" and builds no page.
-status: planned
+status: published
+hidden: true # still in progress: remove this line to publish
 summary: A refreshed logo and the event marketing that launched it, from audit to booth.
+tldr:
+  problem: "Vitech's logo had to work as a 16px icon in a toolbar and on a trade show banner."
+  did: "I moved away from the old brand, started from the Bauhaus and sketched a new mark, a small stack of cubes, then designed the event marketing."
+  result: "The new mark launched at an industry conference."
 role: Senior brand designer
 # timeline: add later
 # team: add later
@@ -107,13 +111,39 @@ What I found when I gathered every place the old brand lived. (add later)
 
 ## Logo exploration
 
-{/* The directions I tried and why each one won or lost. */}
+We decided to move away from the Vitech logo and brand altogether. I looked to the Bauhaus for a starting point. Its core idea, form follows function, is also the core of MBSE. Both care about problem solving and thinking across disciplines.
+
+I sketched a lot of marks for ModelWorks. I wanted a symbol that could hold Zuken Vitech's values: open, connected, integrated. A small stack of cubes stood out.
 
 <Grid cols={3}>
-  <Screen src="/brands/vitech/brand/concept-1.jpg" label="Logo direction one (add later)" caption="What this direction tried." frame="none" ratio="1/1" />
-  <Screen src="/brands/vitech/brand/concept-2.jpg" label="Logo direction two (add later)" caption="What this direction tried." frame="none" ratio="1/1" />
-  <Screen src="/brands/vitech/brand/concept-3.jpg" label="Logo direction three (add later)" caption="What this direction tried." frame="none" ratio="1/1" />
+  <Screen src="/brands/vitech/brand/deck/09-sketches.jpg" label="A page of logo sketches for ModelWorks: letter marks, diagrams, globes and cubes, with a stack of cubes circled" caption="Sketches. The circled cubes became the mark." frame="none" ratio="16/9" />
+  <Screen src="/brands/vitech/brand/deck/10-pattern.jpg" label="A hexagon of blue, yellow and white cubes next to a pattern made from the same cubes" caption="A clean, geometric base pattern with a 3D effect." frame="none" ratio="16/9" />
+  <Screen src="/brands/vitech/brand/deck/11-split.jpg" label="The cube hexagon split into two interlocking blocks on black" caption="I split the blocks to make a new symbol." frame="none" ratio="16/9" />
 </Grid>
+
+<Slideshow label="My logo redesign and rebrand concept deck" slides={[
+  { src: '/brands/vitech/brand/deck/01-title.jpg', label: 'Title slide: Logo Redesign and Rebrand Concept, by Reyna Perez', caption: 'The concept deck I presented.' },
+  { src: '/brands/vitech/brand/deck/03-bauhaus.jpg', label: 'Photo of the Bauhaus Design School building, 1919 to 1933', caption: 'Starting point: the Bauhaus.' },
+  { src: '/brands/vitech/brand/deck/04-principles.jpg', label: 'Core principles of Bauhaus design: form follows function, art and industry, minimalism, interdisciplinary education', caption: 'Core Bauhaus principles.' },
+  { src: '/brands/vitech/brand/deck/05-america.jpg', label: 'Bauhaus impact on American culture, with a collage of Chicago buildings, IBM and mid-century art', caption: 'Its impact on American design.' },
+  { src: '/brands/vitech/brand/deck/06-japan.jpg', label: 'Bauhaus impact on Japanese culture, with a collage of Japanese architecture, posters and furniture', caption: 'Its impact on Japanese design.' },
+  { src: '/brands/vitech/brand/deck/07-legacy.jpg', label: 'Current relevance and legacy of the Bauhaus, with a Bauhaus 100 poster', caption: 'Why it still matters, in UI design too.' },
+  { src: '/brands/vitech/brand/deck/08-themes.jpg', label: 'Common themes between MBSE, ModelWorks and the Bauhaus, next to a cube pattern', caption: 'What MBSE and the Bauhaus share.' },
+  { src: '/brands/vitech/brand/deck/09-sketches.jpg', label: 'A page of logo sketches with a stack of cubes circled', caption: 'Sketches.' },
+  { src: '/brands/vitech/brand/deck/10-pattern.jpg', label: 'A hexagon of cubes and the base pattern', caption: 'The base pattern.' },
+  { src: '/brands/vitech/brand/deck/11-split.jpg', label: 'The hexagon split into two blocks on black', caption: 'Split blocks make the symbol.' },
+  { src: '/brands/vitech/brand/deck/12-concept.jpg', label: 'ModelWorks logo in black with a blue and yellow cube mark, on white', caption: 'Primary lockup on white.' },
+  { src: '/brands/vitech/brand/deck/13-concept.jpg', label: 'ModelWorks logo in bright blue with the cube mark, on black', caption: 'Blue wordmark on black.' },
+  { src: '/brands/vitech/brand/deck/14-concept.jpg', label: 'ModelWorks logo in white with the cube mark, on black', caption: 'White wordmark on black.' },
+  { src: '/brands/vitech/brand/deck/15-concept.jpg', label: 'Zuken ModelWorks logo in white with the cube mark, on black', caption: 'With the Zuken name, on black.' },
+  { src: '/brands/vitech/brand/deck/16-concept.jpg', label: 'Zuken ModelWorks logo with a blue wordmark and the cube mark, on white', caption: 'With the Zuken name, on white.' },
+  { src: '/brands/vitech/brand/deck/17-concept.jpg', label: 'ModelWorks logo with a one color black and white cube mark', caption: 'One color version.' },
+  { src: '/brands/vitech/brand/deck/18-concept.jpg', label: 'Zuken ModelWorks logo with a yellow and navy cube mark, on light gray', caption: 'Two color version.' },
+  { src: '/brands/vitech/brand/deck/19-concept.jpg', label: 'App icon: two blue and navy blocks on a yellow rounded square', caption: 'The symbol as an app icon.' },
+  { src: '/brands/vitech/brand/deck/20-fonts.jpg', label: 'Fonts: Instrument Sans for the interface, Special Gothic Expanded for marketing, Neulis Neue for the logo', caption: 'Fonts.' },
+  { src: '/brands/vitech/brand/deck/21-colors.jpg', label: 'Primary color palette: black, bright blue and yellow', caption: 'Colors.' },
+  { src: '/brands/vitech/brand/deck/22-images.jpg', label: 'Image style collage: an engineer at a screen, code and circuit boards in blue and pink light', caption: 'Images: colorful, human-centered, layered.' },
+]} />
 
 ## Testing
 
@@ -129,8 +159,8 @@ What I found when I gathered every place the old brand lived. (add later)
 ## The new mark
 
 <BeforeAfter
-  before={{ src: '/brands/vitech/brand/logo-old.jpg', label: 'Old Vitech logo (add later)', caption: 'What was wrong.' }}
-  after={{ src: '/brands/vitech/brand/logo-new.jpg', label: 'Refreshed Vitech logo (add later)', caption: 'What changed, and why.' }}
+  before={{ src: '/brands/vitech/brand/logo-old.jpg', label: 'Old Vitech logo: a red striped globe beside the black Vitech wordmark, with "A Zuken Company" below', caption: 'What was wrong.' }}
+  after={{ src: '/brands/vitech/brand/deck/12-concept.jpg', label: 'ModelWorks logo: the black MODEL WORKS wordmark next to a blue and yellow cube mark, with the tagline Open. Connected. Integrated.', caption: 'ModelWorks: two blocks that fit together. Open. Connected. Integrated.' }}
   frame="none"
   ratio="16/10"
 />
@@ -140,8 +170,8 @@ What I found when I gathered every place the old brand lived. (add later)
 {/* Use <Palette> and <TypeScale> with the real values from Figma. */}
 
 <Grid cols={2}>
-  <Screen src="/brands/vitech/brand/color.jpg" label="Brand colors (add later)" caption="The palette and where each color goes." frame="none" ratio="16/10" />
-  <Screen src="/brands/vitech/brand/type.jpg" label="Brand type (add later)" caption="The typeface and why it fits." frame="none" ratio="16/10" />
+  <Screen src="/brands/vitech/brand/deck/21-colors.jpg" label="Primary color palette: black, bright blue and yellow" caption="The primary palette: black, bright blue and yellow." frame="none" ratio="16/9" />
+  <Screen src="/brands/vitech/brand/deck/20-fonts.jpg" label="Fonts: Instrument Sans for the interface, Special Gothic Expanded for marketing, Neulis Neue for the logo" caption="Bold, simple, useful. One font each for the interface, marketing and the logo." frame="none" ratio="16/9" />
 </Grid>
 
 ### Guidelines

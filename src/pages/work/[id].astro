@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Screen from '../../components/Screen.astro';
 import Metrics from '../../components/Metrics.astro';
+import Tldr from '../../components/Tldr.astro';
 import { mdxComponents } from '../../components/mdx';
 import { getBrands, getProjects, getBrandProjects, projectHref, brandHref } from '../../lib/content';
 import { url } from '../../lib/url';
@@ -41,6 +42,8 @@ const next = siblings[i + 1];
       </p>
     )}
   </div>
+
+  {d.tldr && <Tldr {...d.tldr} />}
 
   {d.demo && (
     <figure class="demo">

@@ -10,6 +10,19 @@
   --line-soft: #dcd7cb;
   --idle: #868176; /* dots for stops that are not selected or not built yet */
   --ink-hover: #33423a;
+  --surface: #fff; /* cards, frames and boxes that sit on paper */
+  --surface-2: #f7f7f7; /* art tile backdrop */
+  --on-color: #fff; /* text and marks on a colored fill */
+  --swatch-edge: rgb(0 0 0 / 0.12); /* thin ring so light swatches show */
+  --swatch-edge-strong: rgb(0 0 0 / 0.2);
+  --bad: #8a1c1c; /* problems and failed checks */
+  --bad-line: #c9a0a0;
+  --warn: #a5661b;
+  --flag: #c0262d; /* red ring that flags a spot on a screen */
+  --good-on-ink: #8fd1ad; /* status colors lightened to read on ink */
+  --warn-on-ink: #e8b26a;
+  --bad-on-ink: #ff9a9a;
+  --scrim: rgba(20, 22, 21, 0.82); /* behind the lightbox */
   --font: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --max: 1240px;
@@ -219,6 +232,19 @@ section {
   letter-spacing: -0.04em;
   margin: 0;
 }
+/* Typing word: blinking caret while it animates */
+.t-type.is-typing::after {
+  content: '';
+  display: inline-block;
+  width: 0.06em;
+  height: 0.8em;
+  margin-left: 0.06em;
+  background: currentColor;
+  animation: t-caret 1s steps(1) infinite;
+}
+@keyframes t-caret {
+  50% { opacity: 0; }
+}
 .t-hero__lede {
   flex: 0 1 380px;
   font-size: 1.1875rem;
@@ -239,217 +265,33 @@ section {
 .proof strong {
   color: var(--ink);
 }
-.thread {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 48px;
-  padding-top: 40px;
+.start {
+  padding: 40px 0;
+  border-bottom: 1px solid var(--line-soft);
 }
-.thread__list {
-  flex: 1 1 240px;
-  min-width: 0;
-  max-width: 300px;
-  position: relative;
-  padding-left: 28px;
-}
-.thread__list::before {
-  content: '';
-  position: absolute;
-  left: 7px;
-  top: 44px;
-  bottom: 8px;
-  width: 2px;
-  background: var(--line-soft);
-}
-.thread__list .t-label {
-  margin-left: -28px;
-  color: var(--ink-2);
-}
-.thread__pick {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  width: 100%;
-  min-height: 56px;
-  padding: 10px 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  color: var(--ink);
-  text-align: left;
-  cursor: pointer;
-}
-.thread__pick:hover,
-.thread__pick[aria-selected='true'] {
-  color: var(--accent);
-}
-.thread__dot {
-  position: absolute;
-  left: -27px;
-  top: 17px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  border: 2px solid var(--idle);
-  background: var(--paper);
-}
-.thread__pick[aria-selected='true'] .thread__dot {
-  border-color: var(--accent);
-  background: var(--accent);
-}
-.thread__name {
-  font-size: 1.375rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-.thread__count {
-  font-size: 0.8125rem;
-  color: var(--ink-3);
-}
-.thread__panels {
-  flex: 999 1 560px;
-  min-width: 0;
-}
-.thread__panel + .thread__panel {
-  margin-top: 64px;
-}
-.js .thread__panel + .thread__panel {
-  margin-top: 0;
-}
-.thread__title {
-  font-size: clamp(2.5rem, 1.5rem + 3vw, 4rem);
-  letter-spacing: -0.04em;
-  margin: 0 0 16px;
-}
-.thread__tagline {
-  font-size: 1.1875rem;
-  color: var(--ink-2);
-  max-width: 620px;
-}
-.thread__go {
-  margin-top: 24px;
-}
-.stops {
-  margin-top: 24px;
-}
-.stops__bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 8px;
-}
-.stops__count {
-  font-size: 0.875rem;
-  color: var(--ink-2);
-}
-.stops__count strong {
-  color: var(--ink);
-}
-.stops__arrows {
-  display: flex;
-  gap: 8px;
-}
-.stops__arrow {
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--ink);
-  background: var(--paper);
-  color: var(--ink);
-  cursor: pointer;
-}
-.stops__arrow:hover:not(:disabled) {
-  background: var(--ink);
-  color: var(--paper);
-}
-.stops__arrow:disabled {
-  border-color: var(--line-soft);
-  color: var(--idle);
-  cursor: default;
-}
-.stops__viewport {
-  position: relative;
-}
-.stops--many .stops__track {
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding-bottom: 16px;
-  scrollbar-width: thin;
-  scrollbar-color: var(--accent) var(--paper-2);
-}
-.stops__list {
+.start__list {
   list-style: none;
   margin: 0;
-  padding: 28px 0 0;
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 32px;
 }
-.stops__list::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 7px;
-  height: 2px;
-  background: var(--accent);
-}
-.stops--many .stops__list {
-  flex-wrap: nowrap;
-  width: max-content;
-}
-.stop {
-  position: relative;
-  flex: 1 1 160px;
-  min-width: 0;
+.start__card {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  text-decoration: none;
+  color: inherit;
 }
-.stops--many .stops__track {
-  container-type: inline-size;
-}
-.stops--many .stop {
-  flex: 0 0 max(160px, calc((100cqw - 60px) / 4));
-  scroll-snap-align: start;
-}
-.stop__dot {
-  position: absolute;
-  left: 0;
-  top: -28px;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  border: 3px solid var(--accent);
-  background: var(--paper);
-}
-.stop--planned .stop__dot {
-  border-color: var(--idle);
-}
-.stop .screen {
+.start__card .screen {
   margin: 0;
 }
-.stop__head {
-  display: flex;
-  gap: 8px;
-  align-items: baseline;
-}
-.stop__num {
-  font-size: 0.75rem;
+.start__title {
+  font-size: 1.1875rem;
   font-weight: 700;
-  color: var(--accent);
 }
-.stop__title {
-  font-size: 1.0625rem;
-  font-weight: 700;
-  text-decoration: none;
-}
-a.stop__title:hover {
+.start__card:hover .start__title {
   color: var(--accent);
   text-decoration: underline;
 }
@@ -469,51 +311,27 @@ a.stop__title:hover {
   text-transform: uppercase;
   color: var(--ink-3);
 }
-.stop--planned .stop__type {
+.stop__type {
   color: var(--accent);
 }
-.stops__fade {
-  position: absolute;
-  right: 0;
-  top: 0;
-  bottom: 16px;
-  width: 72px;
-  background: linear-gradient(to right, transparent, var(--paper));
-  pointer-events: none;
+.start__card.is-planned {
+  color: var(--ink-2);
 }
-@media (max-width: 600px) {
-  .thread {
-    gap: 24px;
-  }
-  .thread__list {
-    max-width: none;
-    padding-left: 0;
-  }
-  .thread__list::before {
-    display: none;
-  }
-  .thread__list .t-label {
-    margin-left: 0;
-  }
-  [data-tabs] {
-    display: flex;
-    gap: 24px;
-    overflow-x: auto;
-    padding: 26px 0 8px;
-    background: linear-gradient(var(--line-soft), var(--line-soft)) 0 7px / 100% 2px no-repeat;
-  }
-  .thread__pick {
-    flex: 0 0 auto;
-    width: auto;
-    padding: 0;
-  }
-  .thread__dot {
-    left: 0;
-    top: -26px;
-  }
-  .thread__name {
-    font-size: 1.125rem;
-  }
+.start__card.is-planned .stop__type {
+  color: var(--accent);
+}
+.more {
+  padding: 40px 0 0;
+}
+.more__list {
+  padding-bottom: 8px;
+}
+.more .brand-group__meta {
+  font-family: var(--font);
+  font-size: 0.9375rem;
+}
+.more .brand-group__link {
+  display: inline-block;
 }
 
 .filters {
@@ -883,6 +701,27 @@ a.work-card:hover .work-card__title {
 .project-head h1 {
   margin-bottom: 0.25em;
 }
+.tldr {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  margin: 8px 0 40px;
+  padding: 20px 0 0;
+  border-top: 2px solid var(--accent);
+}
+.tldr dt {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.tldr dd {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
 .brief {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -1233,7 +1072,7 @@ a.work-card:hover .work-card__title {
   border-radius: 0 var(--radius) var(--radius) 0;
 }
 .cscale__cell {
-  --mark: #fff;
+  --mark: var(--on-color);
   display: grid;
   place-items: center;
   width: 100%;
@@ -1456,10 +1295,10 @@ a.work-card:hover .work-card__title {
   background: var(--accent);
 }
 .cscale__fill.is-mid {
-  background: #a5661b;
+  background: var(--warn);
 }
 .cscale__fill.is-fail {
-  background: #8a1c1c;
+  background: var(--bad);
 }
 /* A tick on the track with its label under it */
 .cscale__mark {
@@ -1495,7 +1334,7 @@ a.work-card:hover .work-card__title {
   color: var(--accent);
 }
 .cscale__checks .is-fail {
-  color: #8a1c1c; /* same red as UserFlow problems */
+  color: var(--bad); /* same red as UserFlow problems */
 }
 @media (max-width: 700px) {
   .cscale__row {
@@ -1569,8 +1408,8 @@ a.work-card:hover .work-card__title {
   border: 0;
   background: var(--ink);
   color: var(--paper);
-  --side-line: rgba(243, 240, 232, 0.25);
-  --side-muted: rgba(243, 240, 232, 0.72);
+  --side-line: color-mix(in srgb, var(--paper) 25%, transparent);
+  --side-muted: color-mix(in srgb, var(--paper) 72%, transparent);
 }
 .cscale--sidebar .cscale__title {
   display: block;
@@ -1589,12 +1428,12 @@ a.work-card:hover .work-card__title {
   color: var(--paper);
 }
 .cscale--sidebar .cscale__slot:hover {
-  background: rgba(243, 240, 232, 0.08);
+  background: color-mix(in srgb, var(--paper) 8%, transparent);
 }
 .cscale--sidebar .cscale__slot[aria-checked='true'] {
   border-color: var(--paper);
   box-shadow: inset 0 0 0 1px var(--paper);
-  background: rgba(243, 240, 232, 0.08);
+  background: color-mix(in srgb, var(--paper) 8%, transparent);
 }
 .cscale--sidebar .cscale__slot i {
   width: 36px;
@@ -1624,7 +1463,7 @@ a.work-card:hover .work-card__title {
   font-size: 0.8125rem;
 }
 .cscale--sidebar .cscale__swap:hover {
-  background: rgba(243, 240, 232, 0.08);
+  background: color-mix(in srgb, var(--paper) 8%, transparent);
   color: var(--paper);
 }
 .cscale--sidebar .cscale__ratio b {
@@ -1634,7 +1473,7 @@ a.work-card:hover .work-card__title {
   color: var(--paper);
 }
 .cscale--sidebar .cscale__track {
-  background: rgba(243, 240, 232, 0.15);
+  background: color-mix(in srgb, var(--paper) 15%, transparent);
 }
 .cscale--sidebar .cscale__mark span {
   display: none; /* numbers only in the narrow panel */
@@ -1645,20 +1484,20 @@ a.work-card:hover .work-card__title {
 /* Lighter status colors so they read on ink */
 .cscale--sidebar .cscale__fill.is-pass,
 .cscale--sidebar .cscale__checks .is-pass {
-  background-color: #8fd1ad;
+  background-color: var(--good-on-ink);
 }
 .cscale--sidebar .cscale__checks .is-pass {
   background: none;
-  color: #8fd1ad;
+  color: var(--good-on-ink);
 }
 .cscale--sidebar .cscale__fill.is-mid {
-  background: #e8b26a;
+  background: var(--warn-on-ink);
 }
 .cscale--sidebar .cscale__fill.is-fail {
-  background: #ff9a9a;
+  background: var(--bad-on-ink);
 }
 .cscale--sidebar .cscale__checks .is-fail {
-  color: #ff9a9a;
+  color: var(--bad-on-ink);
 }
 .cscale--sidebar :focus-visible {
   outline-color: var(--paper);
@@ -1798,7 +1637,7 @@ a.work-card:hover .work-card__title {
   gap: 5px;
   padding: 6px;
   border: 1.5px dashed var(--accent);
-  border-radius: 4px;
+  border-radius: var(--radius);
   background: var(--paper);
 }
 .a-search .a-input {
@@ -1822,7 +1661,7 @@ a.work-card:hover .work-card__title {
   gap: 5px;
   padding: 6px;
   border: 1.5px solid var(--ink);
-  border-radius: 4px;
+  border-radius: var(--radius);
   background: var(--paper);
 }
 .a-bar .a-btn {
@@ -1884,7 +1723,7 @@ a.work-card:hover .work-card__title {
 .a-page--filled .a-page__main span,
 .a-page--filled .a-page__side span {
   border: 0;
-  background: repeating-linear-gradient(var(--ink-2) 0 2px, transparent 2px 5px) 4px 4px / calc(100% - 12px) calc(100% - 6px) no-repeat, #fff;
+  background: repeating-linear-gradient(var(--ink-2) 0 2px, transparent 2px 5px) 4px 4px / calc(100% - 12px) calc(100% - 6px) no-repeat, var(--surface);
 }
 .a-page--filled .a-page__main span:first-child {
   background: var(--accent);
@@ -1970,7 +1809,7 @@ a.work-card:hover .work-card__title {
   background: var(--paper);
 }
 .spacing__box--solid {
-  background: #fff;
+  background: var(--surface);
 }
 .spacing__pair {
   display: grid;
@@ -2053,7 +1892,7 @@ a.work-card:hover .work-card__title {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+  box-shadow: inset 0 0 0 1px var(--swatch-edge);
   flex: none;
 }
 .tflow__from code,
@@ -2089,7 +1928,7 @@ a.work-card:hover .work-card__title {
   justify-content: space-between;
   gap: 16px;
   padding: 12px 16px;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
@@ -2101,7 +1940,7 @@ a.work-card:hover .work-card__title {
 .tflow__btn {
   display: inline-block;
   padding: 6px 14px;
-  border-radius: 4px;
+  border-radius: var(--radius);
   font-weight: 500;
 }
 .tflow__why {
@@ -2153,7 +1992,7 @@ a.work-card:hover .work-card__title {
 }
 .tnames__cell {
   border: 0;
-  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+  box-shadow: inset 0 0 0 1px var(--swatch-edge);
   font: 600 1rem var(--tnames-font, system-ui), system-ui, sans-serif;
   cursor: pointer;
 }
@@ -2226,7 +2065,7 @@ a.work-card:hover .work-card__title {
 .tnames__sample {
   padding: 24px;
   border-radius: var(--radius);
-  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+  box-shadow: inset 0 0 0 1px var(--swatch-edge);
   font-family: var(--tnames-font, system-ui), system-ui, sans-serif;
   font-size: 0.875rem;
   transition: background-color 0.2s;
@@ -2259,7 +2098,7 @@ a.work-card:hover .work-card__title {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.2);
+  box-shadow: inset 0 0 0 1px var(--swatch-edge-strong);
 }
 .tnames__hex code {
   font: 0.75rem var(--mono);
@@ -2270,7 +2109,7 @@ a.work-card:hover .work-card__title {
   font-weight: 600;
 }
 .tnames__hex .is-fail {
-  color: #8a1c1c;
+  color: var(--bad);
   font-weight: 600;
 }
 @media (max-width: 760px) {
@@ -2479,12 +2318,12 @@ a.work-card:hover .work-card__title {
   border: 1px solid var(--line);
   border-radius: 12px;
   overflow: hidden;
-  background: #fff;
+  background: var(--surface);
 }
 .artcard__tile {
   position: relative; /* the art is placed inside, so tall drawings can't stretch the tile */
   overflow: hidden; /* keeps the 4:3 ratio even when the content is taller */
-  background: #f7f7f7;
+  background: var(--surface-2);
 }
 .artcard__tile img {
   position: absolute;
@@ -2560,7 +2399,7 @@ a.work-card:hover .work-card__title {
   width: 100%;
   border: 1px solid var(--ink);
   border-radius: var(--radius);
-  background: #fff;
+  background: var(--surface);
 }
 .playground figcaption {
   font-size: 0.875rem;
@@ -2598,7 +2437,7 @@ a.work-card:hover .work-card__title {
   min-height: 560px;
   border: 1px solid var(--ink);
   border-radius: var(--radius);
-  background: #fff;
+  background: var(--surface);
 }
 @media (min-width: 900px) {
   .demo-cover {
@@ -2868,7 +2707,7 @@ a.work-card:hover .work-card__title {
 .sitemap__node--page { border-width: 2px; box-shadow: 3px 3px 0 var(--ink); }
 /* with releases on, current-release boxes are white so they stand out from the faded later ones */
 .sitemap--releases .sitemap__node:not(.sitemap__node--later):not(.sitemap__node--inline),
-.prose .sitemap--releases .sitemap__branch:not(.sitemap__branch--later) .sitemap__name { background: #fff; }
+.prose .sitemap--releases .sitemap__branch:not(.sitemap__branch--later) .sitemap__name { background: var(--surface); }
 /* planned for a later release: faded outline, still AA text */
 .sitemap__node--later { border-color: var(--idle); background: transparent; color: var(--ink-2); }
 .sitemap__node--later .sitemap__label { font-weight: 500; }
@@ -2900,7 +2739,7 @@ a.work-card:hover .work-card__title {
   padding: 3px 10px;
   border: 1px solid var(--ink);
   border-radius: 6px;
-  background: #fff;
+  background: var(--surface);
   font-size: 0.8125rem;
   color: var(--ink);
 }
@@ -3108,7 +2947,7 @@ a.work-card:hover .work-card__title {
 .uflow--old .uflow__step--start .uflow__box,
 .uflow--old .uflow__step--end .uflow__box { border-radius: 40px; }
 .uflow--old .uflow__step--decision .uflow__box { border-style: dashed; }
-.uflow--old .uflow__flag { background: var(--paper); color: #8a1c1c; border: 1px solid #c9a0a0; }
+.uflow--old .uflow__flag { background: var(--paper); color: var(--bad); border: 1px solid var(--bad-line); }
 .uflow--old .uflow__flag::before { content: '✕ '; }
 /* new: site tokens. Start in the accent, end in ink, choices shaded, pop-ups dashed */
 .uflow--new .uflow__steps { color: var(--ink); }
@@ -3134,7 +2973,7 @@ a.work-card:hover .work-card__title {
 .uflow--new .uflow__step--start .uflow__box::after { color: var(--ink); }
 /* releases: current steps white, later steps faded and tagged */
 .uflow--releases .uflow__step--step .uflow__box,
-.uflow--releases .uflow__step--dialog .uflow__box { background: #fff; }
+.uflow--releases .uflow__step--dialog .uflow__box { background: var(--surface); }
 .uflow .uflow__step--later .uflow__box { background: transparent; border-color: var(--idle); color: var(--ink-2); }
 .uflow__step--later .uflow__label { font-weight: 500; }
 .uflow__release {
@@ -3199,7 +3038,7 @@ a.work-card:hover .work-card__title {
   gap: 8px;
   margin: 8px 0;
   padding: 12px;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--ink);
   border-radius: 10px;
   font-size: 0.875rem;
@@ -3245,7 +3084,7 @@ a.work-card:hover .work-card__title {
   height: 12px;
   border: 1px solid var(--ink);
   border-radius: 3px;
-  background: var(--sw, #fff);
+  background: var(--sw, var(--surface));
 }
 .legend__swatch--pill { border-radius: 10px; }
 .legend__swatch--bar { height: 12px; border: 0; }
@@ -3258,7 +3097,7 @@ a.work-card:hover .work-card__title {
 /* Slideshow with lightbox (Slideshow.astro) */
 .slides { margin: 24px 0; }
 .slides__stage { position: relative; }
-.slides__frame { border-radius: var(--radius); background: #fff; }
+.slides__frame { border-radius: var(--radius); background: var(--surface); }
 .slides__open {
   position: relative;
   display: block;
@@ -3266,7 +3105,7 @@ a.work-card:hover .work-card__title {
   padding: 0;
   border: 1px solid var(--ink);
   border-top: 0;
-  background: #fff;
+  background: var(--surface);
   cursor: zoom-in;
 }
 .slides__open img { display: block; width: 100%; height: auto; }
@@ -3285,9 +3124,9 @@ a.work-card:hover .work-card__title {
 .slides__open:hover .slides__zoom, .slides__open:focus-visible .slides__zoom { opacity: 1; }
 .slides__ring {
   position: absolute;
-  border: 3px solid #c0262d;
+  border: 3px solid var(--flag);
   border-radius: 14px;
-  box-shadow: 0 0 0 4px rgba(192, 38, 45, 0.18);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--flag) 18%, transparent);
   pointer-events: none;
 }
 .slides__nav {
@@ -3297,7 +3136,7 @@ a.work-card:hover .work-card__title {
   height: 44px;
   border: 1px solid var(--ink);
   border-radius: 50%;
-  background: #fff;
+  background: var(--surface);
   color: var(--ink);
   font-size: 1.75rem;
   line-height: 1;
@@ -3323,10 +3162,10 @@ a.work-card:hover .work-card__title {
   flex-wrap: wrap;
   gap: 2px 8px;
   padding: 4px 10px;
-  border: 1px solid #c9a0a0;
+  border: 1px solid var(--bad-line);
   border-radius: 6px;
-  background: #fff;
-  color: #8a1c1c;
+  background: var(--surface);
+  color: var(--bad);
   font-size: 0.875rem;
 }
 .slides__thumbs {
@@ -3347,7 +3186,7 @@ a.work-card:hover .work-card__title {
   padding: 0;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: #fff;
+  background: var(--surface);
   overflow: hidden;
   cursor: pointer;
   opacity: 0.7;
@@ -3355,7 +3194,7 @@ a.work-card:hover .work-card__title {
 .slides__thumb img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: center 40%; }
 .slides__thumb:hover { opacity: 1; }
 .slides__thumb[aria-current='true'] { opacity: 1; border: 2px solid var(--ink); }
-.slides__thumb--flag { border-color: #c0262d; }
+.slides__thumb--flag { border-color: var(--flag); }
 .slides__num {
   position: absolute;
   left: 6px;
@@ -3374,8 +3213,8 @@ a.work-card:hover .work-card__title {
   right: 0;
   bottom: 0;
   padding: 2px 6px;
-  background: #c0262d;
-  color: #fff;
+  background: var(--flag);
+  color: var(--on-color);
   font-size: 0.6875rem;
   font-weight: 700;
   text-align: center;
@@ -3387,9 +3226,9 @@ a.work-card:hover .work-card__title {
   padding: 0;
   border: 0;
   border-radius: 10px;
-  background: #fff;
+  background: var(--surface);
 }
-.slides__box::backdrop { background: rgba(20, 22, 21, 0.82); }
+.slides__box::backdrop { background: var(--scrim); }
 .slides__boximg { position: relative; width: fit-content; max-width: 100%; margin: 0 auto; }
 .slides__boximg img { display: block; width: auto; max-width: 100%; height: auto; max-height: calc(94vh - 110px); }
 .slides__boxbar {
@@ -3441,6 +3280,49 @@ a.work-card:hover .work-card__title {
 }
 .beforeafter__side--after .beforeafter__tag { background: var(--ink); color: var(--paper); }
 .prose .beforeafter .screen { margin-top: 0; }
+
+/* Pages in tabs, each with a wireframe / final design switch (ScreenTabs.astro) */
+.prose .stabs { margin-top: 24px; }
+.stabs__tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+}
+.stabs__tab {
+  flex: none;
+  padding: 10px 14px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.stabs__tab:hover { color: var(--ink); }
+.stabs__tab[aria-selected='true'] { color: var(--ink); border-bottom-color: var(--accent); }
+.stabs__panel { padding-top: 16px; }
+.stabs__switch {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--ink);
+  border-radius: 20px;
+}
+.stabs__opt {
+  padding: 4px 14px;
+  border: 0;
+  border-radius: 20px;
+  background: none;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.stabs__opt[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+.prose .stabs__note { margin-top: 12px; }
+.prose .stabs .screen { margin-top: 12px; }
 
 /* Credits (Credits.astro) */
 .prose .credits { color: var(--ink-2); }
@@ -3530,7 +3412,7 @@ a.work-card:hover .work-card__title {
   padding: 24px;
   overflow-x: auto;
   border: 1px solid var(--line);
-  background: #fff;
+  background: var(--surface);
 }
 .iconladder__row--light {
   border-radius: var(--radius) var(--radius) 0 0;
@@ -3538,7 +3420,7 @@ a.work-card:hover .work-card__title {
 }
 .iconladder__row--dark {
   border-radius: 0 0 var(--radius) var(--radius);
-  color: #fff;
+  color: var(--on-color);
 }
 .iconladder__step {
   display: flex;

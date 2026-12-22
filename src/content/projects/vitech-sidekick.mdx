@@ -5,6 +5,10 @@ brand: vitech
 type: Product
 order: 4
 summary: The first product rebuilt on Vision. A review app for the people around systems engineers, planned from research to a focused v1.
+tldr:
+  problem: "Program managers and subsystem experts had no easy way to review a systems model or send feedback."
+  did: "I learned MBSE, talked to five systems engineers, studied seven tools and wireframed a comments-first review app."
+  result: "A small, clear v1 plan: find a review, open it, talk about it and decide. Screens are on the way."
 role: UI/UX designer
 timeline: January to May 2024
 tools: [Figma, FigJam]
@@ -258,19 +262,44 @@ Then I sketched the comment itself. Threads go one level deep to keep them easy 
 
 Next I moved the sketches into Figma, built with Microsoft Fluent UI. I kept the theme plain black and white. Without color to react to, comments in review stayed on the actions: what you can do, and where you do it.
 
-<Screen src="/brands/vitech/sidekick/wireframe-comments.jpg" label="Black and white Fluent UI wireframe: navigation on the left, a Discussions tab with a comment that mentions a teammate and a reply button, and a flow chart with a comment marker on the right" caption="Early wireframe in Fluent UI, shared for comments." frame="browser" />
+## Compare design stages
 
-The home page came next. It shows a team's progress on reviews, tasks and conversations, then your own reviews, tasks and discussions, each with a way to view all.
+The mockups are built from Vision. I showed v1 to four product managers, and their notes were about focus and wayfinding. Mockup v2 is what changed. Pick a page, then use the switch to move between stages.
 
-<Screen src="/brands/vitech/sidekick/wireframe-home.jpg" label="Black and white wireframe of the home page: progress cards for reviews, tasks and conversations, two review cards with task progress bars, and tables of my tasks and my discussions" caption="Early wireframe of the home page." frame="browser" />
+<ScreenTabs
+  label="Sidekick pages"
+  pages={[
+    { name: 'Home', stages: [
+      { name: 'Wireframe', src: '/brands/vitech/sidekick/wireframe-home.jpg', label: 'Black and white wireframe of the home page: progress cards for reviews, tasks and conversations, two review cards with task progress bars, and tables of my tasks and my discussions', note: 'The home page shows a team\'s progress on reviews, tasks and conversations, then your own reviews, tasks and discussions, each with a way to view all.' },
+      { name: 'Mockup v1', src: '/brands/vitech/sidekick/final-home.jpg', label: 'Mockup v1 of the home page: progress cards for reviews, tasks and conversations with donut charts, then My Tasks and My Conversations tables, and My Reviews with a summary card showing task totals and a Go to Details button', note: 'The same layout in Vision. It still led with the whole team\'s progress.' },
+      { name: 'Mockup v2', src: '/brands/vitech/sidekick/updated-home.jpg', label: 'Mockup v2 of the home page: a toolbar with saved facets, filters, sort and Save As, then a grid of work item cards. Review tasks show status, progress and an Open Task button. Comment threads show the originating comment and a Go to Conversation button', note: 'Feedback: “The home page should be what I\'m doing.” So the home page is now a list of your own work, with filters to narrow it down.' },
+    ] },
+    { name: 'Review builder', stages: [
+      { name: 'Wireframe', src: '/brands/vitech/sidekick/wireframe-review-details.jpg', label: 'Wireframe of a new review: fields for review name, review ID, lead, priority and purpose, a dynamic review toggle, and cards to add a digital review package and a task list', note: 'Creating a review starts with the details: a name, a lead, a priority and a purpose. From there you add a review package and a task list.' },
+      { name: 'Mockup v1', src: '/brands/vitech/sidekick/final-review-builder.jpg', label: 'Mockup v1 of the review builder: a Review Details form with review name, review ID, lead, locking and closing dates, purpose, description and guidance, then Review Settings cards to add a lens and a digital review package, and a Publish button', note: 'One long form in Vision, with a Publish button at the end.' },
+      { name: 'Mockup v2', src: '/brands/vitech/sidekick/updated-review-builder.jpg', label: 'Mockup v2 of the review builder: the Review Details form on the left, and a step list on the right with Review Details marked Current, Start buttons for Lens, Digital Review Package and Tasks, and Workflow marked Coming soon', note: 'Feedback: “I can\'t tell where I am when building a review.” Building a review takes more than one screen, so a step list now shows where you are and what comes next.' },
+    ] },
+    { name: 'Task execution', stages: [
+      { name: 'Wireframe', src: '/brands/vitech/sidekick/wireframe-comments.jpg', label: 'Black and white Fluent UI wireframe: navigation on the left, a Discussions tab with a comment that mentions a teammate and a reply button, and a flow chart with a comment marker on the right', note: 'Comments came first. The thread sits next to the diagram, and each comment pins to the part of the model it is about.' },
+      { name: 'Mockup v1', src: '/brands/vitech/sidekick/final-task-execution.jpg', label: 'Mockup v1 of the task execution page: a Comments panel on the left with three comments that mention a teammate, each with a priority, a question tag and a replies button, and an Add a Comment button. The task bar sits on top, and a spider diagram fills the canvas with zoom and tool controls', note: 'The comments panel and diagram in Vision.' },
+    ] },
+  ]}
+/>
 
-Then creating a review. You start with the details: a name, a lead, a priority and a purpose. From there you add a digital review package with the files to review, and a task list. You can pick an existing package or make a new one.
+## Outcomes
 
-<Grid cols={2}>
-  <Screen src="/brands/vitech/sidekick/wireframe-review-details.jpg" label="Wireframe of a new review: fields for review name, review ID, lead, priority and purpose, a dynamic review toggle, and cards to add a digital review package and a task list" caption="Review details." frame="browser" />
-  <Screen src="/brands/vitech/sidekick/wireframe-review.jpg" label="Wireframe of adding a digital review package: a button to create a new package and a grid of existing packages" caption="Adding a review package." frame="browser" />
+Sidekick went from an empty board to a focused v1 that the team could build.
+
+<Grid cols={3}>
+  <Card title="A clear v1" text="Find a review, open it, talk about it and decide. Everything else waits for v2, so the first release stays small." />
+  <Card title="Built on Vision" text="Every final screen uses Vision components, so Sidekick looks and works like the rest of the GENESYS family." />
+  <Card title="Shaped by feedback" text="Four product managers reviewed the mockups. The home page now leads with your own work, and the review builder shows each step." />
 </Grid>
 
-## Next
+## What I learned
 
-Screens are on the way. They will be built from Vision components.
+You can't design for people around a field until you understand the field. Learning MBSE first gave me the words to talk with engineers, and it showed me which words to keep out of the product.
+
+Starting small was the right call. Cutting lenses and templates from v1 felt like a loss, but it let us get comments right first. Comments are the heart of a review.
+
+Feedback works best early. The product managers caught two big problems while the screens were still easy to change.
