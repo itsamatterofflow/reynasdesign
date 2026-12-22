@@ -267,7 +267,6 @@ section {
 }
 .start {
   padding: 40px 0;
-  border-bottom: 1px solid var(--line-soft);
 }
 .start__list {
   list-style: none;
