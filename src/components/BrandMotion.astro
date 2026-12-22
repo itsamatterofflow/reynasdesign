@@ -1,0 +1,109 @@
+---
+// Coded brand motion on the brand gradient: the logo build, drifting clouds, a text reveal, or a cursor opening a menu.
+// It plays when it scrolls into view. People who ask for less motion see the last frame.
+// Usage in MDX:
+// <BrandMotion kind="logo" icon="/brands/amber-ai/branding/app-icon.png" name="Amber" wordmark="/brands/amber-ai/branding/wordmark.svg" tagline="Write the book. Ask when you're stuck." label="..." caption="..." />
+// <BrandMotion kind="clouds" label="..." caption="..." />
+// <BrandMotion kind="reveal" text="Write anytime, anywhere. ..." label="..." caption="..." />
+// <BrandMotion kind="menu" prompt="Ask Amber a question" button="Add Context" items={[{ label: 'Entire workspace', icon: 'docs' }]} label="..." caption="..." />
+import { url } from '../lib/url';
+interface Props {
+  kind: 'logo' | 'clouds' | 'reveal' | 'menu';
+  label: string; // what the animation shows, for screen readers
+  caption?: string;
+  icon?: string; // logo: the app icon
+  name?: string; // logo: the word mark
+  wordmark?: string; // logo: an image of the word mark, used instead of typing the name
+  tagline?: string; // logo: the line under it
+  text?: string; // reveal: the paragraph
+  prompt?: string; // menu: the placeholder in the ask box
+  button?: string; // menu: the button the cursor clicks
+  items?: { label: string; icon?: 'docs' | 'notes' | 'doc' | 'pin' }[]; // menu: its items. The cursor lands on the second
+  sky?: string; // background, defaults to the Amber brand gradient
+}
+const { kind, label, caption, icon, name, wordmark, tagline, text = '', prompt = '', button = '', items = [], sky } = Astro.props;
+// Line icons for menu items, drawn on a 16 x 16 grid
+const icons = {
+  search: '<circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/>',
+  plus: '<path d="M8 2.5v11M2.5 8h11"/>',
+  docs: '<path d="M5.5 4.5V2.5h5l3 3v6h-2"/><path d="M2.5 4.5h5l3 3v6h-8z"/>',
+  notes: '<rect x="2" y="2.5" width="12" height="11" rx="1.5"/><path d="M2 5.5h12M4.5 8h7M4.5 10.5h5"/>',
+  doc: '<path d="M3.5 1.5h6l3 3v10h-9z"/><path d="M9.5 1.5v3h3"/>',
+  pin: '<path d="M5 1.5h6M6 1.5v5L3.5 9.5h9L10 6.5v-5M8 9.5v5"/>',
+};
+const words = text.split(' ');
+// Clouds banked along the bottom like the landing page footer. x and bottom are % of the stage.
+const cloudSrc = '/brands/amber-ai/branding/cloud.png';
+const clouds = [
+  { x: -6, bottom: 24, w: 30, speed: 19, delay: -4 },
+  { x: 74, bottom: 22, w: 28, speed: 23, delay: -11 },
+  { x: -18, bottom: -10, w: 58, speed: 26, delay: -8 },
+  { x: 62, bottom: -12, w: 56, speed: 22, delay: -15 },
+  { x: 30, bottom: -24, w: 44, speed: 29, delay: -3 },
+];
+---
+<figure class:list={['bmotion', `bmotion--${kind}`]} style={sky ? `--bm-sky:${sky}` : undefined}>
+  <div class="bmotion__stage" role="img" aria-label={label}>
+    {(kind === 'clouds' || kind === 'reveal') && clouds.map((c) => (
+      <img class="bmotion__cloud" src={url(cloudSrc)} alt="" aria-hidden="true" style={`--x:${c.x}%;--bottom:${c.bottom}%;--w:${c.w}%;--speed:${c.speed}s;--delay:${c.delay}s`} />
+    ))}
+    {kind === 'logo' && (
+      <div class="bmotion__logo" aria-hidden="true">
+        <div class="bmotion__lockup">
+          <span class="bmotion__icon" style={`--icon:url('${url(icon ?? '')}')`}>
+            <img src={url(icon ?? '')} alt="" />
+          </span>
+          <span class="bmotion__name">{wordmark ? <img src={url(wordmark)} alt="" /> : name}</span>
+        </div>
+        {tagline && <p class="bmotion__tagline">{tagline}</p>}
+      </div>
+    )}
+    {kind === 'reveal' && (
+      <p class="bmotion__text" aria-hidden="true">
+        {words.map((w, i) => <><span style={`--i:${i}`}>{w}</span>{' '}</>)}
+      </p>
+    )}
+    {kind === 'menu' && (
+      <div class="bmotion__panel" aria-hidden="true">
+        <div class="bmotion__ask">
+          <p class="bmotion__prompt"><svg viewBox="0 0 16 16" set:html={icons.search} />{prompt}</p>
+          <span class="bmotion__chip">
+            <svg viewBox="0 0 16 16" set:html={icons.plus} />{button}
+            <span class="bmotion__menu">
+              {items.map((it) => (
+                <span class="bmotion__item">
+                  {it.icon && <svg viewBox="0 0 16 16" set:html={icons[it.icon]} />}
+                  {it.label}
+                </span>
+              ))}
+            </span>
+            <svg class="bmotion__cursor" viewBox="4 4 28 28"><path d="M5.81291 6.75035C5.75608 6.61919 5.73999 6.47397 5.76674 6.33355C5.7935 6.19313 5.86185 6.064 5.96293 5.96293C6.064 5.86185 6.19313 5.7935 6.33355 5.76674C6.47397 5.73999 6.61919 5.75608 6.75035 5.81291L29.7903 15.1729C29.9304 15.23 30.049 15.3297 30.1292 15.458C30.2094 15.5863 30.2471 15.7365 30.2371 15.8875C30.2271 16.0384 30.1697 16.1824 30.0733 16.2989C29.9768 16.4154 29.8461 16.4986 29.6996 16.5366L20.8811 18.8118C20.3828 18.9399 19.928 19.1991 19.5638 19.5625C19.1997 19.9259 18.9395 20.3802 18.8104 20.8782L16.5366 29.6996C16.4986 29.8461 16.4154 29.9768 16.2989 30.0733C16.1824 30.1697 16.0384 30.2271 15.8875 30.2371C15.7365 30.2471 15.5863 30.2094 15.458 30.1292C15.3297 30.049 15.23 29.9304 15.1729 29.7903L5.81291 6.75035Z" /></svg>
+          </span>
+        </div>
+      </div>
+    )}
+  </div>
+  {(kind === 'logo' || kind === 'reveal') && <button type="button" class="bmotion__replay">Replay</button>}
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<script>
+  // Start each animation when it scrolls into view. Replay restarts it.
+  const start = (el: Element) => {
+    el.classList.remove('is-playing');
+    void (el as HTMLElement).offsetWidth;
+    el.classList.add('is-playing');
+  };
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        start(e.target);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('.bmotion').forEach((el) => {
+    io.observe(el);
+    el.querySelector('.bmotion__replay')?.addEventListener('click', () => start(el));
+  });
+</script>

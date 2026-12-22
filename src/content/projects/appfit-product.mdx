@@ -5,6 +5,10 @@ brand: appfit
 type: Product
 order: 2
 summary: A guided setup and a number-first dashboard for an analytics tool that finds UX friction.
+tldr:
+  problem: "AppFit had to keep users by Q2 to start pricing by Q3. Product managers said the old dashboard made them dig for answers."
+  did: "I interviewed five PMs, led the dashboard with one focused metric, turned setup into a guided checklist and built a working React prototype."
+  result: "In tests with five PMs, most found the new onboarding simpler. Three of five still asked what some metrics meant."
 role: Product designer
 timeline: 6 months
 team: 5 people, including a product manager and engineers
@@ -13,11 +17,11 @@ cover: /brands/appfit/product/cover.jpg
 coverLabel: AppFit Summary page with a New Installs chart, recommended metrics and an activity feed
 process: [Empathize, Define, Ideate, Prototype, Test]
 builtOn: [appfit-design-system]
+demo: https://itsamatterofflow.github.io/appfit-prototype/
+demoTips: ['Demo panel: jump to first time, 1 day, 1 week or 1 year']
 links:
-  - label: View React prototype
-    href: https://itsamatterofflow.github.io/appfit-prototype/
-  - label: Browse the design system
-    href: https://itsamatterofflow.github.io/appfit-prototype/design-system/
+  - label: Learn more
+    href: '#study'
 ---
 
 ## The goal
@@ -42,10 +46,9 @@ Amplitude is powerful but hard for non-technical teams. Mixpanel is more approac
 
 Since every decision starts with a number, the summary page leads with Focused Metrics, then other metrics, data connectors, and activity. Detail pages add the trend, permissions by role and comments.
 
-<Grid cols={2}>
-  <Screen src="/brands/appfit/product/summary-wireframe.jpg" label="Summary page wireframe: navigation, page header, a large focused metrics block, then other metrics, recommended data, activity and invite team members, with notes on what each does" frame="none" />
-  <Screen src="/brands/appfit/product/metric-detail-wireframe.jpg" label="Metric detail wireframe: high level info, 7 day total, trend chart, breakdown, recommended and connected data, details, options and comments, with notes on what viewers and editors can do" frame="none" />
-</Grid>
+<Screen src="/brands/appfit/product/summary-wireframe.svg" label="Summary page wireframe: navigation, page header, a large focused metrics block, then other metrics, recommended data, activity and invite team members, with notes on what each does" caption="Summary page wireframe, redrawn." frame="none" />
+
+<Screen src="/brands/appfit/product/metric-detail-wireframe.svg" label="Metric detail wireframe: high level info, 7 day total, trend chart, breakdown, recommended and connected data, details, options and comments, with notes on what viewers and editors can do" caption="Metric detail wireframe, redrawn." frame="none" />
 
 ## Before and after: dashboard
 
@@ -53,7 +56,8 @@ The old summary page wasn't busy, but it was hard to tell what to do first. Ever
 
 <BeforeAfter
   before={{ src: "/brands/appfit/product/original-dashboard.jpg", label: "Original AppFit weekly summary on a dark blue background: a Focus section and an Other Metrics section, each a stack of matching cards with a number and a small trend line" }}
-  after={{ src: "/brands/appfit/product/summary-week1.jpg", label: "Redesigned Summary page with team focus, a New Installs chart and recommended metrics" }} />
+  after={{ src: "/brands/appfit/product/summary-week1.jpg", label: "Redesigned Summary page with team focus, a New Installs chart and recommended metrics" }}
+  scroll />
 
 ## Before and after: onboarding
 
@@ -79,8 +83,6 @@ Engineers were building on Android, iPhone and the web at once, so every screen 
 
 Static screens can't show AppFit after a week of data, so I built a React prototype with a demo panel that jumps between first time, 1 day, 1 week and 1 year. Every form, loading state and error works. All numbers are demo data.
 
-[Try the prototype](https://itsamatterofflow.github.io/appfit-prototype/)
-
 ### Desktop
 
 <Grid cols={2}>
@@ -92,7 +94,8 @@ Static screens can't show AppFit after a week of data, so I built a React protot
 
 ### Mobile
 
-<Grid cols={2}>
+<Grid cols={3}>
+  <Screen src="/brands/appfit/product/onboarding-mobile.jpg" label="Tell Us About Your Product screen on a phone with Seed, SaaS, iOS and Android chips selected" caption="Onboarding. Answer chips wrap to fit, so setup is still a few taps." frame="phone" ratio="390/844" />
   <Screen src="/brands/appfit/product/summary-mobile.jpg" label="Summary screen on a phone" caption="Summary. The team focus and focused metric come first." frame="phone" ratio="390/844" />
   <Screen src="/brands/appfit/product/metrics-mobile-dark.jpg" label="Metrics list on a phone in dark mode" caption="Metrics in dark mode. Navigation moves to a bottom bar." frame="phone" ratio="390/844" />
 </Grid>

@@ -3,10 +3,11 @@
 // Not linked in the menu. Keep it in step with src/components/mdx.ts and DESIGN-SYSTEM.md.
 import Base from '../layouts/Base.astro';
 import { mdxComponents } from '../components/mdx';
+import Tldr from '../components/Tldr.astro';
 
 const {
-  ArtCard, AtomicLevels, BeforeAfter, Card, ColorScale, Comparison, Credits, Grid, Journey, Legend, Masonry, Metrics, Palette, Persona,
-  Quote, RefBoard, Screen, Sitemap, Slideshow, SpacingScale, Table, TypeScale, UserFlow, UserStory,
+  ArtCard, AtomicLevels, BeforeAfter, ScreenTabs, BrandMotion, Card, ColorScale, Comparison, Credits, Grid, IconLadder, Journey, Legend, Masonry, Metrics, Palette, Persona, PositionMap,
+  Quote, RefBoard, Screen, Sitemap, Slideshow, SpacingScale, Table, TokenFlow, TokenNames, TypeScale, UserFlow, UserStory,
 } = mdxComponents;
 
 const tokens = [
@@ -21,10 +22,10 @@ const tokens = [
 
 const S = '/brands/slink';
 const groups = [
-  { id: 'layout', name: 'Layout and media', items: ['Grid', 'Card', 'Screen', 'BeforeAfter', 'Slideshow'] },
-  { id: 'data', name: 'Data and proof', items: ['Table', 'Comparison', 'Metrics', 'Quote', 'Credits'] },
+  { id: 'layout', name: 'Layout and media', items: ['Grid', 'Card', 'Screen', 'BeforeAfter', 'ScreenTabs', 'Slideshow'] },
+  { id: 'data', name: 'Data and proof', items: ['Table', 'PositionMap', 'Comparison', 'Metrics', 'Quote', 'Credits'] },
   { id: 'research', name: 'Research and planning', items: ['Persona', 'UserStory', 'UserFlow', 'Journey', 'Sitemap', 'Legend'] },
-  { id: 'brand', name: 'Brand and system', items: ['Palette', 'ColorScale', 'TypeScale', 'SpacingScale', 'AtomicLevels', 'ArtCard', 'Masonry', 'RefBoard', 'Playground'] },
+  { id: 'brand', name: 'Brand and system', items: ['Palette', 'ColorScale', 'TokenFlow', 'TokenNames', 'TypeScale', 'SpacingScale', 'AtomicLevels', 'IconLadder', 'BrandMotion', 'ArtCard', 'Masonry', 'RefBoard', 'Playground'] },
 ];
 
 const code: Record<string, string> = {
@@ -42,6 +43,11 @@ const code: Record<string, string> = {
   before={{ src: '/brands/x/old.jpg', label: 'Alt text', caption: 'What was wrong' }}
   after={{ src: '/brands/x/new.jpg', label: 'Alt text', caption: 'What changed' }}
   ratio="16/10" scroll />`,
+  ScreenTabs: `<ScreenTabs label="Final designs" pages={[
+  { name: 'Home', note: 'Why it looks this way.',
+    before: { src: '/brands/x/wireframe-home.jpg', label: 'Alt text' },
+    after: { src: '/brands/x/final-home.jpg', label: 'Alt text' } },
+]} />`,
   Slideshow: `<Slideshow label="Original flow" slides={[
   { src: '/brands/x/old-1.jpg', label: 'Alt text', caption: '1. Type a word' },
   { src: '/brands/x/old-3.jpg', label: 'Alt text', caption: '3. ...',
@@ -89,6 +95,12 @@ const code: Record<string, string> = {
   { label: 'Links', color: '#82D6FF', shape: 'bar' },
   { label: 'Pop-up', border: 'dashed' },
 ] }]} />`,
+  TokenFlow: `<TokenFlow tokens={[{ from: 'blue 110', name: 'primary', hex: '#0798E8', use: 'Key actions', sample: 'Save', as: 'fill' }]} />`,
+  TokenNames: `<TokenNames roles={[{ name: 'primary', note: 'Key actions.' }]} versions={[{ name: 'container', note: 'A softer fill.' }]}
+  tokens={[{ name: 'primary', bg: '#0798E8', on: '#0F1012' }, { name: 'primary container', bg: '#097AB8', on: '#FFFFFF' }]} />`,
+  PositionMap: `<PositionMap caption="Tools by focus and feel" x={['Tech', 'Craft']} y={['Cool', 'Warm']} items={[{ name: 'Us', x: 80, y: 80, us: true }]} />`,
+  IconLadder: `<IconLadder src="/brands/amber-ai/branding/app-icon.png" label="App icon" sizes={[16, 32, 64, 128]} />`,
+  BrandMotion: `<BrandMotion kind="reveal" text="Write anytime, anywhere." label="The line fills in word by word" />`,
   Palette: `<Palette colors={[{ name: 'Navy', hex: '#221952', use: 'Body text' }]} />`,
   ColorScale: `<ColorScale dark="#0F1012" hues={[{ name: 'blue', hex: '#05A6FF' }]} pair={{ bg: 'blue 190', text: 'blue 100' }} />`,
   AtomicLevels: `<AtomicLevels levels={[{ name: 'Atoms', examples: 'Button, input' }, ...]} />`,
@@ -114,6 +126,7 @@ const when: Record<string, string> = {
   Card: 'Goals, findings, principles or a component list. One idea per card, a short line or a short list.',
   Screen: 'Any screenshot or image. A missing file shows a labeled placeholder, so you can plan pages before the art exists.',
   BeforeAfter: 'The old design next to the new one, same size, tagged Before and After.',
+  ScreenTabs: 'Wireframes next to final designs, one tab per page. A switch flips each page between Wireframe and Final design.',
   Slideshow: 'A flow of many screens, like an old onboarding. Thumbnails, arrows, a full-size lightbox, and a red ring to mark a problem.',
   Table: 'Any wide table. It scrolls sideways on phones instead of squeezing.',
   Comparison: 'Competitive analysis: tools rated 1 to 3 on a few criteria, with your product shaded.',
@@ -126,10 +139,14 @@ const when: Record<string, string> = {
   Journey: 'A user journey across people or apps: a lane per person, a column per stage, with handoffs marked. Use it when work passes between people. Use UserFlow for one person\'s steps.',
   Sitemap: 'The structure of a product or site: a root, branches and what lives in each.',
   Legend: 'A one-row key above any set of color-coded cards. Sitemap and UserFlow draw their own.',
+  TokenFlow: 'Each color token traced from its primitive step to a live sample.',
+  PositionMap: 'A 2 x 2 map of competitors on two axes, with your product marked. Use it to show the open space.',
+  IconLadder: 'An app icon at true sizes, light and dark. Use it to prove the icon still reads at 16px.',
+  BrandMotion: 'Coded brand motion on the brand gradient: the logo build, swaying clouds or a text reveal. Use it instead of a video so it stays sharp and light.',
   Palette: 'Brand colors with their 80, 60, 40 and 20% tints.',
   ColorScale: 'A full numbered color scale with a live contrast check. Use it to explain how a color system is built.',
   AtomicLevels: 'How small parts build up to full pages, in five drawn panels. Use it to explain a component library.',
-  SpacingScale: 'A spacing scale drawn at real size, with examples of small and large spaces.',
+  SpacingScale: 'A spacing scale, with large spaces outside and small spaces nested inside.',
   TypeScale: 'A brand type scale, drawn in the real fonts.',
   ArtCard: 'Illustrations and ads in same-size cards. SVG shapes settle into place on scroll, with a replay button.',
   Masonry: 'A mood board that ends in a neat rectangle. Photos are cropped to fit.',
@@ -155,7 +172,9 @@ const when: Record<string, string> = {
     </ul>
 
     <h2 id="template">Page template</h2>
-    <p>A case study is one <code>.mdx</code> file in <code>src/content/projects/</code>. Use this section order and skip what you don't have:</p>
+    <p>A case study is one <code>.mdx</code> file in <code>src/content/projects/</code>. Every page opens with a three-line summary from the <code>tldr</code> frontmatter, so someone who leaves after 30 seconds still knows what you did:</p>
+    <Tldr problem="The old flow asked for an account before people saw any value." did="I flipped it: pick your word and see your Slink first, give an email last." result="Eight screens became four short steps, with no dead ends." />
+    <p>Then use this section order and skip what you don't have:</p>
     <ol>
       <li><strong>The goal</strong>: Cards with what it had to do.</li>
       <li><strong>Research</strong>: Quote, Persona.</li>
@@ -202,6 +221,15 @@ const when: Record<string, string> = {
                   before={{ src: `${S}/landing/old-home.jpg`, label: 'Original Slink landing page', caption: 'The link input came late.' }}
                   after={{ src: `${S}/landing/home-full.jpg`, label: 'New Slink landing page', caption: 'One field and one button up top.' }}
                   scroll
+                />
+              )}
+              {n === 'ScreenTabs' && (
+                <ScreenTabs
+                  label="Example pages"
+                  pages={[
+                    { name: 'Landing', note: 'The old page, then the new one.', before: { src: `${S}/landing/old-home.jpg`, label: 'Original Slink landing page' }, after: { src: `${S}/landing/hero.jpg`, label: 'New Slink landing page hero' } },
+                    { name: 'Not drawn yet', before: { label: 'A planned wireframe' }, after: { label: 'A planned final design' } },
+                  ]}
                 />
               )}
               {n === 'Slideshow' && (
@@ -287,6 +315,11 @@ const when: Record<string, string> = {
               {n === 'ColorScale' && <ColorScale dark="#0F1012" hues={[{ name: 'blue', hex: '#05A6FF' }, { name: 'yellow', hex: '#FFD800' }]} pair={{ bg: 'blue 190', text: 'blue 100' }} />}
               {n === 'AtomicLevels' && <AtomicLevels levels={[{ name: 'Atoms', examples: 'Button, input, icon' }, { name: 'Molecules', examples: 'Search field' }, { name: 'Organisms', examples: 'Toolbar' }, { name: 'Templates', examples: 'Page layout' }, { name: 'Pages', examples: 'Real screens' }]} />}
               {n === 'SpacingScale' && <SpacingScale base="md" units={[{ name: 'xxs', px: 8 }, { name: 'sm', px: 12 }, { name: 'md', px: 16 }, { name: 'xl', px: 24 }, { name: 'xxxl', px: 32 }]} near={['md', 'sm', 'xxs']} far={['xxxl', 'xl']} />}
+              {n === 'TokenFlow' && <TokenFlow tokens={[{ from: 'blue 110', name: 'primary', hex: '#0798E8', use: 'Key actions', sample: 'Save', as: 'fill' }, { from: 'gray 180', name: 'on surface', hex: '#2B2E30', use: 'Body text', sample: 'Body copy', as: 'text' }]} />}
+              {n === 'TokenNames' && <TokenNames roles={[{ name: 'surface', note: 'A background.' }, { name: 'primary', note: 'Key actions.' }]} versions={[{ name: 'container', note: 'A fill that holds things.' }]} tokens={[{ name: 'surface', bg: '#FFFFFF', on: '#2B2E30' }, { name: 'surface container', bg: '#EBEDEE', on: '#2B2E30' }, { name: 'primary', bg: '#0798E8', on: '#0F1012' }, { name: 'primary container', bg: '#097AB8', on: '#FFFFFF' }]} />}
+              {n === 'PositionMap' && <PositionMap caption="Writing tools by focus and feel (example)" x={['Tech-focused', 'Craft-focused']} y={['Cool', 'Warm']} items={[{ name: 'Tool A', x: 20, y: 25 }, { name: 'Tool B', x: 35, y: 70 }, { name: 'Us', x: 80, y: 82, us: true }]} />}
+              {n === 'IconLadder' && <IconLadder src="/brands/amber-ai/branding/app-icon.png" label="Amber app icon" sizes={[16, 32, 64, 128]} />}
+              {n === 'BrandMotion' && <BrandMotion kind="reveal" text="Write anytime, anywhere. Own your content and stop switching between chat apps." label="A line of italic serif text fills in word by word over a warm gradient" />}
               {n === 'Palette' && <Palette colors={[{ name: 'Navy', hex: '#221952', use: 'Body text' }, { name: 'Sky', hex: '#82D6FF', use: 'Primary buttons only' }]} />}
               {n === 'TypeScale' && (
                 <TypeScale

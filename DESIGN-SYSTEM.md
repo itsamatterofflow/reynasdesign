@@ -21,6 +21,12 @@ use the site's tokens.
 
 Use this section order and skip what you don't have: goal, research, findings, competitors,
 requirements and structure, design (wireframes, then before and after), testing, results, next.
+In a design system case study, a Methodology section (how the system is organized, like
+`<AtomicLevels>`) comes right before the foundations (tokens, color, type, units).
+
+Every published case study opens with a three-line summary under the title: problem, what I did,
+result. Write it in the `tldr` frontmatter and the page shows it with `<Tldr>`. Don't add it in the
+body. One sentence each, and the result only uses real outcomes.
 
 ## Components
 
@@ -29,10 +35,12 @@ requirements and structure, design (wireframes, then before and after), testing,
 - `<Card title text />` or `<Card title items={[...]} />` one idea per card: goals, findings, principles, component lists. Content can also go inside.
 - `<Screen src label caption frame="browser|phone|none" ratio scroll crop />` any image. A missing `src` shows a labeled placeholder.
 - `<BeforeAfter before={{ src, label, caption }} after={{...}} frame ratio scroll />` old and new at the same size, tagged.
+- `<ScreenTabs label pages={[{ name, note, before: { src, label }, after: { src, label } }]} frame ratio />` several pages in tabs, each with a Wireframe / Final design switch. For more than two stages, give a page `stages: [{ name, src, label, note }]` instead of before and after (for example Wireframe, Mockup v1, Mockup v2). A stage's `note` shows while it is picked. The last stage shows first.
 - `<Slideshow label slides={[{ src, label, caption, flag: { title, note, box: [left, top, width, height] } }]} />` a flow of many screens with a lightbox. `flag` marks a problem screen with a red ring.
 
 ### Data and proof
 - `<Table caption>` wrap any markdown table (blank line before and after). Scrolls sideways on phones.
+- `<PositionMap caption x={[left, right]} y={[bottom, top]} items={[{ name, x, y, us }]} />` a 2 x 2 competitor map. x and y run 0 to 100. `us` marks your product.
 - `<Comparison caption criteria rows={[{ name, us, scores: [{ score: 1|2|3, note }] }]} />` competitive analysis.
 - `<Metrics items={[{ value, label }]} />` real numbers only.
 - `<Quote who>` a real quote.
@@ -47,11 +55,15 @@ requirements and structure, design (wireframes, then before and after), testing,
 - `<Legend groups={[{ title, items: [{ label, color, shape: box|pill|bar|line, border: solid|dashed|heavy }] }]} />` a one-row key. Labels are a word or two.
 
 ### Brand and system
-- `<Palette colors={[{ name, hex, use }]} />` with tints.
-- `<ColorScale dark hues={[{ name, hex }]} pair={{ bg, text }} />` a numbered 200 to 000 scale per hue, built from the pure hue (100). Click a step to check contrast live.
+- `<Palette colors={[{ name, hex, use }]} tints />` with tints. `tints={[]}` shows swatches only, for dark tokens.
+- `<ColorScale dark hues={[{ name, hex }]} pair={{ bg, text }} />` a numbered 200 to 000 scale per hue, built from the pure hue (100). Click a step for the background, then the text: dots mark every step that passes, and a meter shows the contrast. `layout="sidebar"` puts the controls in a dark panel beside the scale.
+- `<TokenFlow font tokens={[{ from, name, hex, use, sample, as }]} />` each color token traced from its primitive step to a live sample in the product. `as` is `fill` or `text`.
+- `<TokenNames font roles={[{ name, note }]} versions={[{ name, note }]} tokens={[{ name, bg, on }]} />` how color token names are built: a grid of every token by role and version. Click one to see its name split into parts, each part explained, with its "on" text color and contrast.
 - `<AtomicLevels levels={[{ name, examples }]} caption />` Atomic Design as five drawn panels, each built from the one before. Give five levels.
-- `<SpacingScale base units={[{ name, px }]} near={[...]} far={[outer, inner]} />` spacing units drawn at real size, with nested and separated examples.
+- `<SpacingScale base units={[{ name, px }]} near={[...]} far={[outer, inner]} />` spacing units as a staircase, then one example with large spaces outside and small spaces nested inside.
 - `<TypeScale fontsHref color styles={[{ name, family, size, weight, lineHeight, sample, use, upper }]} />` `color` is the brand's text color for the samples.
+- `<IconLadder src label sizes dark caption />` an app icon at true sizes on light and dark, to check it reads when small.
+- `<BrandMotion kind label caption />` coded brand motion on the brand gradient (`sky` overrides it). `kind="logo"` takes `icon name tagline`, plus `wordmark` (an image) when the name uses a font the site can't load, `kind="clouds"` sways clouds along the bottom, `kind="reveal"` takes `text` and fills it in word by word. `kind="menu"` takes `prompt`, `button` and `items` and shows a cursor clicking the button in an ask box to open a menu, on a loop. Plays on scroll, has Replay, and shows the last frame for reduced motion.
 - `<ArtCard src label title caption />` illustrations and ads in same-size cards. Several `src` make a 2 x 2 kit.
 - `<Masonry tiles={[{ src, label, rows }]} />` mood board. Each column's `rows` add up to 12 (4 columns).
 - `<RefBoard columns={[[{ src, label, caption }], ...]} />` captioned references in columns that end even.

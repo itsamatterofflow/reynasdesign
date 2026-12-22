@@ -5,6 +5,10 @@ brand: appfit
 type: Design System
 order: 1
 summary: Light and dark role tokens, 11 components with every state, and interaction specs engineers could build from on three platforms.
+tldr:
+  problem: "Engineers were building AppFit on Android, iPhone and the web at once. Without shared parts, the three would drift apart."
+  did: "I built on Material 3 with light and dark role tokens, 11 components with every state, and specs engineers could build from."
+  result: "The dashboard and onboarding use only its tokens and components, and dark mode needed no extra code."
 role: Product designer
 tools: [Figma, Material 3, React]
 cover: /brands/appfit/design-system/cover.jpg
@@ -17,10 +21,6 @@ links:
     href: https://itsamatterofflow.github.io/appfit-prototype/
 ---
 
-## Why Material 3
-
-AppFit shipped on Flutter for Android, iPhone and the web. Material 3 gave the engineers names they already knew, so a spec that said `primary container` meant the same thing to everyone. I wrote interaction specs and acceptance criteria for every new and existing component on top of it.
-
 ## Three principles
 
 <Grid cols={3}>
@@ -28,6 +28,22 @@ AppFit shipped on Flutter for Android, iPhone and the web. Material 3 gave the e
   <Card title="One clear next step" text="Every screen, even an empty one, has one primary action." />
   <Card title="Roles, not hex codes" text="Every color has a light and a dark value." />
 </Grid>
+
+## Methodology
+
+AppFit shipped on Flutter, Google's app framework, for Android, iPhone and the web. So I started from Material 3, Google's design system that Flutter is built around. It gave the engineers names they already knew, so a spec that said `primary container` meant the same thing to everyone.
+
+Material 3 was the base, not the final look. I customized a lot of it to make it AppFit's own. I wrote interaction specs and acceptance criteria for every new and existing component on top of it.
+
+I organized the components with Atomic Design by Brad Frost: small pieces combine into larger ones, which combine into full screens. That way a new feature starts from parts that are already built and tested.
+
+<AtomicLevels caption="Atomic Design, a method by Brad Frost, applied to AppFit." levels={[
+  { name: 'Atoms', examples: 'Button, text field, chip, avatar' },
+  { name: 'Molecules', examples: 'Select field, code input, banner, metric list item' },
+  { name: 'Organisms', examples: 'Metric card, side navigation, dialog' },
+  { name: 'Templates', examples: 'Dashboard layout' },
+  { name: 'Pages', examples: 'Dashboard and onboarding screens' },
+]} />
 
 ## Tokens in light and dark
 

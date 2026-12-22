@@ -1,0 +1,116 @@
+---
+// Several pages in tabs. Each page has a switch to flip between its wireframe (before) and its
+// final design (after), or between any list of `stages` (for example Wireframe, Mockup v1, Mockup v2).
+// A stage's `note` shows under the switch while that stage is picked. Arrow keys move between tabs.
+// Usage in MDX:
+// <ScreenTabs label="Final designs" pages={[
+//   { name: 'Home', note: 'Why the page looks this way.',
+//     before: { src: '/brands/x/wireframe-home.jpg', label: 'Alt text' },
+//     after: { src: '/brands/x/final-home.jpg', label: 'Alt text' } },
+//   { name: 'Search', stages: [
+//     { name: 'Wireframe', src: '...', label: 'Alt text' },
+//     { name: 'Mockup v1', src: '...', label: 'Alt text', note: 'What changed and why.' },
+//   ] },
+// ]} />
+import Screen from './Screen.astro';
+
+interface Side {
+  src?: string;
+  label: string;
+  caption?: string;
+}
+interface Stage extends Side {
+  name: string;
+  note?: string;
+}
+interface Page {
+  name: string;
+  note?: string;
+  before?: Side;
+  after?: Side;
+  stages?: Stage[];
+}
+interface Props {
+  pages: Page[];
+  label?: string;
+  frame?: 'browser' | 'phone' | 'none';
+  ratio?: string;
+}
+const { pages, label = 'Pages', frame = 'browser', ratio = '16/10' } = Astro.props;
+const id = `stabs-${Math.random().toString(36).slice(2, 8)}`;
+const stagesOf = (p: Page): Stage[] =>
+  p.stages ?? [{ name: 'Wireframe', ...p.before! }, { name: 'Final design', ...p.after! }];
+---
+
+<div class="stabs" data-stabs>
+  <div class="stabs__tabs" role="tablist" aria-label={label}>
+    {pages.map((p, i) => (
+      <button
+        type="button"
+        role="tab"
+        class="stabs__tab"
+        id={`${id}-tab-${i}`}
+        aria-controls={`${id}-panel-${i}`}
+        aria-selected={String(i === 0)}
+        tabindex={i === 0 ? 0 : -1}
+      >{p.name}</button>
+    ))}
+  </div>
+  {pages.map((p, i) => {
+    const stages = stagesOf(p);
+    const last = stages.length - 1;
+    return (
+    <div class="stabs__panel" role="tabpanel" id={`${id}-panel-${i}`} aria-labelledby={`${id}-tab-${i}`} hidden={i !== 0}>
+      {stages.length > 1 && (
+        <div class="stabs__switch" role="group" aria-label={`${p.name}: design stage`}>
+          {stages.map((s, j) => (
+            <button type="button" class="stabs__opt" data-side={j} aria-pressed={String(j === last)}>{s.name}</button>
+          ))}
+        </div>
+      )}
+      {p.note && <p class="stabs__note">{p.note}</p>}
+      {stages.map(({ name, note, ...side }, j) => (
+        <div class="stabs__side" data-side={j} hidden={j !== last}>
+          {note && <p class="stabs__note">{note}</p>}
+          <Screen {...side} frame={frame} ratio={ratio} />
+        </div>
+      ))}
+    </div>
+    );
+  })}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-stabs]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('.stabs__tab')];
+    const panels = [...root.querySelectorAll<HTMLElement>('.stabs__panel')];
+
+    const select = (n: number) => {
+      tabs.forEach((t, i) => {
+        t.setAttribute('aria-selected', String(i === n));
+        t.tabIndex = i === n ? 0 : -1;
+        panels[i].hidden = i !== n;
+      });
+      tabs[n].focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(i));
+      t.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') select((i + 1) % tabs.length);
+        if (e.key === 'ArrowLeft') select((i - 1 + tabs.length) % tabs.length);
+        if (e.key === 'Home') select(0);
+        if (e.key === 'End') select(tabs.length - 1);
+      });
+    });
+
+    panels.forEach((panel) => {
+      panel.querySelectorAll<HTMLButtonElement>('.stabs__opt').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const side = btn.dataset.side;
+          panel.querySelectorAll<HTMLButtonElement>('.stabs__opt').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          panel.querySelectorAll<HTMLElement>('.stabs__side').forEach((s) => (s.hidden = s.dataset.side !== side));
+        });
+      });
+    });
+  });
+</script>

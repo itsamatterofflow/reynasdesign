@@ -1,0 +1,16 @@
+---
+// The 30-second summary at the top of every case study. Filled from the `tldr` frontmatter.
+// Usage: <Tldr problem="..." did="..." result="..." />
+interface Props {
+  problem: string;
+  did: string;
+  result: string;
+}
+const { problem, did, result } = Astro.props;
+---
+
+<dl class="tldr" aria-label="Summary">
+  <div><dt>Problem</dt><dd>{problem}</dd></div>
+  <div><dt>What I did</dt><dd>{did}</dd></div>
+  <div><dt>Result</dt><dd>{result}</dd></div>
+</dl>

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" font-family="Archivo, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Metric detail wireframe, redrawn</title>
+  <defs>
+    <marker id="g" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6"><circle cx="5" cy="5" r="4" fill="#2e6a4c"/></marker>
+  </defs>
+  <rect width="960" height="600" rx="12" fill="#fffdf8"/>
+  <text x="32" y="44" font-size="13" font-weight="600" letter-spacing="1.5" fill="#2e6a4c">METRIC DETAIL WIREFRAME · WEEKLY VIEW</text>
+
+  <!-- app frame -->
+  <rect x="232" y="72" width="496" height="436" rx="6" fill="#fff" stroke="#1d2620" stroke-width="2"/>
+  <line x1="276" y1="72" x2="276" y2="508" stroke="#1d2620" stroke-width="1.5"/>
+  <line x1="276" y1="112" x2="728" y2="112" stroke="#1d2620" stroke-width="1.5"/>
+  <g fill="#f3f0e8" stroke="#cfc9bc"><rect x="244" y="96" width="20" height="16" rx="3"/><rect x="244" y="124" width="20" height="16" rx="3"/></g>
+
+  <!-- high level info -->
+  <rect x="290" y="84" width="64" height="18" rx="9" fill="#f3f0e8" stroke="#cfc9bc"/>
+  <text x="322" y="97" font-size="11" fill="#56605a" text-anchor="middle">Category</text>
+  <text x="364" y="99" font-size="15" font-weight="700" fill="#1d2620">Metric name</text>
+
+  <!-- summary and trend -->
+  <rect x="288" y="124" width="268" height="176" rx="4" fill="#fff" stroke="#1d2620" stroke-width="1.5"/>
+  <text x="300" y="146" font-size="12" font-weight="700" fill="#1d2620">Last 7 days</text>
+  <rect x="300" y="156" width="72" height="18" rx="3" fill="#cfc9bc"/>
+  <line x1="300" y1="288" x2="544" y2="288" stroke="#cfc9bc" stroke-width="1.5"/>
+  <g fill="#1d2620">
+    <rect x="304" y="252" width="16" height="36"/><rect x="326" y="240" width="16" height="48"/><rect x="348" y="246" width="16" height="42"/><rect x="370" y="228" width="16" height="60"/>
+    <rect x="392" y="234" width="16" height="54"/><rect x="414" y="214" width="16" height="74"/><rect x="436" y="220" width="16" height="68"/><rect x="458" y="204" width="16" height="84"/>
+    <rect x="480" y="196" width="16" height="92"/><rect x="502" y="206" width="16" height="82"/><rect x="524" y="188" width="16" height="100"/>
+  </g>
+
+  <!-- breakdown -->
+  <rect x="288" y="312" width="268" height="88" rx="4" fill="#fff" stroke="#1d2620" stroke-width="1.5"/>
+  <text x="300" y="332" font-size="12" font-weight="700" fill="#1d2620">Breakdown</text>
+  <g stroke="#cfc9bc"><line x1="300" y1="350" x2="544" y2="350"/><line x1="300" y1="370" x2="544" y2="370"/></g>
+  <g fill="#cfc9bc"><rect x="300" y="356" width="70" height="8" rx="2"/><rect x="496" y="356" width="48" height="8" rx="2"/><rect x="300" y="378" width="56" height="8" rx="2"/><rect x="496" y="378" width="48" height="8" rx="2"/></g>
+
+  <!-- comments -->
+  <rect x="288" y="412" width="268" height="84" rx="4" fill="#fff" stroke="#1d2620" stroke-width="1.5"/>
+  <text x="300" y="432" font-size="12" font-weight="700" fill="#1d2620">Comments</text>
+  <g fill="#cfc9bc"><circle cx="308" cy="452" r="7"/><rect x="322" y="448" width="120" height="8" rx="2"/></g>
+  <rect x="300" y="466" width="244" height="22" rx="4" fill="#f3f0e8" stroke="#cfc9bc"/>
+  <text x="310" y="481" font-size="11" fill="#56605a">Add a comment</text>
+
+  <!-- metric details -->
+  <rect x="568" y="124" width="148" height="100" rx="4" fill="#fff" stroke="#1d2620" stroke-width="1.5"/>
+  <text x="580" y="146" font-size="12" font-weight="700" fill="#1d2620">Metric details</text>
+  <g fill="#cfc9bc"><rect x="580" y="160" width="120" height="8" rx="2"/><rect x="580" y="176" width="100" height="8" rx="2"/><rect x="580" y="192" width="84" height="8" rx="2"/><rect x="580" y="208" width="64" height="8" rx="2"/></g>
+
+  <!-- options -->
+  <rect x="568" y="236" width="148" height="88" rx="4" fill="#fff" stroke="#1d2620" stroke-width="1.5"/>
+  <text x="580" y="258" font-size="12" font-weight="700" fill="#1d2620">Options</text>
+  <g fill="#cfc9bc"><rect x="580" y="272" width="76" height="8" rx="2"/><rect x="580" y="298" width="64" height="8" rx="2"/></g>
+  <g fill="#1d2620"><rect x="676" y="268" width="28" height="16" rx="8"/></g><circle cx="696" cy="276" r="5" fill="#fffdf8"/>
+  <rect x="676" y="294" width="28" height="16" rx="8" fill="#fff" stroke="#56605a"/><circle cx="684" cy="302" r="5" fill="#56605a"/>
+
+  <!-- connected data -->
+  <rect x="568" y="336" width="148" height="76" rx="4" fill="#fff" stroke="#1d2620" stroke-width="1.5"/>
+  <text x="580" y="358" font-size="12" font-weight="700" fill="#1d2620">Connected data</text>
+  <g fill="#cfc9bc"><circle cx="590" cy="378" r="6"/><rect x="602" y="374" width="70" height="8" rx="2"/><circle cx="590" cy="398" r="6"/><rect x="602" y="394" width="56" height="8" rx="2"/></g>
+
+  <!-- recommended data -->
+  <rect x="568" y="424" width="148" height="72" rx="4" fill="#fff" stroke="#56605a" stroke-dasharray="4 3"/>
+  <text x="580" y="446" font-size="12" font-weight="700" fill="#1d2620">Recommended data</text>
+  <g fill="#cfc9bc"><circle cx="590" cy="468" r="6"/><rect x="602" y="464" width="76" height="8" rx="2"/></g>
+
+  <!-- annotations -->
+  <g stroke="#2e6a4c" stroke-width="1.5" fill="none" marker-end="url(#g)">
+    <path d="M196 94H286"/>
+    <path d="M196 200H284"/>
+    <path d="M196 356H284"/>
+    <path d="M196 454H284"/>
+    <path d="M760 168H720"/>
+    <path d="M760 280H720"/>
+    <path d="M760 374H720"/>
+    <path d="M760 460H720"/>
+  </g>
+  <g font-size="14" fill="#1d2620">
+    <text x="32" y="90" font-weight="700">High level info</text>
+    <text x="32" y="110" fill="#56605a">Category and name</text>
+    <text x="32" y="196" font-weight="700">Summary of data</text>
+    <text x="32" y="216" fill="#56605a">Total for the last week</text>
+    <text x="32" y="236" fill="#56605a">Trend over the weeks</text>
+    <text x="32" y="352" font-weight="700">Breakdown</text>
+    <text x="32" y="372" fill="#56605a">Groupings in the chart</text>
+    <text x="32" y="450" font-weight="700">Comments</text>
+    <text x="32" y="470" fill="#56605a">Add, react and report</text>
+    <text x="32" y="490" fill="#56605a">Editors can remove</text>
+    <text x="768" y="164" font-weight="700">Metric details</text>
+    <text x="768" y="184" fill="#56605a">Description, category</text>
+    <text x="768" y="204" fill="#56605a">and owner</text>
+    <text x="768" y="276" font-weight="700">Options</text>
+    <text x="768" y="296" fill="#56605a">Show in focus</text>
+    <text x="768" y="316" fill="#56605a">Show in weekly email</text>
+    <text x="768" y="370" font-weight="700">Connected data</text>
+    <text x="768" y="390" fill="#56605a">Editors add events</text>
+    <text x="768" y="410" fill="#56605a">and connectors</text>
+    <text x="768" y="456" font-weight="700">Recommended data</text>
+    <text x="768" y="476" fill="#56605a">Events that would make</text>
+    <text x="768" y="496" fill="#56605a">it more accurate</text>
+    <text x="480" y="552" text-anchor="middle" fill="#56605a">Viewers can see the metric. Editors can change it and its comments.</text>
+  </g>
+</svg>

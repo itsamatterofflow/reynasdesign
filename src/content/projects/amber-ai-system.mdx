@@ -1,19 +1,27 @@
 ---
 title: Amber design system
 headline: Apple's design language, warmed up, so a small team could ship fast without drifting.
-brand: cleft-ai
+brand: amber-ai
 type: Design System
 order: 2
 summary: Light and dark tokens named like Apple's, 12 components with every state, and an accessibility fix the Figma file needed.
+tldr:
+  problem: "Amber had to feel at home on a Mac and an iPhone, and a small team needed one source of truth so screens didn't drift apart."
+  did: "I named tokens the way Apple does, warmed them with the brand, built 12 components with every state and coded them in React."
+  result: "The system became the base for every Amber screen on Mac, iPhone and the web."
 role: Lead product designer
 tools: [Figma, React, Claude Code]
-cover: /brands/cleft-ai/design-system/cover.jpg
+cover: /brands/amber-ai/design-system/cover.jpg
 coverLabel: Amber design system page with the Ask bar and paragraph menu
+demo: https://itsamatterofflow.github.io/amber-prototype/design-system.html
+demoTips: [Pick a component on the left, Change its props below, Switch to Docs, Try the dark theme]
 process: [Audit, Define, Design, Build, Adopt]
-builtOn: [cleft-ai-brand]
+builtOn: [amber-ai-brand]
 links:
-  - label: Browse the design system
-    href: https://claude.ai/artifact/8nZJnRRFXpTazvxpbeGsyz
+  - label: Learn more
+    href: '#study'
+  - label: Open full screen
+    href: https://itsamatterofflow.github.io/amber-prototype/design-system.html
 ---
 
 ## The goal
@@ -30,22 +38,6 @@ Amber had to feel at home on a Mac and an iPhone. Writers shouldn't have to lear
 
 I named tokens the way Apple does (primary, secondary, tertiary) and used SF type, then tinted everything with the brand's parchment and amber. A developer who knows Apple's system already knows where things go.
 
-## What the audit found
-
-I went through the Figma file before adding anything new.
-
-<Table caption="What I found in the Figma file and what I changed">
-
-| Area | What I found | What I did |
-| --- | --- | --- |
-| Small text | Secondary text was 3.8:1, used for small labels. That fails WCAG AA. | Added an AA-safe secondary color for anything under 18px. |
-| Token names | Variables were named by role, like Apple's. | Kept the names, so Figma and code match. |
-| Delete alerts | The button said OK. | Changed it to Delete, so the button names the action. |
-
-</Table>
-
-{/* Add any other audit findings here. */}
-
 ## Three principles
 
 <Grid cols={3}>
@@ -53,6 +45,18 @@ I went through the Figma file before adding anything new.
   <Card title="AI waits to be asked" text="One bar, one menu, three verbs." />
   <Card title="Native first, warm second" text="Apple patterns, Amber palette." />
 </Grid>
+
+## Methodology
+
+Before designing anything, I picked a method. I used Atomic Design by Brad Frost: small pieces combine into larger ones, which combine into full screens. That way a new feature starts from parts that are already built and tested.
+
+<AtomicLevels caption="Atomic Design, a method by Brad Frost, applied to Amber." levels={[
+  { name: 'Atoms', examples: 'Button, template chip, text field, tab item' },
+  { name: 'Molecules', examples: 'Alert, section thumbnail, stats, options menu' },
+  { name: 'Organisms', examples: 'Ask Amber bar, recording bar, notes panel, bottom sheet' },
+  { name: 'Templates', examples: 'Writing space layout' },
+  { name: 'Pages', examples: 'Amber prototype screens' },
+]} />
 
 ## Color tokens
 
@@ -65,18 +69,6 @@ Every color has a role name, and light and dark share the same names. Swapping t
   { name: 'text/primary', hex: '#443F2D', use: 'Main text' },
   { name: 'text/secondary-aa', hex: '#665E46', use: 'Small secondary text' },
 ]} />
-
-## The contrast fix
-
-The original secondary text color stays for icons and large text. Anything under 18px now uses the AA-safe one. The coded prototype passes axe in both themes.
-
-<BeforeAfter
-  ratio="16/9"
-  before={{ src: '/brands/cleft-ai/design-system/contrast-before.jpg', label: 'Small label in the original secondary color, 3.8:1 (add later)', caption: 'Small labels failed AA at 3.8:1.' }}
-  after={{ src: '/brands/cleft-ai/design-system/contrast-after.jpg', label: 'Same label in the AA-safe secondary color (add later)', caption: 'The AA-safe color for small text.' }}
-/>
-
-<Screen src="/brands/cleft-ai/design-system/color.jpg" label="Color page with contrast badges for each token" caption="Every swatch shows its contrast, worked out live." frame="browser" />
 
 ## Type scale
 
@@ -95,14 +87,6 @@ Apple's text styles for the interface, and New York for the manuscript.
 ## Components
 
 Twelve components, each with docs, do and don't pairs and accessibility notes.
-
-<Grid cols={3}>
-  <Card title="AI" items={['Ask Amber bar', 'Recording bar', 'Options menu']} />
-  <Card title="Writing space" items={['Section thumbnail', 'Notes panel', 'Stats', 'Tab item']} />
-  <Card title="Controls" items={['Button', 'Template chip', 'Text field', 'Alert', 'Bottom sheet']} />
-</Grid>
-
-<Screen src="/brands/cleft-ai/design-system/ask-docs.jpg" label="Docs page for the Ask Amber bar with variants and states" caption="Storybook-style docs with live props." frame="browser" />
 
 ## Built in code
 

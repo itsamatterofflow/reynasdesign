@@ -1,26 +1,33 @@
 ---
 title: Amber for Mac, iPhone and web
 headline: AI that waits to be asked, inside a calm app built for long fiction.
-brand: cleft-ai
+brand: amber-ai
+featured: 1
 type: Product
 order: 3
 summary: I prioritized the feature list, mapped the flows and designed Amber for Mac and iPhone, then built a working web version in React.
+tldr:
+  problem: "Writers wanted help when they were stuck, not an AI that kept interrupting. The team had a model and a long feature list."
+  did: "I cut the list to an MVP, put AI in the page behind one handle, designed Amber for Mac and iPhone, then built it in React."
+  result: "Seven requirements, designed for Mac and iPhone and working on the web. Every screen uses only design system tokens."
 role: Lead product designer
 tools: [Figma, React, Claude Code]
-cover: /brands/cleft-ai/product/cover.jpg
+cover: /brands/amber-ai/product/cover.jpg
 coverLabel: Amber web app with Amber drafting the next paragraph
+demo: https://itsamatterofflow.github.io/amber-prototype/
+demoTips: [Click ¶ on a paragraph, Cmd K to ask, Chapters on the left, Notes on the right]
 process: [Empathize, Define, Ideate, Prototype, Test]
-builtOn: [cleft-ai-system]
+builtOn: [amber-ai-system]
 links:
-  - label: Try the prototype
-    href: https://itsamatterofflow.github.io/amber-prototype/
+  - label: Learn more
+    href: '#study'
   - label: Design system
-    href: https://claude.ai/artifact/8nZJnRRFXpTazvxpbeGsyz
+    href: https://itsamatterofflow.github.io/amber-prototype/design-system.html
 ---
 
 ## The goal
 
-Writers wanted help when they were stuck, not an AI that kept interrupting. Cleft AI had the model and a long feature list. My job was to decide what the MVP needed and how AI should show up in it.
+Writers wanted help when they were stuck, not an AI that kept interrupting. The team had the model and a long feature list. My job was to decide what the MVP needed and how AI should show up in it.
 
 <Grid cols={3}>
   <Card title="Pick the MVP" text="Cut a long feature list down to what writers need first." />
@@ -34,7 +41,7 @@ I surveyed writers about how they draft and where AI tools get in the way.
 
 {/* Add the number of writers surveyed, and a real quote with <Quote who="...">, if you have them. */}
 
-<Screen src="/brands/cleft-ai/product/survey.jpg" label="Survey answers grouped by theme (add later)" caption="What writers said, grouped by theme." frame="none" ratio="16/9" />
+<Screen src="/brands/amber-ai/product/survey.jpg" label="Survey answers grouped by theme (add later)" caption="What writers said, grouped by theme." frame="none" ratio="16/9" />
 
 ## What I found
 
@@ -151,42 +158,34 @@ The first ideas put AI in a side chat, so writers copied text in and pasted answ
 I sketched both ideas before picking one.
 
 <Grid cols={2}>
-  <Screen src="/brands/cleft-ai/product/wireframes/side-chat.jpg" label="Wireframe: AI in a side chat next to the manuscript (add later)" caption="Side chat: AI lives in its own panel." />
-  <Screen src="/brands/cleft-ai/product/wireframes/paragraph-handle.jpg" label="Wireframe: a ¶ handle with a menu on each paragraph (add later)" caption="Paragraph handle: AI lives in the page." />
+  <Screen src="/brands/amber-ai/product/wireframes/side-chat.jpg" label="Wireframe: AI in a side chat next to the manuscript (add later)" caption="Side chat: AI lives in its own panel." />
+  <Screen src="/brands/amber-ai/product/wireframes/paragraph-handle.jpg" label="Wireframe: a ¶ handle with a menu on each paragraph (add later)" caption="Paragraph handle: AI lives in the page." />
 </Grid>
 
 The handle won. One entry point, and the same three verbs everywhere.
 
 <BeforeAfter
-  before={{ src: '/brands/cleft-ai/product/side-chat.jpg', label: 'Early concept with AI in a side chat panel (add later)', caption: 'AI in a side chat.' }}
-  after={{ src: '/brands/cleft-ai/product/paragraph-menu.jpg', label: 'Paragraph menu with Ask a Question, Edit and Author, Write with Voice', caption: 'One handle, three verbs.' }}
+  before={{ src: '/brands/amber-ai/product/side-chat.jpg', label: 'Early concept with AI in a side chat panel (add later)', caption: 'AI in a side chat.' }}
+  after={{ src: '/brands/amber-ai/product/paragraph-menu.jpg', label: 'Paragraph menu with Ask a Question, Edit and Author, Write with Voice', caption: 'One handle, three verbs.' }}
 />
 
-<Screen src="/brands/cleft-ai/product/generate.jpg" label="Amber drafts the next paragraph from a command" caption="Edit and Author: Amber writes what comes next." frame="browser" />
+<Screen src="/brands/amber-ai/product/generate.jpg" label="Amber drafts the next paragraph from a command" caption="Edit and Author: Amber writes what comes next." frame="browser" />
 
 ### Desktop
 
 Chapters on the left drawn as pages. The manuscript in a serif in the middle. Notes and sources on the right, so the story bible stays in view. A blank workspace asks one question and lets you skip it.
 
-<Screen src="/brands/cleft-ai/product/setup.jpg" label="Blank workspace asking what you're working on, with template chips" caption="Starting from a blank page." frame="browser" />
+<Screen src="/brands/amber-ai/product/setup.jpg" label="Blank workspace asking what you're working on, with template chips" caption="Starting from a blank page." frame="browser" />
 <Grid cols={2}>
-  <Screen src="/brands/cleft-ai/product/ask-answer.jpg" label="Ask Amber bar listing restaurants with Copy Text buttons" caption="Ask a Question, on Cmd K." frame="browser" />
-  <Screen src="/brands/cleft-ai/product/notes.jpg" label="Pinned and section notes beside the manuscript" caption="Notes beside the story." frame="browser" />
+  <Screen src="/brands/amber-ai/product/ask-answer.jpg" label="Ask Amber bar listing restaurants with Copy Text buttons" caption="Ask a Question, on Cmd K." frame="browser" />
+  <Screen src="/brands/amber-ai/product/notes.jpg" label="Pinned and section notes beside the manuscript" caption="Notes beside the story." frame="browser" />
 </Grid>
 
 ### iPhone
 
 The same three verbs sit above the keyboard. Menus become bottom sheets your thumb can reach, in the same order as desktop.
 
-<Screen src="/brands/cleft-ai/product/mobile-trio.jpg" label="Three iPhone screens: home, Ask bar above the keyboard, text formatting sheet" caption="Amber on iPhone." frame="none" />
-
-## A prototype you can use
-
-I built the desktop flows as a React web app so people could try them, not just look. You can replace words across a chapter and undo it, ask questions, generate a paragraph, dictate, and manage chapters, notes and sources. The AI is faked, but every flow works.
-
-[Try the prototype](https://itsamatterofflow.github.io/amber-prototype/)
-
-<Screen src="/brands/cleft-ai/product/voice.jpg" label="Write with Voice recording bar with a live transcript" caption="Write with Voice." frame="browser" />
+<Screen src="/brands/amber-ai/product/mobile-trio.jpg" label="Three iPhone screens: home, Ask bar above the keyboard, text formatting sheet" caption="Amber on iPhone." frame="none" />
 
 ## Testing
 
@@ -194,7 +193,7 @@ I built the desktop flows as a React web app so people could try them, not just 
 
 One change came straight from testing: delete alerts in Figma said OK, and people paused on it. In the prototype they say Delete, so the button names the action.
 
-<Screen src="/brands/cleft-ai/product/testing.jpg" label="Test notes grouped by task (add later)" caption="What people did in each task." frame="none" ratio="16/9" />
+<Screen src="/brands/amber-ai/product/testing.jpg" label="Test notes grouped by task (add later)" caption="What people did in each task." frame="none" ratio="16/9" />
 
 ## Results
 

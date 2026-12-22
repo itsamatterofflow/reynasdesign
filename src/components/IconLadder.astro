@@ -1,0 +1,27 @@
+---
+// An app icon at real sizes, on a light and a dark row, to check it still reads when small.
+// Usage in MDX:
+// <IconLadder src="/brands/amber-ai/branding/app-icon.png" label="Amber app icon" sizes={[16, 32, 64, 128, 256]} />
+import { url } from '../lib/url';
+interface Props {
+  src: string;
+  label: string;
+  sizes?: number[]; // px, drawn at true size
+  dark?: string; // background of the dark row
+  caption?: string;
+}
+const { src, label, sizes = [16, 32, 64, 128, 256], dark = '#1D1B15', caption } = Astro.props;
+---
+<figure class="iconladder">
+  {['light', 'dark'].map((mode) => (
+    <div class:list={['iconladder__row', `iconladder__row--${mode}`]} style={mode === 'dark' ? `background:${dark}` : undefined}>
+      {sizes.map((s) => (
+        <div class="iconladder__step">
+          <img src={url(src)} alt={`${label} at ${s}px on ${mode}`} width={s} height={s} loading="lazy" />
+          <span>{s}</span>
+        </div>
+      ))}
+    </div>
+  ))}
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

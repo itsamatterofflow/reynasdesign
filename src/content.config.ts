@@ -29,7 +29,10 @@ const projects = defineCollection({
     type: z.enum(['Branding', 'Marketing', 'Design System', 'Product', 'Development']),
     order: z.number(), // position in the brand's journey
     status: z.enum(['published', 'planned']).default('published'),
+    hidden: z.boolean().default(false), // true keeps the file but leaves this project off the site
     summary: z.string(),
+    // three-line summary at the top of the page: the problem, what I did, the result
+    tldr: z.object({ problem: z.string(), did: z.string(), result: z.string() }).optional(),
     role: z.string().optional(),
     timeline: z.string().optional(),
     team: z.string().optional(),
@@ -37,10 +40,13 @@ const projects = defineCollection({
     cover: z.string().optional(),
     coverLabel: z.string().optional(),
     coverFrame: z.enum(['browser', 'phone', 'none']).optional(), // 'none' for a banner that isn't a screen
+    demo: z.string().optional(), // live prototype URL: shown in place of the cover on desktop
+    demoTips: z.array(z.string()).default([]), // short things to try, shown above the demo
     process: z.array(z.string()).default([]),
     metrics: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
     links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
     builtOn: z.array(z.string()).default([]), // other project ids this one depends on
+    featured: z.number().optional(), // position in the home page "Start here" row (1 to 3)
   }),
 });
 

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" font-family="Archivo, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Summary page wireframe, redrawn</title>
+  <defs>
+    <marker id="g" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6"><circle cx="5" cy="5" r="4" fill="#2e6a4c"/></marker>
+  </defs>
+  <rect width="960" height="600" rx="12" fill="#fffdf8"/>
+  <text x="32" y="44" font-size="13" font-weight="600" letter-spacing="1.5" fill="#2e6a4c">SUMMARY WIREFRAME · WEEKLY VIEW</text>
+
+  <!-- app frame -->
+  <rect x="232" y="72" width="496" height="436" rx="6" fill="#fff" stroke="#1d2620" stroke-width="2"/>
+  <line x1="276" y1="72" x2="276" y2="508" stroke="#1d2620" stroke-width="1.5"/>
+  <line x1="276" y1="112" x2="728" y2="112" stroke="#1d2620" stroke-width="1.5"/>
+
+  <!-- navigation -->
+  <g fill="#f3f0e8" stroke="#cfc9bc"><rect x="244" y="96" width="20" height="16" rx="3"/><rect x="244" y="124" width="20" height="16" rx="3"/></g>
+
+  <!-- page header -->
+  <text x="290" y="98" font-size="15" font-weight="700" fill="#1d2620">Summary</text>
+  <circle cx="708" cy="92" r="10" fill="#f3f0e8" stroke="#1d2620" stroke-width="1.5"/>
+
+  <!-- focused metrics -->
+  <rect x="288" y="124" width="268" height="256" rx="4" fill="#fff" stroke="#1d2620" stroke-width="1.5"/>
+  <text x="300" y="146" font-size="12" font-weight="700" fill="#1d2620">Focused metrics</text>
+  <rect x="300" y="156" width="92" height="20" rx="10" fill="#f3f0e8" stroke="#cfc9bc"/>
+  <text x="346" y="170" font-size="11" fill="#56605a" text-anchor="middle">Current focus</text>
+  <rect x="300" y="190" width="72" height="18" rx="3" fill="#cfc9bc"/>
+  <line x1="300" y1="364" x2="544" y2="364" stroke="#cfc9bc" stroke-width="1.5"/>
+  <polyline points="300,344 340,330 380,336 420,304 460,312 500,272 544,258" fill="none" stroke="#1d2620" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- other metrics -->
+  <g fill="#f3f0e8" stroke="#cfc9bc">
+    <rect x="288" y="392" width="82" height="100" rx="4"/>
+    <rect x="381" y="392" width="82" height="100" rx="4"/>
+  </g>
+  <rect x="474" y="392" width="82" height="100" rx="4" fill="#fff" stroke="#56605a" stroke-dasharray="4 3"/>
+  <g fill="#cfc9bc"><rect x="298" y="404" width="40" height="8" rx="2"/><rect x="391" y="404" width="40" height="8" rx="2"/></g>
+  <g fill="none" stroke="#56605a" stroke-width="1.5"><polyline points="298,474 314,466 330,470 346,456 360,458"/><polyline points="391,470 407,472 423,460 439,464 453,452"/></g>
+  <text x="515" y="446" font-size="12" fill="#56605a" text-anchor="middle">+ New</text>
+
+  <!-- recommended data -->
+  <rect x="568" y="124" width="148" height="120" rx="4" fill="#fff" stroke="#1d2620" stroke-width="1.5"/>
+  <text x="580" y="146" font-size="12" font-weight="700" fill="#1d2620">Recommended data</text>
+  <g fill="#f3f0e8" stroke="#cfc9bc"><rect x="580" y="160" width="124" height="28" rx="4"/><rect x="580" y="198" width="124" height="28" rx="4"/></g>
+  <g fill="#cfc9bc"><circle cx="594" cy="174" r="6"/><circle cx="594" cy="212" r="6"/><rect x="606" y="170" width="60" height="8" rx="2"/><rect x="606" y="208" width="52" height="8" rx="2"/></g>
+
+  <!-- activity -->
+  <rect x="568" y="256" width="148" height="188" rx="4" fill="#fff" stroke="#1d2620" stroke-width="1.5"/>
+  <text x="580" y="278" font-size="12" font-weight="700" fill="#1d2620">Activity</text>
+  <g fill="#cfc9bc">
+    <circle cx="588" cy="302" r="7"/><rect x="602" y="298" width="96" height="8" rx="2"/>
+    <circle cx="588" cy="336" r="7"/><rect x="602" y="332" width="80" height="8" rx="2"/>
+    <circle cx="588" cy="370" r="7"/><rect x="602" y="366" width="90" height="8" rx="2"/>
+    <circle cx="588" cy="404" r="7"/><rect x="602" y="400" width="70" height="8" rx="2"/>
+  </g>
+
+  <!-- invite team members -->
+  <rect x="568" y="458" width="148" height="30" rx="4" fill="#1d2620"/>
+  <text x="642" y="477" font-size="12" font-weight="600" fill="#fffdf8" text-anchor="middle">Invite team members</text>
+
+  <!-- annotations -->
+  <g stroke="#2e6a4c" stroke-width="1.5" fill="none" marker-end="url(#g)">
+    <path d="M196 104H240"/>
+    <path d="M196 214H284"/>
+    <path d="M196 444H284"/>
+    <path d="M760 92H722"/>
+    <path d="M760 180H720"/>
+    <path d="M760 324H720"/>
+    <path d="M760 474H720"/>
+  </g>
+  <g font-size="14" fill="#1d2620">
+    <text x="32" y="100" font-weight="700">Navigation</text>
+    <text x="32" y="120" fill="#56605a">Summary and metrics</text>
+    <text x="32" y="210" font-weight="700">Focused metrics</text>
+    <text x="32" y="230" fill="#56605a">Current focus</text>
+    <text x="32" y="250" fill="#56605a">Edit the focus</text>
+    <text x="32" y="270" fill="#56605a">Open metric details</text>
+    <text x="32" y="440" font-weight="700">Other metrics</text>
+    <text x="32" y="460" fill="#56605a">Metrics not in focus</text>
+    <text x="32" y="480" fill="#56605a">Add a new metric</text>
+    <text x="768" y="88" font-weight="700">Page header</text>
+    <text x="768" y="108" fill="#56605a">Page name and profile</text>
+    <text x="768" y="176" font-weight="700">Recommended data</text>
+    <text x="768" y="196" fill="#56605a">Connectors that would</text>
+    <text x="768" y="216" fill="#56605a">help your focus</text>
+    <text x="768" y="320" font-weight="700">Activity</text>
+    <text x="768" y="340" fill="#56605a">Project and user activity</text>
+    <text x="768" y="470" font-weight="700">Invite team members</text>
+    <text x="768" y="490" fill="#56605a">Sticky action</text>
+  </g>
+</svg>
