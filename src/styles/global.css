@@ -2661,7 +2661,7 @@ figcaption {
   .color-scale__ruler li:not(.is-mid) span {
     display: none;
   }
-  .color-scale__cell.is-ok::after {
+  .color-scale__cell.is-ok:not(.is-text)::after {
     width: 4px;
     height: 4px;
   }
