@@ -1,0 +1,35 @@
+---
+// The Slink logo, and the squiggle from it under a link. Needs the Poppins and Mulish fonts.
+---
+
+<div class="tiles">
+  <div class="logo"><span role="img" aria-label="The Slink logo: a tilde, the word Slink and a period">~Slink.</span></div>
+  <div class="link"><p>slink.com/<span>shop</span></p></div>
+</div>
+
+<style>
+  .logo {
+    background: #82d6ff;
+    color: #221952;
+    font: 700 clamp(64px, 8.4vw, 124px) / 1 Poppins, sans-serif;
+    letter-spacing: -0.03em;
+  }
+  .link {
+    background: #221952;
+    color: #fff;
+    font: 700 clamp(32px, 4.2vw, 62px) / 1.1 Mulish, sans-serif;
+  }
+  .link span {
+    display: inline-block;
+    vertical-align: top;
+    color: #ffc900;
+  }
+  .link span::after {
+    content: '';
+    display: block;
+    height: 16px;
+    margin-top: 8px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 14'%3E%3Cpath d='M0 7Q10 -5 20 7T40 7' fill='none' stroke='%23FFC900' stroke-width='3'/%3E%3C/svg%3E")
+      0 50% / auto 16px repeat-x;
+  }
+</style>

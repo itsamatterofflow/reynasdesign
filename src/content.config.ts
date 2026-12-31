@@ -1,9 +1,20 @@
-// Two collections: brands (a client, company or product family) and projects (one case study each).
-// To add a case study, add one .mdx file to src/content/projects and its screens to
-// public/brands/<brand>/<project>/. See CLAUDE.md.
+// brands: a client, company or product family.
+// projects: one case study each. The file is the short page, and its `page` fields are the top of both pages.
+// process: the long page of a project. Same file name as the project.
+// pages: the words on pages that aren't a brand or a project, like the landing page.
+// Screens go in public/brands/<brand>/<project>/. See CLAUDE.md.
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+
+const button = z.object({ label: z.string(), href: z.string() });
+// The top of a brand or project page
+const hero = {
+  name: z.string(), // the giant word, e.g. "landing page"
+  line: z.string(), // one sentence under it
+  facts: z.array(z.object({ label: z.string(), value: z.string(), brand: z.boolean().default(false) })), // brand: true adds a link to the brand after the value
+  stats: z.array(z.object({ value: z.string(), label: z.string() })).default([]), // real numbers only
+};
 
 const brands = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/brands' }),
@@ -17,6 +28,15 @@ const brands = defineCollection({
     logo: z.string().optional(), // path under public/, e.g. /brands/slink/logo.svg
     accent: z.string().default('#111111'), // used sparingly on the brand page
     hidden: z.boolean().default(false), // true keeps the files but leaves the brand and its projects off the site
+    cover: z.string().optional(),
+    coverLabel: z.string().optional(),
+    page: z
+      .object({
+        ...hero,
+        buttons: z.array(button),
+        quote: z.object({ text: z.string(), who: z.string(), after: z.string() }).optional(), // a real quote
+      })
+      .optional(),
   }),
 });
 
@@ -46,8 +66,34 @@ const projects = defineCollection({
     metrics: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
     links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
     builtOn: z.array(z.string()).default([]), // other project ids this one depends on
-    featured: z.number().optional(), // position in the home page "Start here" row (1 to 3)
+    fonts: z.string().optional(), // extra Google Fonts for samples in the brand's own type, e.g. "Poppins:wght@700"
+    // The print on the landing page
+    home: z
+      .object({ order: z.number(), name: z.string(), line: z.string(), role: z.string(), image: z.string() })
+      .optional(),
+    // The new design. A project without it still shows in the old look.
+    page: z
+      .object({
+        ...hero,
+        short: z.string(), // the name in lists and in "next in ..."
+        blurb: z.string(), // one sentence on the brand page
+        thumb: z.string().optional(), // picture on the brand page, if it isn't the cover
+        thumbLabel: z.string().optional(),
+        button, // the primary button. The second one links the short and long pages.
+        whole: z.string(), // what the long page adds, under "want the whole story?"
+      })
+      .optional(),
   }),
 });
 
-export const collections = { brands, projects };
+const process = defineCollection({
+  loader: glob({ pattern: '**/*.mdx', base: './src/content/process' }),
+  schema: z.object({}),
+});
+
+const pages = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
+  schema: z.object({ title: z.string(), headline: z.string(), intro: z.string() }),
+});
+
+export const collections = { brands, projects, process, pages };

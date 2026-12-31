@@ -1,141 +1,90 @@
 ---
-title: Landing page redesign
+title: Slink landing page
 headline: Good UX, weak UI. I kept what worked and made the page sell.
 brand: slink
-featured: 3
 type: Marketing
 order: 2
 summary: A new homepage with a clear first step, a simple three-part story and pricing people could read.
-tldr:
-  problem: "Slink had traffic, but people left before they made a link. In testing, they didn't know where to start."
-  did: "I kept the UX that worked and rebuilt the page around one input and one button, then A/B tested that button."
-  result: "In follow-up tests, most people could say what Slink does within a few seconds, and they stayed on the page longer."
-role: Web UI/UX designer
-timeline: 6 weeks
-team: 3 people, including a product manager
-tools: [Figma, FigJam, Jira, Miro, Webflow]
 cover: /brands/slink/landing/hero.jpg
-coverLabel: New Slink landing page hero
-process: [Empathize, Define, Ideate, Prototype, Test]
-metrics:
-  - value: '5'
-    label: people in usability testing
-  - value: '4'
-    label: problems found
-  - value: '3'
-    label: steps to explain the product
-links:
-  - label: View live prototype
-    href: https://itsamatterofflow.github.io/slink-prototype/
+coverLabel: The new Slink landing page
+home:
+  order: 4
+  name: slink
+  line: people left before making a link. now it’s one box and one button.
+  role: Web UI/UX designer. Working prototype.
+  image: /brands/slink/landing/hero.jpg
+page:
+  name: landing page
+  short: landing
+  line: people came. then they left before making a link.
+  blurb: Four things were in the way. Now there’s one box and one button.
+  facts:
+    - { label: role, value: Web UI/UX designer }
+    - { label: PM chose, value: What to build }
+    - { label: i chose, value: How it looks and works }
+    - { label: status, value: Working prototype }
+    - { label: time, value: 6 weeks }
+    - { label: team, value: '3 people, for', brand: true }
+  button: { label: try it live, href: https://itsamatterofflow.github.io/slink-prototype/ }
+  stats:
+    - { value: '5', label: people tested the old site }
+    - { value: '4', label: problems found }
+    - { value: '3', label: steps to explain it }
+  whole: All four problems, the tool comparison and the rest of the page.
 ---
 
-## The goal
+<Section title="people came, then left">
 
-More sign-ups. Slink had traffic, but people left before they made a link.
+The goal was more sign-ups. I asked five people to sign up, make a link and find their numbers. I timed each step and wrote down every pause. Four things got in their way.
 
-## Watching people try
+</Section>
 
-I asked five people with different levels of experience with link tools to sign up, shorten a link, customize it and find their analytics. I timed each task and noted every pause.
+<Band>
+  <Quotes items={[{ text: 'I didn’t know if I had to sign up first or just paste my link.', who: 'Social media manager, testing the old site' }]} />
+</Band>
 
-<Quote who="Social media manager">I didn't know if I had to sign up first or just paste my link.</Quote>
-<Quote who="Content creator">I pasted my link and nothing happened.</Quote>
-<Quote who="Product developer">I didn't see I could customize it until after I made it.</Quote>
+<Section title="better words first">
+  <Decision
+    problem="People didn’t know where to start."
+    other="Lead with a feature and ask for an account first. That was version A."
+    mine="A page that says what you get and lets you start without an account. That’s version B."
+  />
+  <Frames min={420}>
+    <Frame src="/brands/slink/landing/wireframe-a.jpg" label="Wireframe A: Smart links everyone will remember, with a Get started button" caption="A sells a feature." />
+    <Frame src="/brands/slink/landing/wireframe-b.jpg" label="Wireframe B: Turn any link into a word people remember, with a Claim your Slink button" caption="B says what you get." />
+  </Frames>
+</Section>
 
-## What I found
+<Section title="one box, one button">
+  <Decision
+    problem="Sign up or paste a link? The old page asked for both at once."
+    other="Keep both and move the button higher."
+    mine="One box and one button. Below it, three words explain the product: assign, reserve, share."
+  />
+  <Frame width="640px" src="/brands/slink/landing/old-home-top.jpg" label="The old Slink landing page, dark and crowded" caption="Before" />
+  <LiveDemo
+    src="https://itsamatterofflow.github.io/slink-prototype/"
+    title="Slink landing page, live demo"
+    tip="Paste any link and claim a word. It goes all the way through to the dashboard."
+  />
+</Section>
 
-<Grid cols={2}>
-  <Card title="No clear way in" text={"Sign-up and \"paste your link\" competed for attention."} />
-  <Card title="The CTA sat too low" text="Most people never scrolled to it." />
-  <Card title="Customizing was hidden" text="The best feature only showed up after the fact." />
-  <Card title="Analytics had vague labels" text="People couldn't find what they were looking for." />
-</Grid>
+<Section title="the button says it">
+  <Decision
+    problem="The labels on the old site were vague."
+    other="Go with the yellow “get started” button. I tested that one, too."
+    mine="The blue “claim your Slink” button, because it says what you get."
+  />
+  <Frames min={420}>
+    <Frame src="/brands/slink/landing/ab-a.jpg" label="Version A with a yellow Get started button" caption="Yellow: get started" />
+    <Frame src="/brands/slink/landing/ab-b.jpg" label="Version B with a sky blue Claim your Slink button" caption="Blue: claim your Slink" />
+  </Frames>
+</Section>
 
-## Where Slink fits
+<Section title="did it work?">
 
-Bitly and Rebrandly are powerful but heavy. TinyURL is light but tells you almost nothing. The gap was a tool that's fast on day one and still gives you real numbers.
+In follow-up tests, most people could say what Slink does within a few seconds, and they stayed on the page longer.
 
-I rated each tool on the four things people told us mattered most: how fast you get a link, what it tells you, what it costs and how much you can make it yours.
+Next I’d add real customers and a peek at the numbers, so the page shows proof instead of promising it.
 
-<Comparison
-  caption="Competitive analysis: Bitly, Rebrandly, TinyURL and Slink rated on speed, analytics, price and customizing"
-  criteria={["Speed", "Analytics", "Price", "Customizing"]}
-  rows={[
-  { name: "Bitly", scores: [
-    { score: 2, note: "You can paste a link on the home page, but free links show an ad page first." },
-    { score: 3, note: "Detailed click data, its main selling point." },
-    { score: 2, note: "Free plan is tiny. Paid plans start around $10 a month." },
-    { score: 2, note: "Custom back-halves on paid plans." },
-  ] },
-  { name: "Rebrandly", scores: [
-    { score: 1, note: "The home page asks you to make an account first." },
-    { score: 3, note: "Full analytics built for marketing teams." },
-    { score: 2, note: "A small free plan. Paid plans start around $11 a month." },
-    { score: 3, note: "Built around branded domains." },
-  ] },
-  { name: "TinyURL", scores: [
-    { score: 3, note: "Paste and shorten, no account needed." },
-    { score: 1, note: "Analytics are a paid feature." },
-    { score: 3, note: "Basic shortening is free." },
-    { score: 2, note: "Free custom alias on its own domain." },
-  ] },
-  { name: "Slink", us: true, scores: [
-    { score: 3, note: "Link first, account second." },
-    { score: 2, note: "Clicks per Slink and a 30-day chart." },
-    { score: 2, note: "Free for 30 days, then $99 a year per Slink, shown up front." },
-    { score: 3, note: "The word is the product, plus subslinks." },
-  ] },
-]} />
-
-<Grid cols={3}>
-  <Screen src="/brands/slink/landing/competitors/bitly.jpg" label="Bitly home page: Understand what clicks with your audience, with a Shorten a long link form" caption="Bitly: a link form on the home page, analytics up front." />
-  <Screen src="/brands/slink/landing/competitors/rebrandly.jpg" label="Rebrandly home page: Smarter links, better results, with Create Free Account and Start Free Trial buttons" caption="Rebrandly: account first, branded links for teams." />
-  <Screen src="/brands/slink/landing/competitors/tinyurl.jpg" label="TinyURL home page with a Shorten a Link form, a domain menu and an optional alias field" caption="TinyURL: shorten instantly, little to measure." />
-</Grid>
-
-## Wireframes
-
-Testing showed people didn't know where to start, so I wireframed the first screen with the same layout and different words. That kept the focus on the copy: what Slink is, what the button does, and if you need an account first.
-
-<Grid cols={2}>
-  <Screen src="/brands/slink/landing/wireframe-a.jpg" label="Wireframe A: headline Smart links everyone will remember, a Get started button, and a note that a free account is required" caption="Wireframe A: a feature headline and a generic Get started button. It asks for an account first." frame="browser" />
-  <Screen src="/brands/slink/landing/wireframe-b.jpg" label="Wireframe B: headline Turn any link into a word people remember, a Claim your Slink button, and a note that it is free for 30 days with no account needed to start" caption="Wireframe B: says what you get in one line, and the button names the result. No account needed to start." frame="browser" />
-</Grid>
-
-## The redesign
-
-One input and one button at the top: paste your link, **Claim Your Slink**. Below it, the whole product in three words: Reserve, Assign, Share. Then subslinks, a single pricing card, an FAQ and a closing call to action, so the page ends with a next step instead of a footer.
-
-### Desktop
-
-<BeforeAfter
-  before={{ src: "/brands/slink/landing/old-home.jpg", label: "Original Slink landing page: a small link input under the headline, a How section, a Why section with explainer videos, subslinks, a price, and a diagram of what a slink can point to", caption: "The link input came after the headline and three questions, and the page ended on a footer." }}
-  after={{ src: "/brands/slink/landing/home-full.jpg", label: "Full new landing page", caption: "The full page, built from the Slink design system." }}
-  ratio="16/10" scroll />
-
-### Mobile
-
-<Screen src="/brands/slink/landing/home-mobile.jpg" label="New landing page on mobile" caption="Scroll inside the phone to see the whole page." frame="phone" ratio="390/844" scroll />
-
-## A/B testing above the fold
-
-The button is the one thing everyone should see first, so I tested two versions of it. The page stayed the same. Only the button color and text changed.
-
-<Grid cols={2}>
-  <Screen src="/brands/slink/landing/ab-a.jpg" label="Version A of the hero: a yellow Get started button under the link field" caption="Version A: yellow button, Get started." frame="browser" />
-  <Screen src="/brands/slink/landing/ab-b.jpg" label="Version B of the hero: a sky blue Claim your Slink button under the link field" caption="Version B: sky blue button, Claim your Slink." frame="browser" />
-</Grid>
-
-An attention heatmap shows where people looked on each version. Red is the most attention, blue the least. The box marks the link field and button.
-
-<Grid cols={2}>
-  <Screen src="/brands/slink/landing/heatmap-a.jpg" label="Attention heatmap on version A: the hottest spots are the headline and the illustration. The box around the link field and yellow Get started button reads CTA: 4%" caption="Version A heatmap: eyes went to the headline and the illustration. The field and button got 4% of attention, so yellow didn't read as the main action. (recreation)" frame="browser" />
-  <Screen src="/brands/slink/landing/heatmap-b.jpg" label="Attention heatmap on version B: the hottest spot is the sky blue Claim your Slink button. The box around the link field and button reads CTA: 31%" caption="Version B heatmap: the field and Claim your Slink got 31% of attention. People knew what to do first. (recreation)" frame="browser" />
-</Grid>
-
-## Results
-
-In follow-up tests, most people could say what Slink does within a few seconds of landing, and they stayed on the page longer.
-
-## Next
-
-Real product screenshots, customer quotes and a sample analytics view, so the page shows proof instead of just promising it.
+</Section>

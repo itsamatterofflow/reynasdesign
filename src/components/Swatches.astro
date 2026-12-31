@@ -1,0 +1,22 @@
+---
+// A brand's colors. blocks fills the page from edge to edge and shows the hex (put it outside a <Section>).
+interface Props {
+  colors: { name: string; hex: string; use: string; text?: string }[]; // text: the color of words on it, for blocks
+  blocks?: boolean;
+}
+const { colors, blocks = false } = Astro.props;
+---
+
+{blocks ? (
+  <ul class="color-blocks">
+    {colors.map((c) => (
+      <li style={`background: ${c.hex}; color: ${c.text ?? '#fff'}`}>
+        <strong>{c.name}</strong><span>{c.hex}</span><span>{c.use}</span>
+      </li>
+    ))}
+  </ul>
+) : (
+  <ul class="swatches">
+    {colors.map((c) => <li><i style={`background: ${c.hex}`} /><strong>{c.name}</strong><span>{c.use}</span></li>)}
+  </ul>
+)}

@@ -1,0 +1,15 @@
+---
+// Numbered steps in gray boxes side by side, for example before and after.
+interface Props {
+  lists: { title: string; steps: string[] }[];
+}
+---
+
+<div class="steps">
+  {Astro.props.lists.map((l) => (
+    <div>
+      <h3>{l.title}</h3>
+      <ol>{l.steps.map((s) => <li>{s}</li>)}</ol>
+    </div>
+  ))}
+</div>

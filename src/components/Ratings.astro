@@ -1,0 +1,32 @@
+---
+// How products compare, scored out of three. Notes hide on phones. `us` marks my product.
+interface Props {
+  criteria: string[];
+  rows: { name: string; us?: boolean; scores: { score: 1 | 2 | 3; note: string }[] }[];
+  caption?: string;
+  first?: string; // heading of the name column
+}
+const { criteria, rows, caption = 'My ratings, out of three.', first = 'tool' } = Astro.props;
+---
+
+<table class="ratings">
+  <caption>{caption}</caption>
+  <thead>
+    <tr>{[first, ...criteria].map((c) => <th scope="col">{c}</th>)}</tr>
+  </thead>
+  <tbody>
+    {rows.map((r) => (
+      <tr class:list={{ 'is-us': r.us }}>
+        <th scope="row">{r.name}</th>
+        {r.scores.map((s) => (
+          <td>
+            <span class="ratings__score" role="img" aria-label={`${s.score} out of 3`}>
+              {[1, 2, 3].map((n) => <i class:list={{ 'is-on': n <= s.score }} />)}
+            </span>
+            <span class="ratings__note">{s.note}</span>
+          </td>
+        ))}
+      </tr>
+    ))}
+  </tbody>
+</table>

@@ -1,0 +1,13 @@
+---
+// A link that looks like a button. primary is the loud one.
+import { url } from '../lib/url';
+
+interface Props {
+  href: string;
+  label: string;
+  primary?: boolean;
+}
+const { href, label, primary = false } = Astro.props;
+---
+
+<p class="action"><a class:list={['button', primary && 'button--primary']} href={url(href)}>{label}</a></p>

@@ -1,108 +1,70 @@
 ---
-// Home: "Start here" features a few case studies, then each brand opens as an accordion of its case studies.
+// The landing page: a stack of prints, one project on top at a time.
+// Each print comes from the `home` fields of a project.
+import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Screen from '../components/Screen.astro';
-import { getBrands, getProjects, brandHref, projectHref } from '../lib/content';
+import { getProjects, projectHref } from '../lib/content';
 import { url } from '../lib/url';
 
-const brands = await getBrands();
-const projects = await getProjects();
-const stopsOf = (id: string) => projects.filter((p) => p.data.brand === id).sort((a, b) => a.data.order - b.data.order);
-// "Start here": the projects with a featured number, in that order. Set it in a project's frontmatter.
-const featured = projects.filter((p) => p.data.featured).sort((a, b) => a.data.featured! - b.data.featured!);
-const brandName = (id: string) => brands.find((b) => b.id === id)?.data.name ?? id;
+const page = (await getEntry('pages', 'home'))!.data;
+const prints = (await getProjects()).filter((p) => p.data.home).sort((a, b) => a.data.home!.order - b.data.home!.order);
+const first = prints[0];
 ---
 
-<Base title="Reyna Perez">
-  <div class="t-hero">
-    <div class="t-hero__main">
-      <h1 aria-label="I build SaaS products, design systems, websites, mobile apps and prototypes.">
-        <span aria-hidden="true">I build <span class="t-type t-red" data-type="SaaS products,design systems,websites,mobile apps,prototypes">SaaS products.</span></span>
-      </h1>
-    </div>
+<Base title={page.title} home>
+  <h1>{page.headline}</h1>
+  <p class="landing__intro">{page.intro}</p>
+  <div class="stack">
+    {prints.map((p, i) => (
+      <button
+        type="button"
+        class="print"
+        data-show={i}
+        data-spot={i}
+        data-name={p.data.home!.name}
+        data-line={p.data.home!.line}
+        data-role={p.data.home!.role}
+        data-href={url(projectHref(p))}
+        aria-label={`show ${p.data.home!.name}`}
+      >
+        <img src={url(p.data.home!.image)} alt="" />
+      </button>
+    ))}
   </div>
-
-  <ul class="proof" aria-label="Highlights">
-    <li><strong>8+ years</strong> in UI/UX and Product Design</li>
-    <li>Product Designer · Design Systems · Front-end Development · AI Design</li>
-  </ul>
-
-  {featured.length > 0 && (
-    <section class="start" aria-labelledby="start-title">
-      <h2 id="start-title" class="t-label"><span class="t-red">Start here</span></h2>
-      <ul class="start__list">
-        {featured.map((p) => (
-          <li>
-            <a class="start__card" href={url(projectHref(p))}>
-              <Screen src={p.data.cover} label={p.data.coverLabel ?? `${p.data.title} preview`} ratio="16/10" crop frame="none" />
-              <span class="stop__type">{brandName(p.data.brand)} · {p.data.type}</span>
-              <span class="start__title">{p.data.title}</span>
-              <span class="stop__note">{p.data.headline}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )}
-
-  <section class="more" aria-labelledby="more-title">
-    <h2 id="more-title" class="t-label">More case studies</h2>
-    <div class="brand-groups">
-      {brands.map((b) => {
-        const stops = stopsOf(b.id);
-        return (
-          <details class="brand-group" open>
-            <summary>
-              <span class="brand-group__name">{b.data.name}</span>
-              <span class="brand-group__meta">{b.data.tagline}</span>
-              <span class="brand-group__count">{stops.length} {stops.length === 1 ? 'project' : 'projects'}</span>
-            </summary>
-            <ul class="start__list more__list">
-              {stops.map((p) => {
-                const planned = p.data.status === 'planned';
-                const body = (
-                  <>
-                    <Screen src={p.data.cover} label={p.data.coverLabel ?? `${p.data.title} preview`} ratio="16/10" crop frame="none" />
-                    <span class="stop__type">{planned ? 'Coming soon' : p.data.type}</span>
-                    <span class="start__title">{p.data.title}</span>
-                    <span class="stop__note">{p.data.summary}</span>
-                  </>
-                );
-                return <li>{planned ? <div class="start__card is-planned">{body}</div> : <a class="start__card" href={url(projectHref(p))}>{body}</a>}</li>;
-              })}
-            </ul>
-            <a class="brand-group__link" href={url(brandHref(b.id))}>Follow the {b.data.name} thread →</a>
-          </details>
-        );
-      })}
+  <section class="landing__now" aria-live="polite">
+    <h2 id="now-name">{first.data.home!.name}</h2>
+    <p class="landing__line" id="now-line">{first.data.home!.line}</p>
+    <p class="landing__role" id="now-role">{first.data.home!.role}</p>
+    <div class="landing__buttons">
+      <a class="button button--primary" id="now-link" href={url(projectHref(first))}>read it</a>
+      <button class="button" type="button" id="next-print">next one</button>
     </div>
   </section>
+  <nav class="landing__jump" aria-label="Jump to a project">
+    {prints.map((p, i) => (
+      <button type="button" data-show={i} aria-pressed={i === 0 ? 'true' : 'false'}>{p.data.home!.name}</button>
+    ))}
+  </nav>
 </Base>
 
 <script>
-  // Hero: type each phrase, pause, erase back to what it shares with the next, then type the rest.
-  // Static "SaaS products." with reduced motion or no JS.
-  const typer = document.querySelector<HTMLElement>('[data-type]');
-  if (typer && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const words = typer.dataset.type!.split(',');
-    let w = 0;
-    let n = words[0].length;
-    let erasing = true;
-    const shared = (a: string, b: string) => { let i = 0; while (i < a.length && a[i] === b[i]) i++; return i; };
-    let stop = shared(words[0], words[1 % words.length]);
-    const tick = () => {
-      const word = words[w];
-      n += erasing ? -1 : 1;
-      typer.textContent = word.slice(0, n) + (n === word.length ? '.' : '');
-      let wait = erasing ? 45 : 90;
-      if (!erasing && n === word.length) { erasing = true; wait = 1800; }
-      else if (erasing && n === stop) {
-        erasing = false; w = (w + 1) % words.length; wait = 300;
-        stop = shared(words[w], words[(w + 1) % words.length]);
-      }
-      setTimeout(tick, wait);
-    };
-    typer.classList.add('is-typing');
-    setTimeout(tick, 1800);
+  const prints = [...document.querySelectorAll<HTMLButtonElement>('.print')];
+  const jumps = [...document.querySelectorAll<HTMLButtonElement>('.landing__jump button')];
+  const put = (id: string, text: string) => (document.getElementById(id)!.textContent = text);
+  let top = 0;
+
+  function show(i: number) {
+    top = i;
+    const { name, line, role, href } = prints[i].dataset;
+    // data-spot says where a print lies, counted from the one on top. The places are in global.css.
+    prints.forEach((p, k) => (p.dataset.spot = String((k - i + prints.length) % prints.length)));
+    jumps.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+    put('now-name', name!);
+    put('now-line', line!);
+    put('now-role', role!);
+    document.getElementById('now-link')!.setAttribute('href', href!);
   }
+
+  [...prints, ...jumps].forEach((b) => b.addEventListener('click', () => show(Number(b.dataset.show))));
+  document.getElementById('next-print')!.addEventListener('click', () => show((top + 1) % prints.length));
 </script>

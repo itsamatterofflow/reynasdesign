@@ -1,19 +1,25 @@
 ---
+// The page shell: head, header, main and footer. `home` is the landing page, which has no footer.
 import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import { url } from '../lib/url';
 
 interface Props {
   title: string;
   description?: string;
+  fonts?: string; // extra Google Fonts families
+  home?: boolean;
+  next?: { cue: string; name: string; href: string; image: string };
 }
-const { title, description = 'Reyna Perez, product designer and design systems builder.' } = Astro.props;
-const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
-const nav = [
-  { href: '/', label: 'Brands' },
-  { href: '/work', label: 'All work' },
-  { href: '/about', label: 'About' },
-];
-const isCurrent = (href: string) => (href === '/' ? path === '/' || path.startsWith('/brands') : path.startsWith(href));
+const {
+  title,
+  description = 'Reyna Perez, product designer and design systems builder.',
+  fonts,
+  home = false,
+  next,
+} = Astro.props;
+const families = ['Archivo:wdth,wght@100..125,400..900', fonts].filter(Boolean).join('&family=');
 ---
 
 <!doctype html>
@@ -26,32 +32,12 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' || path.startsW
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
+    <link href={`https://fonts.googleapis.com/css2?family=${families}&display=swap`} rel="stylesheet" />
   </head>
-  <body>
+  <body class={home ? 'landing' : undefined}>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="site-head">
-      <div class="wrap">
-        <a class="site-head__name" href={url('/')}><span class="site-head__dot" aria-hidden="true"></span>Reyna Perez</a>
-        <nav aria-label="Main">
-          {nav.map((n) => (
-            <a href={url(n.href)} aria-current={isCurrent(n.href) ? 'page' : undefined}>
-              {n.label}
-            </a>
-          ))}
-        </nav>
-      </div>
-    </header>
-    <main id="main" class="wrap">
-      <slot />
-    </main>
-    <footer class="site-foot">
-      <div class="wrap">
-        <span>Reyna Perez · DeLand, FL</span>
-        <span>
-          <a href="https://www.linkedin.com/in/reynasdesign/">LinkedIn</a>{' · '}<a href="https://github.com/itsamatterofflow">GitHub</a>
-        </span>
-      </div>
-    </footer>
+    <SiteHeader />
+    <main id="main" tabindex="-1"><slot /></main>
+    {!home && <SiteFooter next={next} />}
   </body>
 </html>

@@ -1,0 +1,12 @@
+---
+// Short points in columns, each under a black rule. min is the narrowest column.
+interface Props {
+  items: { title: string; text: string }[];
+  min?: number;
+}
+const { items, min = 290 } = Astro.props;
+---
+
+<ul class="points" style={`--min: ${min}px`}>
+  {items.map((i) => <li><h3>{i.title}</h3><p>{i.text}</p></li>)}
+</ul>

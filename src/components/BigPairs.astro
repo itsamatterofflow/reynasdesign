@@ -1,0 +1,10 @@
+---
+// Big lines, each with a short answer beside it. Goes in a <Band>.
+interface Props {
+  items: { title: string; text: string }[];
+}
+---
+
+<ul class="big-pairs">
+  {Astro.props.items.map((i) => <li><strong>{i.title}</strong><span>{i.text}</span></li>)}
+</ul>

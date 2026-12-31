@@ -1,0 +1,13 @@
+---
+import { url } from '../lib/url';
+import { email } from '../lib/site';
+---
+
+<header class="site-head">
+  <a class="site-head__name" href={url('/')}><img src={url('/reyna.jpg')} alt="" width="42" height="42" />reyna perez</a>
+  <nav aria-label="Main">
+    <a class="button button--quiet" href={url('/work/')}>all work</a>
+    <a class="button button--quiet" href={url('/about/')}>about</a>
+    <a class="button" href={`mailto:${email}`}>hire me</a>
+  </nav>
+</header>

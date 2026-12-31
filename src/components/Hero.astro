@@ -1,0 +1,41 @@
+---
+// The top of every brand and project page: a giant name, facts, two buttons, a picture and real numbers.
+import Frame from './Frame.astro';
+import { url } from '../lib/url';
+
+interface Props {
+  name: string;
+  line: string;
+  facts: { label: string; value: string; brand?: boolean }[];
+  stats: { value: string; label: string }[];
+  buttons: { label: string; href: string }[]; // the first one is the loud one
+  image: string;
+  imageLabel: string;
+  brand?: { name: string; href: string }; // for facts that end in a link to the brand
+}
+const { name, line, facts, stats, buttons, image, imageLabel, brand } = Astro.props;
+---
+
+<section class="page-top">
+  <h1 class:list={{ 'is-long': name.length > 12 }}>{name}</h1>
+  <div class="hero__text">
+    <p class="hero__line">{line}</p>
+    <dl class="hero__facts">
+      {facts.map((f) => (
+        <>
+          <dt>{f.label}</dt>
+          <dd>{f.value}{f.brand && brand && <> <a href={url(brand.href)}>{brand.name}</a></>}</dd>
+        </>
+      ))}
+    </dl>
+    <div class="hero__buttons">
+      {buttons.map((b, i) => <a class:list={['button button--small', i === 0 && 'button--primary']} href={url(b.href)}>{b.label}</a>)}
+    </div>
+  </div>
+  <div class="hero__pic"><Frame src={image} label={imageLabel} eager /></div>
+  {stats.length > 0 && (
+    <ul class="stats" aria-label="Key numbers">
+      {stats.map((s) => <li><strong>{s.value}</strong><span>{s.label}</span></li>)}
+    </ul>
+  )}
+</section>

@@ -1,0 +1,10 @@
+---
+// A list with a label on the left and the detail on the right.
+interface Props {
+  items: { title: string; text: string }[];
+}
+---
+
+<ul class="rows">
+  {Astro.props.items.map((i) => <li><strong>{i.title}</strong><span>{i.text}</span></li>)}
+</ul>

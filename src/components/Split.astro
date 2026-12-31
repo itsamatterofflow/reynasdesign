@@ -1,0 +1,17 @@
+---
+// Text beside a picture. Put a <Frame slot="picture"> inside. flip puts the picture on the left.
+interface Props {
+  title: string;
+  flip?: boolean;
+}
+const { title, flip = false } = Astro.props;
+---
+
+<div class="split">
+  {flip && <slot name="picture" />}
+  <div>
+    <h2 class="section__title">{title}</h2>
+    <slot />
+  </div>
+  {!flip && <slot name="picture" />}
+</div>

@@ -1,0 +1,16 @@
+// Loads a built demo and shows one part of it. The demo files are bundles that expect React on window.
+import * as React from 'react';
+
+const demos = {
+  slink: () => Promise.all([import('./slink-demo.js'), import('./slink-demo.css')]).then(() => window.SlinkDemo),
+};
+
+export default function Demo({ name, part }) {
+  const [Part, setPart] = React.useState(null);
+  React.useEffect(() => {
+    window.React = React;
+    demos[name]().then((demo) => setPart(() => demo[part]));
+  }, [name, part]);
+  // The wrapper is always there, because Astro waits for it to scroll into view before it loads the demo.
+  return <div className="built-demo">{Part && <Part />}</div>;
+}

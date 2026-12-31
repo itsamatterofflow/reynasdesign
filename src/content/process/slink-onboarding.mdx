@@ -1,0 +1,77 @@
+---
+---
+
+<Section title="eight screens for one short link">
+
+This is where I started. People pasted a link, hit the sign-up wall and left. I went through it screen by screen to see why.
+
+<Frame ratio="auto" src="/brands/slink/onboarding/old/all-8.jpg" label="The eight screens of the old sign-up, ending with name, password, terms and a robot check" />
+
+<Points min={400} items={[
+  { title: 'Three buttons, no clear next step', text: 'Try for free, add to cart or cancel. A cart, for one free link. This is where most people dropped off.' },
+  { title: 'The link came fourth', text: 'By then you had to remember why you came.' },
+  { title: 'No sense of progress', text: 'Every screen looked the same. “There’s more” didn’t say how much more.' },
+  { title: 'A heavy finish', text: 'Four boxes, terms and a robot check, right when people were ready to quit.' },
+  { title: 'Hard to read', text: 'White words on teal, and small yellow buttons.' },
+]} />
+
+</Section>
+
+<Section title="so the order flipped">
+
+Pick your word and see your link first. Give an email last, once you have something worth keeping.
+
+<Steps lists={[
+  { title: 'before: 8 screens', steps: ['Type a word', 'Press go', 'Free, cart or cancel?', 'Paste your link', 'Check your link', 'Log in or give your email', 'Check your email', 'Name, password, terms, robot check'] },
+  { title: 'after: 4 steps', steps: ['Paste your link', 'Pick your word', 'Give your email', 'Add your name and password'] },
+]} />
+
+</Section>
+
+<Section title="eight rules before any drawing">
+
+Each one fixes something that went wrong in the old version.
+
+<Rules items={[
+  { title: 'start with their link', text: 'No account until they’ve picked a word.' },
+  { title: 'always show progress', text: 'Every old screen looked the same.' },
+  { title: 'no dead ends', text: 'Word taken? Say so, and help them try again.' },
+  { title: 'short words show their price', text: '$999 a year, with a box to tick. Going back is easy.' },
+  { title: 'one question per screen', text: 'And no shopping cart.' },
+  { title: 'say the deal up front', text: 'Free links last 30 days. You hear it before you give your email.' },
+  { title: 'a lighter finish', text: 'Name and password. The rules show before you type.' },
+  { title: 'works for everyone', text: 'Keyboard, screen reader, small phone, back button.' },
+]} />
+
+</Section>
+
+<Section title="wireframes first">
+
+So we’d talk about order and words, not style.
+
+<Frames min={480}>
+  <Frame src="/brands/slink/onboarding/wireframes/word.jpg" label="Wireframe: pick a word, with the pasted link shown above" caption="Pick a word. The link you pasted is already there." />
+  <Frame src="/brands/slink/onboarding/wireframes/premium.jpg" label="Wireframe: the premium pop-up with its price" caption="Short word? The price shows before you pay." />
+  <Frame src="/brands/slink/onboarding/wireframes/email.jpg" label="Wireframe: the email step says free Slinks last 30 days" caption="Give your email. The 30 days are said up front." />
+  <Frame src="/brands/slink/onboarding/wireframes/account.jpg" label="Wireframe: first name, last name and password" caption="Finish. Three boxes, no robot check." />
+</Frames>
+
+</Section>
+
+<Section title="no dead ends">
+
+Here’s the whole thing, from a pasted link to a working one. Watch what happens when a word is taken, and when a short one costs more. You can pause it or jump to any step.
+
+<BuiltDemo name="slink" part="SignUp" height={880} phoneHeight={1237} note="This is only a prototype. It plays by itself, and nothing you see is sent anywhere." />
+
+</Section>
+
+<Band title="a prototype we could test">
+
+I coded it in React, so we could test the real thing instead of a click-through. It works with a keyboard, a screen reader and a small phone, and the back button does what you’d expect.
+
+A script clicks through the whole path every time something changes.
+
+<Button primary href="https://itsamatterofflow.github.io/slink-prototype/" label="try the flow" />
+
+</Band>

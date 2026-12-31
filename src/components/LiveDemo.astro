@@ -1,0 +1,20 @@
+---
+// A prototype running in a frame. It loads when you scroll near it, at a fixed height so the page doesn't jump.
+import { url } from '../lib/url';
+
+interface Props {
+  src: string;
+  title: string;
+  tip?: string; // what to try, above the demo
+  note?: string;
+  height?: number;
+}
+const { src, title, tip, note = 'This is only a prototype. Nothing you type is sent anywhere.', height = 760 } = Astro.props;
+---
+
+<div class="demo">
+  {tip && <p class="demo__tip">{tip}</p>}
+  <div class="frame"><iframe src={url(src)} title={title} loading="lazy" style={`--height: ${height}px`}></iframe></div>
+  <p class="small-print">{note}</p>
+  <a class="demo__link" href={url(src)}>open the demo</a>
+</div>

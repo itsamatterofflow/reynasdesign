@@ -1,0 +1,18 @@
+---
+// A demo built into the page, from src/demos. name is the demo, part is the piece of it to show.
+import Demo from '../demos/Demo.jsx';
+
+interface Props {
+  name: 'slink';
+  part: string;
+  note: string;
+  height: number; // how tall it is, so the page doesn't jump while it loads
+  phoneHeight: number;
+}
+const { name, part, note, height, phoneHeight } = Astro.props;
+---
+
+<div class="demo">
+  <div class="frame" style={`--height: ${height}px; --phone-height: ${phoneHeight}px`}><Demo client:visible={{ rootMargin: '600px' }} name={name} part={part} /></div>
+  <p class="small-print">{note}</p>
+</div>

@@ -1,16 +1,17 @@
 ---
+// The old case study layout. Only projects without the new `page` fields still use it.
 import { render } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import Screen from '../../components/Screen.astro';
-import Metrics from '../../components/Metrics.astro';
-import Tldr from '../../components/Tldr.astro';
-import { mdxComponents } from '../../components/mdx';
+import Base from '../../legacy/LegacyBase.astro';
+import Screen from '../../legacy/Screen.astro';
+import Metrics from '../../legacy/Metrics.astro';
+import Tldr from '../../legacy/Tldr.astro';
+import { mdxComponents } from '../../legacy/mdx';
 import { getBrands, getProjects, getBrandProjects, projectHref, brandHref } from '../../lib/content';
 import { url } from '../../lib/url';
 
 export async function getStaticPaths() {
-  const projects = (await getProjects()).filter((p) => p.data.status === 'published');
-  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+  const projects = (await getProjects()).filter((p) => p.data.status === 'published' && !p.data.page);
+  return projects.map((project) => ({ params: { legacy: project.id }, props: { project } }));
 }
 
 const { project } = Astro.props;

@@ -1,0 +1,187 @@
+---
+---
+
+<Section title="nothing matched">
+
+The old Slink site had good bones and no system. Colors changed from section to section, spacing was cramped, and every button looked a little different.
+
+So before redesigning a single page, we needed one set of decisions to use everywhere.
+
+</Section>
+
+<Section title="two people to win over">
+
+I wrote a persona for each kind of customer, so every choice had someone to answer to. Jordan needs it quick and friendly. Maya needs it safe enough to trust with money.
+
+<Personas people={[
+  {
+    name: 'jordan',
+    role: 'Runs social media for a few local brands',
+    quote: 'I didn’t know if I had to sign up first or just paste my link.',
+    wants: 'Wants a short link that fits in a bio and sounds right out loud.',
+    pays: 'Not at first. Then $99 a year, once a link proves it works.',
+  },
+  {
+    name: 'maya',
+    role: 'Owns a small chocolate shop',
+    quote: 'If that word is mine, I want to know what it costs to keep it.',
+    wants: 'Wants one word for flyers and radio ads, and no surprise fees.',
+    pays: 'Yes. And $999 a year for a short word like slink.com/cafe.',
+  },
+]} />
+
+</Section>
+
+<Section title="link tools look like banks">
+
+I started with the competition. It’s mostly blue and gray, with crowded forms and ads. None of it sticks in your head.
+
+<Frames>
+  <Frame src="/brands/slink/design-system/inspiration/inspo-1.jpg" label="Bitly home page: blue button, flat illustration" caption="Bitly" />
+  <Frame src="/brands/slink/design-system/inspiration/inspo-2.jpg" label="TinyURL home page: a dark teal page with a plain form" caption="TinyURL" />
+  <Frame src="/brands/slink/design-system/inspiration/inspo-3.jpg" label="Tiny.cc home page: a gray page crowded with a form and ads" caption="Tiny.cc" />
+</Frames>
+
+</Section>
+
+<Section title="loud can still sell">
+
+Then I looked the other way. Thick outlines, flat bright color, chunky shapes. Gumroad looks like this, and people still trust it with their money. That’s the balance Jordan and Maya needed.
+
+<Frames min={400}>
+  <Frame ratio="4 / 3" src="/brands/slink/design-system/inspiration/inspo-9.jpg" label="Gumroad: a yellow page with black outlines and a pink panel" caption="Gumroad. My biggest influence." />
+  <Frame ratio="4 / 3" src="/brands/slink/design-system/inspiration/ref-components.jpg" label="A set of buttons, tabs and fields with bold borders and hard shadows" caption="Bold borders and clear states." />
+  <Frame ratio="4 / 3" src="/brands/slink/design-system/inspiration/ref-here.jpg" label="A blue poster with chunky white letters on starburst badges" caption="Starbursts." />
+  <Frame ratio="4 / 3" src="/brands/slink/design-system/inspiration/ref-swatches.jpg" label="A yellow grid of soft and bright color swatches" caption="Loud colors next to soft ones." />
+  <Frame ratio="4 / 3" src="/brands/slink/design-system/inspiration/ref-app.jpg" label="Three phone screens with thick outlines and cartoon food" caption="The same style in a real app." />
+  <Frame ratio="4 / 3" src="/brands/slink/design-system/inspiration/ref-yes.jpg" label="Tall, bouncy hand-drawn letters on blue" caption="Big, bouncy letters." />
+</Frames>
+
+<Points items={[
+  { title: 'What I kept', text: 'Outlines, flat color, starbursts and shapes that tilt a little.' },
+  { title: 'What I changed', text: 'Navy lines instead of black, and round pills instead of hard boxes. Friendlier, not harsh.' },
+  { title: 'What I left out', text: 'A wall of blue, crowded forms and ads.' },
+]} />
+
+<Note>Work shown belongs to its makers: Gumroad, the Neo Brutalism UI Component Library and Sepidy (color swatches). The app and the two posters were found on Pinterest, and I couldn’t find who made them.</Note>
+
+</Section>
+
+<Section title="it started with a squiggle">
+
+People have @. Topics have #. I wanted Slink to have a symbol you could type and say. So ~shop means slink.com/shop.
+
+<SlinkLogo />
+
+<Points items={[
+  { title: 'A word, not a symbol', text: 'Slink sells words, so the name is the thing to remember. It works on day one.' },
+  { title: 'The squiggle stretches', text: 'The one in the logo turns into the wavy line under every link. Like the toy it’s named after.' },
+  { title: 'The period', text: 'It makes the name sound sure of itself. Slink. Done.' },
+]} />
+
+</Section>
+
+<Section title="bright, but every word reads">
+
+Navy and purple carry the words. Sky blue is the only color that means “click me.” Yellow, pink and lavender are for sections and drawings, never for actions.
+
+I checked every pair of text and background. One gray failed, so I darkened it until it passed.
+
+</Section>
+
+<Swatches blocks colors={[
+  { name: 'navy', hex: '#221952', use: 'Words' },
+  { name: 'purple', hex: '#421E8D', use: 'Headings' },
+  { name: 'sky', hex: '#82D6FF', use: 'Buttons only', text: '#221952' },
+  { name: 'yellow', hex: '#FFC900', use: 'Sections', text: '#221952' },
+  { name: 'pink', hex: '#FF73DE', use: 'Sections', text: '#221952' },
+  { name: 'lavender', hex: '#AE62FF', use: 'Highlights', text: '#111111' },
+]} />
+
+<Section title="round letters, round buttons">
+  <TypeRows items={[
+    { font: 'Mulish', use: 'Headlines', sample: 'Use Smarter Links', weight: 700, size: 'clamp(40px, 6.4vw, 92px)' },
+    { font: 'Mulish', use: 'Reading', sample: 'Turn a long URL into something like slink.com/shop.', weight: 400, size: 'clamp(23px, 2.4vw, 34px)' },
+    { font: 'Poppins', use: 'Buttons and labels', sample: 'CLAIM YOUR SLINK', weight: 700, size: 'clamp(20px, 1.8vw, 26px)' },
+  ]} />
+</Section>
+
+<Section title="nobody sits still">
+
+Every person is caught mid-move, so the brand feels busy in a good way.
+
+<Frames>
+  <Frame ratio="4 / 3" whole src="/brands/slink/design-system/graphics/hero.svg" label="Two people with laptops and speech bubbles" caption="Top of the page." />
+  <Frame ratio="4 / 3" whole src="/brands/slink/design-system/graphics/promote.svg" label="Two people, one holding a laptop and one pointing" caption="Get it and share it." />
+  <Frame ratio="4 / 3" whole src="/brands/slink/design-system/graphics/faq-dancers.svg" label="Two people dancing with swirling lines" caption="The questions page, but fun." />
+</Frames>
+
+</Section>
+
+<Section title="a friend who’s good with the internet">
+
+Playful when things go right. Plain when something breaks or costs money. It always says what happened and what to do next.
+
+<Frames>
+  <Frame ratio="4 / 3" src="/brands/slink/design-system/voice/right.jpg" label="Account created message in the Slink voice" caption="When it goes right." />
+  <Frame ratio="4 / 3" src="/brands/slink/design-system/voice/wrong.jpg" label="slink.com/chocolate is taken. Try another keyword." caption="When it doesn’t." />
+  <Frame ratio="4 / 3" src="/brands/slink/design-system/voice/not.jpg" label="A generic error message, marked up with everything wrong with it" caption="What we never say." />
+</Frames>
+
+<Rows items={[
+  { title: 'The main button', text: '“Claim your Slink.” Claim means it’s yours.' },
+  { title: 'Your word is taken', text: '“slink.com/chocolate is taken. Try another keyword.” No “oops,” no blame.' },
+  { title: 'Your word costs more', text: '“Hey, that’s a Premium Slink!” Then the real price, before you pay.' },
+  { title: 'Your link is running out', text: '“Expires in 3 days. Keep it for $99/year.” A reminder, not a threat.' },
+  { title: 'You’re deleting a link', text: '“It stops redirecting right away.” No softening here.' },
+]} />
+
+</Section>
+
+<Section title="a small kit, on purpose">
+
+Only the parts the landing page, sign-up and dashboard needed. A small kit is faster to learn, and every screen looks like it belongs.
+
+<LiveDemo src="https://itsamatterofflow.github.io/slink-prototype/components" title="Slink buttons, fields, checkboxes and pills, live demo" />
+
+<Points items={[
+  { title: 'States come with it', text: 'Buttons have loading and disabled. Fields have hints and errors.' },
+  { title: 'Access is built in', text: 'The pop-up holds keyboard focus and closes with Esc. Messages are read out loud.' },
+  { title: 'The fun parts count, too', text: 'The starburst, the squiggle and the pills live in the same kit as the buttons.' },
+]} />
+
+<Button href="https://itsamatterofflow.github.io/slink-prototype/components" label="see the parts" />
+
+</Section>
+
+<Section title="the site asks before you do">
+
+The landing page follows the questions people ask before they sign up for anything. One section, one answer.
+
+<LiveDemo
+  src="https://itsamatterofflow.github.io/slink-prototype/"
+  title="Slink landing page, live demo"
+  tip="Scroll it from the top. What is it, how does it work, why should I care, and what does it cost?"
+/>
+
+</Section>
+
+<Section title="it works on ads, too">
+
+Each one does a single job. They start with the reader’s problem, and they all show a real slink.com word. These are concepts, so they haven’t run yet.
+
+<Frames min={380}>
+  <Frame ratio="4 / 3" whole src="/brands/slink/design-system/ads/post.jpg" label="Purple ad: Can’t get the handle you want?" caption="Feed post: stop the scroll." />
+  <Frame ratio="4 / 3" whole src="/brands/slink/design-system/ads/story.jpg" label="Yellow ad: How to Slink in three steps" caption="Story: show how it works." />
+  <Frame ratio="4 / 3" whole src="/brands/slink/design-system/ads/rect.jpg" label="Sky blue ad: Turn any link into a word" caption="Sidebar: reach small shops." />
+  <Frame ratio="4 / 3" src="/brands/slink/design-system/ads/in-header.jpg" label="A social profile with a wide Slink banner" caption="Profile: say what we stand for." />
+  <Frame ratio="4 / 3" src="/brands/slink/design-system/ads/in-leader.jpg" label="A news site with a navy Slink banner across the top" caption="Banner: stand out on a white page." />
+</Frames>
+
+</Section>
+
+<Section title="nothing got made twice">
+
+The landing page and the sign-up came together fast. When the developer asked what an error looks like, the answer was already in the file.
+
+</Section>

@@ -1,0 +1,29 @@
+---
+// A picture in a thin gray frame, with an optional caption.
+// ratio crops it from the top left. ratio="auto" shows all of it. whole fits all of it inside the ratio.
+import { url } from '../lib/url';
+
+interface Props {
+  src: string;
+  label: string; // alt text
+  caption?: string;
+  ratio?: string;
+  whole?: boolean;
+  width?: string; // widest it can get, e.g. "640px"
+  eager?: boolean; // for the picture at the top of a page
+}
+const { src, label, caption, ratio = '16 / 10', whole = false, width, eager = false } = Astro.props;
+---
+
+<figure style={width && `max-width: ${width}`}>
+  <div class="frame">
+    <img
+      src={url(src)}
+      alt={label}
+      class:list={{ 'is-whole': whole }}
+      style={`aspect-ratio: ${ratio}`}
+      loading={eager ? 'eager' : 'lazy'}
+    />
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

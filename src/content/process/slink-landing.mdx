@@ -1,0 +1,130 @@
+---
+---
+
+<Band>
+  <Quotes items={[
+    { text: 'I didn’t know if I had to sign up first or just paste my link.', who: 'Social media manager' },
+    { text: 'I pasted my link and nothing happened.', who: 'Content creator' },
+    { text: 'I didn’t see I could customize it until after I made it.', who: 'Product developer' },
+  ]}>
+
+I asked five people to sign up, make a link and find their numbers. I timed each step and wrote down every pause.
+
+  </Quotes>
+</Band>
+
+<Section title="four things were in the way" />
+
+<Band>
+  <BigPairs items={[
+    { title: 'no clear way in', text: 'Sign up or paste a link? The page asked for both at once.' },
+    { title: 'the button sat too low', text: 'Most people never scrolled to it.' },
+    { title: 'the best part was hidden', text: 'You only found out you could pick your own word after the fact.' },
+    { title: 'the labels were vague', text: 'People couldn’t find their numbers.' },
+  ]} />
+</Band>
+
+<Section title="where slink fits">
+
+Bitly and Rebrandly are powerful but heavy. TinyURL is light but tells you almost nothing. The gap was a tool that’s fast on day one and still gives you real numbers.
+
+<Ratings criteria={['speed', 'data', 'price', 'custom']} rows={[
+  { name: 'bitly', scores: [
+    { score: 2, note: 'A free link shows an ad first.' },
+    { score: 3, note: 'Detailed clicks. Its main selling point.' },
+    { score: 2, note: 'A tiny free plan.' },
+    { score: 2, note: 'Your own words, on paid plans.' },
+  ] },
+  { name: 'rebrandly', scores: [
+    { score: 1, note: 'Asks for an account first.' },
+    { score: 3, note: 'Built for marketing teams.' },
+    { score: 2, note: 'A small free plan.' },
+    { score: 3, note: 'Built around your own domain.' },
+  ] },
+  { name: 'tinyurl', scores: [
+    { score: 3, note: 'Paste and go.' },
+    { score: 1, note: 'Costs extra.' },
+    { score: 3, note: 'The basics are free.' },
+    { score: 2, note: 'Your own word, on its address.' },
+  ] },
+  { name: 'slink', us: true, scores: [
+    { score: 3, note: 'Link first, account second.' },
+    { score: 2, note: 'Clicks for each link, and a chart.' },
+    { score: 2, note: 'Free for 30 days, then $99 a year.' },
+    { score: 3, note: 'The word is the product.' },
+  ] },
+]} />
+
+<Frames>
+  <Frame src="/brands/slink/landing/competitors/bitly.jpg" label="Bitly home page with a form to shorten a long link" caption="Bitly: a form up front." />
+  <Frame src="/brands/slink/landing/competitors/rebrandly.jpg" label="Rebrandly home page with two buttons to start an account" caption="Rebrandly: an account first." />
+  <Frame src="/brands/slink/landing/competitors/tinyurl.jpg" label="TinyURL home page with a form and an alias field" caption="TinyURL: fast, with little to measure." />
+</Frames>
+
+</Section>
+
+<Section title="same layout, different words">
+
+People didn’t know where to start, so I kept the wireframes gray and only changed what they said.
+
+<Frames min={420}>
+  <Frame src="/brands/slink/landing/wireframe-a.jpg" label="Wireframe A: Smart links everyone will remember, with a Get started button" caption="A sells a feature, and asks for an account first." />
+  <Frame src="/brands/slink/landing/wireframe-b.jpg" label="Wireframe B: Turn any link into a word people remember, with a Claim your Slink button" caption="B says what you get. No account to start." />
+</Frames>
+
+</Section>
+
+<Section title="one box, one button">
+
+Paste your link. Claim your Slink. Everything else follows in the order people ask: what is it, how does it work, what does it cost? The page ends with a next step instead of a footer.
+
+<Frame width="640px" ratio="1 / 1.3" src="/brands/slink/landing/old-home-top.jpg" label="The old Slink landing page, dark and crowded" caption="Before" />
+
+<LiveDemo
+  src="https://itsamatterofflow.github.io/slink-prototype/"
+  title="Slink landing page, live demo"
+  tip="Paste any link and claim a word. It goes all the way through to the dashboard."
+/>
+
+</Section>
+
+<Section>
+  <Split title="same page, small screen">
+
+The box and the button still come first, and the sections keep their order.
+
+    <Frame slot="picture" width="420px" ratio="390 / 760" src="/brands/slink/landing/home-mobile.jpg" label="The new landing page on a phone" />
+  </Split>
+</Section>
+
+<Section title="which button?">
+
+I tested two. Same page, different color and words. I went with the blue one, because it says what you get.
+
+<Frames min={420}>
+  <Frame src="/brands/slink/landing/ab-a.jpg" label="Version A with a yellow Get started button" caption="Yellow: get started" />
+  <Frame src="/brands/slink/landing/ab-b.jpg" label="Version B with a sky blue Claim your Slink button" caption="Blue: claim your Slink" />
+</Frames>
+
+A heatmap shows where people look. Red is the most, blue is the least. On the yellow version, eyes went to the headline and the drawing. On the blue one, they went to the button.
+
+<Frames min={420}>
+  <Frame src="/brands/slink/landing/heatmap-a.jpg" label="Heatmap of the yellow version: the headline and the drawing are the hottest spots" caption="Yellow: 4% of attention on the box and button." />
+  <Frame src="/brands/slink/landing/heatmap-b.jpg" label="Heatmap of the blue version: the button is the hottest spot" caption="Blue: 31% of attention on the box and button." />
+</Frames>
+
+<Note>These heatmaps are recreations.</Note>
+
+</Section>
+
+<Section>
+  <Split title="did it work?" flip>
+    <Frame slot="picture" src="/brands/slink/cover.jpg" label="The Slink landing page on a computer and phone" />
+
+In follow-up tests, most people could say what Slink does within a few seconds, and they stayed on the page longer.
+
+Next I’d add real customers and a peek at the numbers, so the page shows proof instead of promising it.
+
+    <Button href="https://itsamatterofflow.github.io/slink-prototype/" label="see it live" />
+  </Split>
+</Section>

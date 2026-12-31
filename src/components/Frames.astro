@@ -1,0 +1,9 @@
+---
+// Framed pictures side by side. min is the narrowest a picture gets before the row wraps.
+interface Props {
+  min?: number;
+}
+const { min = 300 } = Astro.props;
+---
+
+<div class="frames" style={`--min: ${min}px`}><slot /></div>

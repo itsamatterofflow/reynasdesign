@@ -1,0 +1,10 @@
+---
+// Words from the product's buttons, shown large. `on` marks the main one.
+interface Props {
+  items: { text: string; on?: boolean }[];
+}
+---
+
+<ul class="tags">
+  {Astro.props.items.map((t) => <li class:list={{ 'is-on': t.on }}>{t.text}</li>)}
+</ul>

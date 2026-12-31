@@ -18,5 +18,13 @@ export async function getBrandProjects(brand: string) {
   return (await getProjects()).filter((p) => p.data.brand === brand);
 }
 
-export const projectHref = (p: Project) => `/work/${p.id}`;
-export const brandHref = (id: string) => `/brands/${id}`;
+export const projectHref = (p: Project) => `/work/${p.id}/`;
+export const processHref = (p: Project) => `/work/${p.id}/process/`;
+export const brandHref = (id: string) => `/brands/${id}/`;
+
+// The project after this one in its brand. The last one goes back to the first.
+export async function getNextProject(project: Project) {
+  const all = (await getBrandProjects(project.data.brand)).filter((p) => p.data.status === 'published');
+  const i = all.findIndex((p) => p.id === project.id);
+  return { next: all[(i + 1) % all.length], isLast: i === all.length - 1 };
+}

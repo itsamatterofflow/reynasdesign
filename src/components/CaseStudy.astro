@@ -1,0 +1,54 @@
+---
+// A project page. The short and long pages share the top and the footer, and link to each other.
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Hero from './Hero.astro';
+import { mdxComponents } from './mdx';
+import { getBrands, getNextProject, brandHref, projectHref, processHref, type Project } from '../lib/content';
+import { url } from '../lib/url';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: Project;
+  process?: CollectionEntry<'process'>; // the long page's body. Without it, this is the short page.
+}
+const { project, process } = Astro.props;
+const d = project.data;
+const page = d.page!;
+const { Content } = await render(process ?? project);
+const brand = (await getBrands()).find((b) => b.id === d.brand)!;
+const { next, isLast } = await getNextProject(project);
+const other = process
+  ? { label: 'short version', href: projectHref(project) }
+  : { label: 'see full process', href: processHref(project) };
+---
+
+<Base
+  title={process ? `${d.title}: full process` : d.title}
+  description={d.summary}
+  fonts={d.fonts}
+  next={{
+    cue: isLast ? 'back to the start' : `next in ${brand.data.name.toLowerCase()}`,
+    name: next.data.page?.short ?? next.data.title,
+    href: projectHref(next),
+    image: next.data.cover!,
+  }}
+>
+  <Hero
+    {...page}
+    buttons={[page.button, other]}
+    image={d.cover!}
+    imageLabel={d.coverLabel!}
+    brand={{ name: brand.data.name, href: brandHref(brand.id) }}
+  />
+  <div class:list={['flow', process && 'flow--long']}><Content components={mdxComponents} /></div>
+  {!process && (
+    <section class="story">
+      <div>
+        <h2>want the whole story?</h2>
+        <p>{page.whole}</p>
+      </div>
+      <a class="button" href={url(processHref(project))}>see full process</a>
+    </section>
+  )}
+</Base>

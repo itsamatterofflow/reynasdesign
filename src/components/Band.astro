@@ -1,0 +1,18 @@
+---
+// A gray band across the page. With a title, the title sits left and the text right.
+interface Props {
+  title?: string;
+}
+const { title } = Astro.props;
+---
+
+<section class="band">
+  {title ? (
+    <div class="band__grid">
+      <h2 class="band__title">{title}</h2>
+      <div class="band__side"><slot /></div>
+    </div>
+  ) : (
+    <slot />
+  )}
+</section>

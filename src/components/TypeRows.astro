@@ -1,0 +1,15 @@
+---
+// A brand's typefaces, each with a sample. Load the fonts with `fonts` in the project's frontmatter.
+interface Props {
+  items: { font: string; use: string; sample: string; weight: number; size: string }[];
+}
+---
+
+<div class="rows type-rows">
+  {Astro.props.items.map((t) => (
+    <div>
+      <p><strong>{t.font}</strong>{t.use}</p>
+      <p class="type-rows__sample" style={`font-family: ${t.font}, sans-serif; font-weight: ${t.weight}; font-size: ${t.size}`}>{t.sample}</p>
+    </div>
+  ))}
+</div>
