@@ -13,7 +13,7 @@ page:
   line: software for the people who design satellites. it still ran on templates from 2014.
   wide: true
   facts:
-    - { label: role, value: UI/UX designer and developer }
+    - { label: role, value: UI/UX Designer & Developer }
     - { label: status, value: Shipped, mark: true }
     - { label: time, value: 2024 to now }
     - { label: team, value: 'In-house, first designer' }

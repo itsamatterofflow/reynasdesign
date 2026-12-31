@@ -1,0 +1,12 @@
+---
+// The resume, in the landing page's look. The words are in src/content/resume.md.
+// Keep the phone number out: this page is public.
+import Base from '../layouts/Base.astro';
+import { Content } from '../content/resume.md';
+---
+
+<Base title="Resume" description="Reyna Perez, senior product designer. Experience, skills and education." fonts="Schibsted+Grotesk:wght@400..900" home>
+  <h1>Resume</h1>
+  <p class="resume__role">Senior Product Designer. UX, Design Systems and Brand</p>
+  <div class="resume"><Content /></div>
+</Base>

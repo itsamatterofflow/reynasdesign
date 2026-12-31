@@ -12,7 +12,7 @@ page:
   name: appfit
   line: analytics that worked fine and looked old. product managers had to dig for answers.
   facts:
-    - { label: role, value: Product designer }
+    - { label: role, value: UI/UX Designer }
     - { label: status, value: Shipped, mark: true }
     - { label: time, value: 6 months }
     - { label: team, value: '5 people, agency product' }

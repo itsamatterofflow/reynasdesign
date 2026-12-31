@@ -13,7 +13,7 @@ page:
   name: amber
   line: a writing app for novelists. they had a logo and an ai model. i designed the rest.
   facts:
-    - { label: role, value: Lead product designer }
+    - { label: role, value: UI/UX Designer }
     - { label: status, value: Shipped, mark: true }
     - { label: for, value: 'Mac, iPhone and web' }
     - { label: type, value: Client work }

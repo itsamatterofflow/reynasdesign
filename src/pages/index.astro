@@ -3,18 +3,13 @@
 // The facts are in pages/home.md. Each row comes from the `home` fields of a project.
 import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { getProjects, projectHref } from '../lib/content';
+import { getProjects, projectHref, brandHref } from '../lib/content';
 import { url } from '../lib/url';
 
 const page = (await getEntry('pages', 'home'))!.data;
 const rows = (await getProjects()).filter((p) => p.data.home).sort((a, b) => a.data.home!.order - b.data.home!.order);
-// Each button lights up the projects of one `type`
-const filters = [
-  { label: 'All', type: '' },
-  { label: 'Design systems', type: 'Design System' },
-  { label: 'Products', type: 'Product' },
-  { label: 'Websites', type: 'Marketing' },
-];
+// What each `type` is called here. The rest use their own name.
+const kinds: Record<string, string> = { 'Design System': 'Design system', Marketing: 'Website' };
 ---
 
 <Base title={page.title} fonts="Schibsted+Grotesk:wght@400..900" home>
@@ -23,43 +18,26 @@ const filters = [
     {page.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
   </dl>
   <section aria-labelledby="projects">
-    <div class="scan__top">
-      <h2 id="projects">{page.projects}</h2>
-      <div class="scan__filters" role="group" aria-label="Highlight projects">
-        {filters.map((f) => (
-          <button type="button" data-filter={f.type} aria-pressed={f.type === '' ? 'true' : 'false'}>{f.label}</button>
-        ))}
-      </div>
-    </div>
+    <h2 class="scan__title" id="projects">{page.projects}</h2>
     <div class="scan__row scan__head" aria-hidden="true">
-      <span></span><span>Project</span><span>What changed</span><span>My role</span><span>Status</span>
+      <span></span><span>Project</span><span>Type</span><span>My role</span><span>Status</span>
     </div>
     {rows.map((p) => {
-      const { name, line, role, status, image } = p.data.home!;
-      // A planned project has no page yet, so its row isn't a link
-      const Row = p.data.status === 'published' ? 'a' : 'div';
+      const { name, role, status, image } = p.data.home!;
+      // A planned project has no page yet, so its row goes to the brand page
+      const href = p.data.status === 'published' ? projectHref(p) : brandHref(p.data.brand);
       return (
-        <Row class="scan__row" href={Row === 'a' ? url(projectHref(p)) : undefined} data-type={p.data.type}>
+        <a class="scan__row" href={url(href)}>
           <img src={url(image)} alt="" />
           <span class="scan__name">{name}</span>
-          <span class="scan__line">{line}</span>
+          <span class="scan__line">
+            {kinds[p.data.type] ?? p.data.type}
+            <span class="scan__more">Read more <span aria-hidden="true">→</span></span>
+          </span>
           <span>{role}</span>
           <span class:list={['scan__status', status === 'Shipped' && 'is-shipped']}>{status}</span>
-        </Row>
+        </a>
       );
     })}
   </section>
 </Base>
-
-<script>
-  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
-  const rows = [...document.querySelectorAll<HTMLElement>('[data-type]')];
-
-  buttons.forEach((button) =>
-    button.addEventListener('click', () => {
-      const type = button.dataset.filter;
-      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
-      rows.forEach((r) => r.classList.toggle('is-dim', !!type && r.dataset.type !== type));
-    }),
-  );
-</script>

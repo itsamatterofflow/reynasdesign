@@ -13,6 +13,7 @@ const here = (page: string) => (Astro.url.pathname.endsWith(page) ? 'page' : und
   <a class="site-head__name" href={url('/')}><img src={url('/reyna.jpg')} alt="" width="42" height="42" />{home ? 'Reyna Perez' : 'reyna perez'}</a>
   {home ? <nav aria-label="Main">
     <a href={linkedin} target="_blank" rel="noopener" aria-label="LinkedIn, opens in a new tab">LinkedIn</a>
+    <a href={url('/resume/')} aria-current={here('/resume/')}>Resume</a>
     <a class="site-head__email" href={`mailto:${email}`}>Email me</a>
   </nav> : <nav aria-label="Main">
     <a class="button button--quiet" href={url('/work/')} aria-current={here('/work/')}>all work</a>
