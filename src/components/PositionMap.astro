@@ -1,0 +1,19 @@
+---
+// Brands placed on two scales. x goes from left to right and y from top to bottom, both 0 to 100. `us` marks my brand.
+interface Props {
+  ends: { top: string; bottom: string; left: string; right: string };
+  items: { name: string; x: number; y: number; us?: boolean }[];
+}
+const { ends, items } = Astro.props;
+---
+
+<div class="position-map">
+  {[ends.top, ends.bottom, ends.left, ends.right].map((e) => <span class="position-map__end" aria-hidden="true">{e}</span>)}
+  <ul>
+    {items.map((i) => (
+      <li class:list={{ 'is-us': i.us }} style={`left: ${i.x}%; top: ${i.y}%`}>
+        {i.name}<span class="visually-hidden">: {i.y < 50 ? ends.top : ends.bottom}, {i.x < 50 ? ends.left : ends.right}</span>
+      </li>
+    ))}
+  </ul>
+</div>

@@ -120,51 +120,89 @@ I put every idea on the board: dashboards, templates, team tools and more. Then 
       'Notifications and team management',
     ] },
   ]} />
+  <Sitemap root="homepage" caption="Everything on the map, with version two dotted." branches={[
+    { name: 'reviews', items: [
+      { label: 'To do' },
+      { label: 'In progress' },
+      { label: 'Blocked' },
+      { label: 'Archived' },
+      { label: 'Review details', kind: 'page', note: 'Priority, status, due date, comments' },
+      { label: 'Diagram view', kind: 'page', note: 'Explore, comment, decide' },
+      { label: 'Board, list and timeline views', later: 'version two' },
+      { label: 'Team status for the quarter', later: 'version two' },
+    ] },
+    { name: 'inbox', items: [
+      { label: 'New tasks' },
+      { label: 'Mentions' },
+      { label: 'New replies' },
+      { label: 'New comments' },
+    ] },
+    { name: 'settings', items: [
+      { label: 'Customization' },
+      { label: 'Team and GENESYS sync' },
+      { label: 'User profile' },
+      { label: 'Notifications', later: 'version two' },
+      { label: 'Team management', later: 'version two' },
+      { label: 'Help and documentation', later: 'version two' },
+    ] },
+    { name: 'integrations', items: [
+      { label: 'Add new integration' },
+      { label: 'Manage integrations' },
+    ] },
+    { name: 'search', items: [] },
+    { name: 'templates', later: 'version two', items: [
+      { label: 'Lens templates' },
+      { label: 'Task list templates' },
+      { label: 'Workflow templates' },
+    ] },
+  ]} />
 </Section>
 
 <Section title="one review, two apps">
 
 Engineers and reviewers work in different apps. The engineer sets up the review in GENESYS. The reviewer picks it up in Sidekick, and their answers go back.
 
-  <Steps small lists={[
-    { title: 'the engineer, in genesys', steps: [
-      'Begin a review and choose the people',
-      'Set its purpose and due date',
-      'Assign parts of the model and diagrams',
-      'Build the workflow and save',
-      'Get the answers back',
-    ] },
-    { title: 'the reviewer, in sidekick', steps: [
-      'Log in and see the review',
-      'Open it and read the details',
-      'Start the first task',
-      'Ask, comment or decide',
-      'Change the status',
-    ] },
-  ]} />
+  <Journey
+    lanes={[
+      { name: 'engineer', place: 'GENESYS' },
+      { name: 'reviewer', place: 'Sidekick' },
+    ]}
+    stages={[
+      { name: 'set up', lane: 0, steps: ['Begin a review and choose the people', 'Set its purpose and due date', 'Assign parts of the model and diagrams'] },
+      { name: 'build', lane: 0, steps: ['Build the workflow and save'], handoff: 'It shows up in Sidekick' },
+      { name: 'pick it up', lane: 1, steps: ['Log in and see the review', 'Open it and read the details'] },
+      { name: 'respond', lane: 1, steps: ['Start the first task', 'Ask, comment or decide', 'Change the status'], handoff: 'It goes back to the engineer' },
+      { name: 'see answers', lane: 0, steps: ['Get the answers back in GENESYS'] },
+    ]}
+  />
 </Section>
 
 <Section title="the two main jobs">
 
 Set up a review, and talk about it. I mapped both before I drew any screens.
 
-  <Steps small lists={[
-    { title: 'create a review', steps: [
-      'Open Sidekick and start a new review',
-      'Add the details: name, due date, team',
-      'Add tasks',
-      'Set up the workflow and what needs approval',
-      'Check the summary',
-      'Done',
-    ] },
-    { title: 'add a comment', steps: [
-      'Open the thread',
-      'Start a new comment or reply',
-      'Assign it, if you want',
-      'Pick a type: question, comment or decision',
-      'Write it, and mention someone if you need to',
-      'Post it',
-    ] },
+  <UserFlow title="create a review" perRow={6} steps={[
+    { label: 'Open Sidekick', kind: 'start' },
+    { label: 'New review' },
+    { label: 'Add the details', note: 'Name, due date, team' },
+    { label: 'Use a lens template?', kind: 'choice', later: 'version two' },
+    { label: 'Build the lens', note: 'Roles and entities', later: 'version two' },
+    { label: 'Load the lens', note: 'Links roles to tasks', later: 'version two' },
+    { label: 'Use a task list template?', kind: 'choice', later: 'version two' },
+    { label: 'Add tasks', note: 'And their details' },
+    { label: 'Use a workflow template?', kind: 'choice', later: 'version two' },
+    { label: 'Set up the workflow', note: 'And what needs approval' },
+    { label: 'Check the summary' },
+    { label: 'Done', kind: 'end' },
+  ]} />
+  <UserFlow title="add a comment" steps={[
+    { label: 'Open the thread', kind: 'start' },
+    { label: 'New comment or reply?', kind: 'choice' },
+    { label: 'Assign it?', kind: 'choice', note: 'If you want' },
+    { label: 'Pick a type', note: 'Question, comment or decision' },
+    { label: 'Write it' },
+    { label: 'Mention someone?', kind: 'choice', note: 'If you need to' },
+    { label: 'Post it', kind: 'end' },
   ]} />
 </Section>
 
@@ -184,32 +222,38 @@ Comments were the first feature we worked on. The product manager’s wireframe 
 
 A product manager said that about my first mockup, which led with the whole team’s progress. Now home is a list of your own work, with filters to narrow it down.
 
-  <Frames min={290}>
-    <Frame src="/brands/vitech/sidekick/wireframe-home.jpg" label="Black and white wireframe of the home page with progress cards and tables" caption="Wireframe" ratio="16 / 11" />
-    <Frame src="/brands/vitech/sidekick/final-home.jpg" label="First version: charts of team progress above several tables" caption="Mockup one: how is the team doing?" ratio="16 / 11" />
-    <Frame src="/brands/vitech/sidekick/updated-home-v2.jpg" label="Sidekick home page: a list of your own reviews and comments" caption="Mockup two: what do I need to do?" ratio="16 / 11" />
-  </Frames>
+  <ScreenTabs label="Home page" ratio="16 / 11" pages={[
+    { name: 'home', stages: [
+      { name: 'wireframe', src: '/brands/vitech/sidekick/wireframe-home.jpg', label: 'Black and white wireframe of the home page with progress cards and tables', note: 'The team’s progress first, then your own reviews and tasks.' },
+      { name: 'mockup one', src: '/brands/vitech/sidekick/final-home.jpg', label: 'First version: charts of team progress above several tables', note: 'How is the team doing?' },
+      { name: 'mockup two', src: '/brands/vitech/sidekick/updated-home-v2.jpg', label: 'Sidekick home page: a list of your own reviews and comments', note: 'What do I need to do?' },
+    ] },
+  ]} />
 </Section>
 
 <Section title="“i can’t tell where i am when building a review.”">
 
 It was one long form with a Publish button at the end. Building a review takes more than one screen, so a step list now shows where you are and what comes next.
 
-  <Frames min={290}>
-    <Frame src="/brands/vitech/sidekick/wireframe-review-details.jpg" label="Wireframe of a new review: name, lead, priority and purpose" caption="Wireframe" ratio="16 / 11" />
-    <Frame src="/brands/vitech/sidekick/final-review-builder-v2.jpg" label="First version: one long form with a publish button" caption="Mockup one: keep scrolling." ratio="16 / 11" />
-    <Frame src="/brands/vitech/sidekick/updated-review-builder.jpg" label="Second version: the form with a step list on the right" caption="Mockup two: one step at a time." ratio="16 / 11" />
-  </Frames>
+  <ScreenTabs label="Review builder" ratio="16 / 11" pages={[
+    { name: 'review builder', stages: [
+      { name: 'wireframe', src: '/brands/vitech/sidekick/wireframe-review-details.jpg', label: 'Wireframe of a new review: name, lead, priority and purpose', note: 'The details first, then the package and the tasks.' },
+      { name: 'mockup one', src: '/brands/vitech/sidekick/final-review-builder-v2.jpg', label: 'First version: one long form with a publish button', note: 'Keep scrolling.' },
+      { name: 'mockup two', src: '/brands/vitech/sidekick/updated-review-builder.jpg', label: 'Second version: the form with a step list on the right', note: 'One step at a time.' },
+    ] },
+  ]} />
 </Section>
 
 <Section title="talk about it, right there">
 
 The thread sits next to the diagram, and each comment pins to the part of the model it’s about.
 
-  <Frames columns="repeat(2, minmax(0, 1fr))">
-    <Frame src="/brands/vitech/sidekick/wireframe-comments.jpg" label="Wireframe: a discussions tab beside a flow chart with a comment marker" caption="Wireframe" ratio="16 / 11" />
-    <Frame src="/brands/vitech/sidekick/final-task-execution.jpg" label="Sidekick review: a comments panel beside a large diagram" caption="Mockup, built from Vision" ratio="16 / 11" />
-  </Frames>
+  <ScreenTabs label="Comments" ratio="16 / 11" pages={[
+    { name: 'comments', stages: [
+      { name: 'wireframe', src: '/brands/vitech/sidekick/wireframe-comments.jpg', label: 'Wireframe: a discussions tab beside a flow chart with a comment marker', note: 'The thread next to the diagram.' },
+      { name: 'mockup', src: '/brands/vitech/sidekick/final-task-execution.jpg', label: 'Sidekick review: a comments panel beside a large diagram', note: 'The same idea, built from Vision.' },
+    ] },
+  ]} />
 </Section>
 
 <Section title="where it ended up">

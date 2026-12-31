@@ -1,107 +1,68 @@
 ---
-# PLACEHOLDER: replace every line marked "Placeholder" with real details before publishing.
 title: Amber website
-headline: "Type the last line of your novel. The page helps you write the next one."
+headline: Type the last line of your novel. The page helps you write the next one.
 brand: amber-ai
 type: Marketing
 order: 4
 summary: A landing page for Amber that lets writers try the app before they download it.
-tldr:
-  problem: "Placeholder: what writers couldn't tell about Amber before the site, and why it mattered."
-  did: "Placeholder: how I planned, designed and tested the page, in one sentence."
-  result: "Placeholder: what changed after launch. Real outcomes only."
-role: Lead product designer
-timeline: Placeholder
-team: Placeholder
-tools: [Figma]
-cover: /brands/amber-ai/website/cover.jpg
-coverLabel: "Amber landing page hero: Type the last line of your novel, with App Store and live demo buttons above the Amber app"
-process: [Empathize, Define, Ideate, Prototype, Test]
-links:
-  - label: View live page
-    href: https://itsamatterofflow.github.io/amber-prototype/landing-page/
+cover: /brands/amber-ai/website/landing.jpg
+coverLabel: 'Amber landing page: Type the last line of your novel. This writing app helps with the next one.'
+page:
+  name: amber website
+  short: website
+  line: type the last line of your novel. the page helps you write the next one.
+  blurb: You type the last line of your novel. It helps with the next one.
+  thumb: /brands/amber-ai/website/home-full.jpg
+  thumbLabel: The Amber landing page
+  facts:
+    - { label: role, value: Lead product designer }
+    - { label: team chose, value: What to build }
+    - { label: i chose, value: How it looks and works }
+    - { label: status, value: Working landing page }
+    - { label: tools, value: Figma }
+    - { label: client, value: '', brand: true }
+  button: { label: try the page, href: https://itsamatterofflow.github.io/amber-prototype/landing-page/ }
+  stats:
+    - { value: '1', label: 'working demo, right at the top' }
+    - { value: '3', label: 'moments, from tonight to Sunday' }
+    - { value: '10', label: hard questions answered }
+  next: { project: amber-ai-amber }
+  whole: The outline, each interaction frame by frame, the wireframe and a live demo.
 ---
 
-## The goal
+<Section title="you can’t explain unstuck">
 
-Placeholder: why Amber needed a website, and the one thing it had to get people to do.
+Amber helps when a writer is stuck. That’s hard to describe and easy to feel, so the page had to let people try it before they download it.
 
-<Grid cols={3}>
-  <Card title="Goal one" text="Placeholder: what the page had to do." />
-  <Card title="Goal two" text="Placeholder: what the page had to do." />
-  <Card title="Goal three" text="Placeholder: what the page had to do." />
-</Grid>
+</Section>
 
-## Research
+<Section title="the app comes first">
+  <Decision
+    problem="A slogan can’t show what Amber does for a writer who’s stuck."
+    other="Open with a pitch and a screenshot."
+    mine="A working app at the top. You type the last line of your novel and get a question back."
+  />
+  <BuiltDemo name="amber-site" part="Page" scroll="Amber landing page, live demo. Scroll inside it." note="Scroll inside it. The next decision is in there, too. This is only a prototype. The questions come from a short list, and the voice note is a sample." />
+</Section>
 
-Placeholder: who I talked to, what I asked them to do and what I watched for.
+<Section title="one line, all week">
+  <Decision
+    problem="There was a lot to show: the Mac app, voice on the iPhone and a weekly email."
+    other="List them as features."
+    mine="One line you can follow through a week: tonight at the desk, tomorrow on the phone, Sunday by email."
+  />
+</Section>
 
-{/* Add real quotes here with <Quote who="Role of the person">...</Quote>. */}
+<Section title="hard questions, plain answers">
+  <Decision
+    problem="Novelists worry about price, AI and who can see their work."
+    other="Tuck the answers away on a help page."
+    mine="Answers right on the page, in plain words. It even says when another app is the better pick."
+  />
+</Section>
 
-<Screen src="/brands/amber-ai/website/research.jpg" label="Research notes grouped by theme (add later)" caption="Placeholder: what writers said, grouped by theme." frame="none" ratio="16/9" />
+<Section title="what’s real, what’s not">
 
-## What I found
+The page works, but some of it is sample content. The three writers are examples, and so are the prices.
 
-<Grid cols={2}>
-  <Card title="Finding one" text="Placeholder: what it means for the design." />
-  <Card title="Finding two" text="Placeholder: what it means for the design." />
-  <Card title="Finding three" text="Placeholder: what it means for the design." />
-  <Card title="Finding four" text="Placeholder: what it means for the design." />
-</Grid>
-
-## Where Amber fits
-
-Placeholder: what other writing app sites do well, and the gap Amber could fill.
-
-{/* Add ratings here with <Comparison>, once the real competitors and scores are ready. */}
-
-<Grid cols={3}>
-  <Screen src="/brands/amber-ai/website/competitors/one.jpg" label="Competitor one home page (add later)" caption="Placeholder: what this site does." />
-  <Screen src="/brands/amber-ai/website/competitors/two.jpg" label="Competitor two home page (add later)" caption="Placeholder: what this site does." />
-  <Screen src="/brands/amber-ai/website/competitors/three.jpg" label="Competitor three home page (add later)" caption="Placeholder: what this site does." />
-</Grid>
-
-## Wireframes
-
-Placeholder: the question the wireframes had to answer, and why I picked one.
-
-<Grid cols={2}>
-  <Screen src="/brands/amber-ai/website/wireframe-a.jpg" label="Wireframe A (add later)" caption="Placeholder: what this option tried." />
-  <Screen src="/brands/amber-ai/website/wireframe-b.jpg" label="Wireframe B (add later)" caption="Placeholder: what this option tried." />
-</Grid>
-
-## The design
-
-The page opens with the product, not a pitch. Writers can type their own last line in the hero and get a question back. The sections after it follow one line through a week: tonight at the desk, tomorrow on the phone, Sunday by email.
-
-### Desktop
-
-<Screen src="/brands/amber-ai/website/home-full.jpg" label="Full Amber landing page on desktop: hero with a working demo, three writers' lines, sections for tonight, tomorrow and Sunday, common questions and a closing call to action" caption="Scroll inside the window to see the whole page." ratio="16/10" scroll />
-
-### Section by section
-
-<Screen src="/brands/amber-ai/website/writers.jpg" label="Three lines that sat there, and what came next: three opening lines with the sentence each writer added highlighted" caption="Lines from three example writers. The highlight marks what they added after Amber asked." frame="none" />
-
-<Screen src="/brands/amber-ai/website/tonight.jpg" label="Tonight, your line stays put while you get unstuck: Amber answers a question inside the page, with pinned notes beside it" caption="Tonight: ask from inside the paragraph, with your notes next to the page." frame="none" />
-
-<Screen src="/brands/amber-ai/website/tomorrow.jpg" label="Tomorrow, you add to it out loud: an iPhone recording a voice note under the same chapter" caption="Tomorrow: keep going by voice on your iPhone." frame="none" />
-
-<Screen src="/brands/amber-ai/website/sunday.jpg" label="On Sunday, it comes looking for you: an email signup beside a sample email with your last line and one question" caption="Sunday: a weekly email with your last line and one question." frame="none" />
-
-<Screen src="/brands/amber-ai/website/questions.jpg" label="What novelists ask before they try it: answers on price, AI, other writing apps, privacy and old drafts" caption="Plain answers on price, AI and privacy. Prices are examples." frame="none" />
-
-### Mobile
-
-<Screen src="/brands/amber-ai/website/home-mobile.jpg" label="Full Amber landing page on mobile" caption="Scroll inside the phone to see the whole page." frame="phone" ratio="390/844" scroll />
-
-## Testing
-
-Placeholder: what I tested, with whom, and what they did.
-
-## Results
-
-Placeholder: what changed. Real outcomes only.
-
-## Next
-
-Placeholder: what I'd do next, in one short paragraph.
+</Section>

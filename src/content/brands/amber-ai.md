@@ -7,9 +7,20 @@ myRole: "Lead product designer for brand, design system, desktop and mobile prod
 logo: /brands/amber-ai/branding/app-icon.png
 accent: '#F07C00'
 cover: /brands/amber-ai/product/cover.jpg
-coverLabel: Amber writing app
+coverLabel: Amber writing app with a small ask menu
+page:
+  name: amber
+  line: a writing app for novelists. they had a logo and an ai model. i designed the rest.
+  facts:
+    - { label: role, value: Lead product designer }
+    - { label: status, value: Shipped, mark: true }
+    - { label: for, value: 'Mac, iPhone and web' }
+    - { label: type, value: Client work }
+  buttons:
+    - { label: see the app, href: /work/amber-ai-amber/ }
+    - { label: see the system, href: /work/amber-ai-system/ }
+  stats:
+    - { value: '7', label: 'must-haves, cut from a long list' }
+    - { value: '12', label: 'components, designed and coded' }
+    - { value: '3', label: places to write }
 ---
-
-The Amber team had an AI model, a gem logo someone else drew, and a long list of features writers had asked for. They didn't have a product yet.
-
-I started with the brand, because every screen after it would borrow its colors and type. Then I turned those choices into a design system built on Apple's own patterns. Then I used the system to design Amber for Mac and iPhone, and built a web version in React so people could try it. Each step reuses the one before it.

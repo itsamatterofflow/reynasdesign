@@ -13,7 +13,7 @@ page:
   line: a link shortener with a good idea and a website that didn’t sell it.
   facts:
     - { label: role, value: 'Brand, web and product designer' }
-    - { label: status, value: Working prototype }
+    - { label: status, value: Shipped, mark: true }
     - { label: type, value: Agency client }
     - { label: team, value: Up to 3 people }
   buttons:

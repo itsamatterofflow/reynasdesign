@@ -1,0 +1,17 @@
+---
+// Color tokens with their light and dark values.
+interface Props {
+  items: { token: string; light: string; dark: string; use: string }[];
+}
+---
+
+<ul class="theme-rows">
+  {Astro.props.items.map((t) => (
+    <li>
+      <strong>{t.token}</strong>
+      <span><i style={`background: ${t.light}`} />light {t.light}</span>
+      <span><i style={`background: ${t.dark}`} />dark {t.dark}</span>
+      <span>{t.use}</span>
+    </li>
+  ))}
+</ul>

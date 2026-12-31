@@ -1,0 +1,44 @@
+---
+// A user flow: steps with arrows between them. old marks the before, so its flags are problems. In a new flow, flags are fixes.
+// perRow wraps a long flow into rows that go back and forth. later tags a step planned for a later version, e.g. "version two".
+interface Props {
+  title: string;
+  summary?: string;
+  old?: boolean;
+  perRow?: number;
+  steps: { label: string; kind?: 'start' | 'choice' | 'popup' | 'end'; note?: string; flag?: string; later?: string }[];
+}
+const { title, summary, old = false, perRow, steps } = Astro.props;
+// Where a step sits when the flow wraps, and which way its arrow points
+const place = (i: number) => {
+  if (!perRow) return { arrow: 'right' };
+  const row = Math.floor(i / perRow);
+  const pos = i % perRow;
+  const back = row % 2 === 1;
+  return { style: `--r: ${row + 1}; --c: ${back ? perRow - pos : pos + 1}`, arrow: pos === perRow - 1 ? 'down' : back ? 'left' : 'right' };
+};
+const used = new Set(steps.filter((s) => !s.later).map((s) => s.kind));
+const later = steps.find((s) => s.later)?.later;
+const key = [
+  used.has('choice') && ['choice', 'a choice'],
+  used.has('popup') && ['popup', 'a pop-up'],
+  later && ['later', `planned for ${later}`],
+].filter(Boolean) as [string, string][];
+---
+
+<figure class:list={['user-flow', old && 'user-flow--old']}>
+  <figcaption class="map-title"><strong>{title}</strong>{summary && <span>{summary}</span>}</figcaption>
+  <ol class:list={{ 'is-wrapped': perRow }} style={perRow && `--per: ${perRow}`}>
+    {steps.map((s, i) => (
+      <li class:list={[s.kind && `is-${s.kind}`, s.later && 'is-later', `to-${place(i).arrow}`]} style={place(i).style}>
+        <div class="map-box">
+          <strong>{s.label}</strong>
+          {s.note && <span>{s.note}</span>}
+          {s.later && <span class="visually-hidden">Planned for {s.later}</span>}
+        </div>
+        {s.flag && <p class="user-flow__flag"><span aria-hidden="true">{old ? '✕' : '✓'}</span> {s.flag}</p>}
+      </li>
+    ))}
+  </ol>
+  {key.length > 0 && <ul class="map-key">{key.map(([k, text]) => <li><i class={`is-${k}`} />{text}</li>)}</ul>}
+</figure>

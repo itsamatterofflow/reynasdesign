@@ -33,11 +33,31 @@ I turned the goals into short stories for the two people from the brand work. Jo
 
 Everything about a link lives on its card, so nobody has to hunt for a setting. The only thing that leaves the page is claiming a new word.
 
-<Points min={250} items={[
-  { title: 'links', text: 'Copy it, change where it goes or delete it. Before you delete, it says what you’ll lose.' },
-  { title: 'subslinks', text: 'Two come with each word. When they’re used up, it offers three more, with the price.' },
-  { title: 'renewals', text: 'A status on every card, the dates, and a banner for the link closest to running out.' },
-  { title: 'clicks', text: 'Totals at the top. Thirty days and a small chart on each card.' },
+<Sitemap root="dashboard" branches={[
+  { name: 'links', note: 'One card for each', items: [
+    { label: 'The card', note: 'Your word and where it points' },
+    { label: 'Copy it' },
+    { label: 'Change where it goes', kind: 'inline' },
+    { label: 'Delete it', note: 'Says what you’ll lose first', kind: 'popup' },
+    { label: 'Claim a new word', note: 'The link, then the word', kind: 'page' },
+  ] },
+  { name: 'subslinks', note: 'Inside each card', items: [
+    { label: 'The list', note: 'Two come with each word' },
+    { label: 'Add one', note: 'A word and where it goes', kind: 'inline' },
+    { label: 'Copy or remove it' },
+    { label: 'Add three more', note: 'When they’re used up, with the price' },
+  ] },
+  { name: 'renewals', note: 'On every card', items: [
+    { label: 'A status', note: 'Free, paid, about to run out or gone' },
+    { label: 'The dates' },
+    { label: 'A banner', note: 'For the link closest to running out' },
+    { label: 'Keep it or renew', note: 'Shows the price before you pay', kind: 'popup' },
+  ] },
+  { name: 'clicks', note: 'Totals at the top', items: [
+    { label: 'Totals' },
+    { label: 'Thirty days', note: 'For each link' },
+    { label: 'A small chart', note: 'On each card' },
+  ] },
 ]} />
 
 </Section>
@@ -66,7 +86,7 @@ Not behind it. Nobody finds out at checkout.
 
 Follow Maya from her first day to month four. In week one she adds a second link under the same word, so one word on a flyer can lead to the shop, the menu or the classes. Each word comes with two, and a counter shows how many are left.
 
-<BuiltDemo name="slink" part="Timeline" height={980} phoneHeight={916} note="This is only a prototype, and the clicks are made up. The buttons on the cards work, so try them." />
+<BuiltDemo name="slink" part="Timeline" height={980} phoneHeight={916} note="This is a demo I made for my portfolio, not the shipped product, and the clicks are made up. The buttons on the cards work, so try them." />
 
 </Section>
 

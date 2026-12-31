@@ -5,7 +5,16 @@
 
 This is where I started. People pasted a link, hit the sign-up wall and left. I went through it screen by screen to see why.
 
-<Frame ratio="auto" src="/brands/slink/onboarding/old/all-8.jpg" label="The eight screens of the old sign-up, ending with name, password, terms and a robot check" />
+<Slideshow label="The old sign-up, screen by screen" slides={[
+  { src: '/brands/slink/onboarding/old/old-1.jpg', label: 'An empty word field under the heading Start slinking', caption: 'Type a word' },
+  { src: '/brands/slink/onboarding/old/old-2.jpg', label: 'The word testslink typed, and a small yellow go button', caption: 'Press go' },
+  { src: '/brands/slink/onboarding/old/old-3.jpg', label: 'slink.com/testslink is available, with try for free, add to cart and cancel buttons', caption: 'Free, cart or cancel?', flag: { text: 'Most people dropped off here.', box: [31, 61, 26.5, 5.9] } },
+  { src: '/brands/slink/onboarding/old/old-4.jpg', label: 'Where would you like to point the slink? An empty link field', caption: 'Only now, the link' },
+  { src: '/brands/slink/onboarding/old/old-5.jpg', label: 'The link field filled in', caption: 'Check your link' },
+  { src: '/brands/slink/onboarding/old/old-6.jpg', label: 'Log in or enter your email, with an empty field', caption: 'Log in or give your email' },
+  { src: '/brands/slink/onboarding/old/old-7.jpg', label: 'The email field filled in', caption: 'Check your email' },
+  { src: '/brands/slink/onboarding/old/old-8.jpg', label: 'First name, last name, password, terms and a robot check', caption: 'Name, password, terms, robot check' },
+]} />
 
 <Points min={400} items={[
   { title: 'Three buttons, no clear next step', text: 'Try for free, add to cart or cancel. A cart, for one free link. This is where most people dropped off.' },
@@ -21,9 +30,23 @@ This is where I started. People pasted a link, hit the sign-up wall and left. I 
 
 Pick your word and see your link first. Give an email last, once you have something worth keeping.
 
-<Steps lists={[
-  { title: 'before: 8 screens', steps: ['Type a word', 'Press go', 'Free, cart or cancel?', 'Paste your link', 'Check your link', 'Log in or give your email', 'Check your email', 'Name, password, terms, robot check'] },
-  { title: 'after: 4 steps', steps: ['Paste your link', 'Pick your word', 'Give your email', 'Add your name and password'] },
+<UserFlow old title="before" summary="8 screens, and the link comes fourth" steps={[
+  { label: 'Home page', kind: 'start' },
+  { label: 'Type a word', note: 'Then press go' },
+  { label: 'Free, cart or cancel?', kind: 'choice', flag: 'A cart for one link' },
+  { label: 'Paste your link', flag: 'Link comes fourth' },
+  { label: 'Log in or give your email' },
+  { label: 'Name, password, terms, robot check', flag: 'A heavy finish' },
+  { label: '“There’s more”', kind: 'end', flag: 'No sense of progress' },
+]} />
+<UserFlow title="after" summary="4 steps, and the link comes first" steps={[
+  { label: 'Paste your link', kind: 'start', flag: 'Link first' },
+  { label: 'Pick your word' },
+  { label: 'Taken?', kind: 'choice', note: 'Try again', flag: 'No dead ends' },
+  { label: 'Short word?', kind: 'popup', note: '$999 a year, with a box to tick', flag: 'Price up front' },
+  { label: 'Give your email', note: 'Free for 30 days', flag: 'A clear deal' },
+  { label: 'Add your name and password', flag: 'No robot check' },
+  { label: 'Your dashboard', kind: 'end' },
 ]} />
 
 </Section>
@@ -62,7 +85,7 @@ So we’d talk about order and words, not style.
 
 Here’s the whole thing, from a pasted link to a working one. Watch what happens when a word is taken, and when a short one costs more. You can pause it or jump to any step.
 
-<BuiltDemo name="slink" part="SignUp" height={880} phoneHeight={1237} note="This is only a prototype. It plays by itself, and nothing you see is sent anywhere." />
+<BuiltDemo name="slink" part="SignUp" height={880} phoneHeight={1237} note="This is a demo I made for my portfolio, not the shipped product. It plays by itself, and nothing you see is sent anywhere." />
 
 </Section>
 

@@ -1,0 +1,132 @@
+<svg viewBox="0 0 900 1838" role="img" aria-label="Wireframe of the landing page on a computer, with seven numbered sections" xmlns="http://www.w3.org/2000/svg">
+  <rect x="1" y="1" width="898" height="1836" fill="#fff" stroke="#111" stroke-width="2"></rect>
+  <text x="40" y="38" font-size="18" font-weight="700" text-anchor="start" fill="#111">Amber</text>
+  <rect x="520" y="28" width="52" height="9" fill="#c9c9c9"></rect>
+  <rect x="592" y="28" width="52" height="9" fill="#c9c9c9"></rect>
+  <rect x="664" y="28" width="52" height="9" fill="#c9c9c9"></rect>
+  <rect x="736" y="28" width="52" height="9" fill="#c9c9c9"></rect>
+  <rect x="808" y="28" width="52" height="9" fill="#c9c9c9"></rect>
+  <rect x="424" y="58" width="52" height="52" fill="#ececec" stroke="#111" stroke-width="2"></rect>
+  <text x="450" y="146" font-size="28" font-weight="800" text-anchor="middle" fill="#111">Type the last line of your novel.</text>
+  <rect x="290" y="162" width="320" height="14" fill="#c9c9c9"></rect>
+  <rect x="330" y="192" width="110" height="34" fill="#111" stroke="#111" stroke-width="2"></rect>
+  <text x="385" y="214" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">App Store</text>
+  <rect x="452" y="192" width="118" height="34" fill="#fff" stroke="#111" stroke-width="2"></rect>
+  <text x="511" y="214" font-size="14" font-weight="600" text-anchor="middle" fill="#111">Live demo</text>
+  <rect x="30" y="250" width="840" height="360" fill="#ececec" stroke="#111" stroke-width="2"></rect>
+  <rect x="70" y="282" width="760" height="290" fill="#fff" stroke="#111" stroke-width="2"></rect>
+  <rect x="70" y="282" width="130" height="290" fill="#fff" stroke="#111" stroke-width="2"></rect>
+  <rect x="660" y="282" width="170" height="290" fill="#fff" stroke="#111" stroke-width="2"></rect>
+  <text x="135" y="310" font-size="14" font-weight="600" text-anchor="middle" fill="#111">chapters</text>
+  <rect x="100" y="326" width="70" height="58" fill="#ececec" stroke="#111" stroke-width="2"></rect>
+  <rect x="100" y="398" width="70" height="58" fill="#ececec" stroke="#111" stroke-width="2"></rect>
+  <text x="745" y="310" font-size="14" font-weight="600" text-anchor="middle" fill="#111">notes</text>
+  <rect x="676" y="326" width="138" height="60" fill="#ececec" stroke="#111" stroke-width="2"></rect>
+  <text x="226" y="346" font-size="24" font-weight="700" text-anchor="start" fill="#111">Your last line goes here</text>
+  <rect x="226" y="372" width="410" height="96" fill="#fff" stroke="#111" stroke-width="2"></rect>
+  <text x="242" y="398" font-size="16" font-weight="600" text-anchor="start" fill="#111">A question about it</text>
+  <rect x="242" y="414" width="220" height="7" fill="#c9c9c9"></rect>
+  <rect x="410" y="428" width="96" height="28" fill="#fff" stroke="#111" stroke-width="2"></rect>
+  <rect x="516" y="428" width="106" height="28" fill="#111" stroke="#111" stroke-width="2"></rect>
+  <text x="458" y="447" font-size="13" font-weight="600" text-anchor="middle" fill="#111">another</text>
+  <text x="569" y="447" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">answer it</text>
+  <circle cx="30" cy="250" r="15" class="loud" stroke="#111" stroke-width="2"></circle>
+  <text x="30" y="256" font-size="17" font-weight="800" text-anchor="middle" fill="#111">1</text>
+  <rect x="2" y="640" width="896" height="190" fill="#ececec"></rect>
+  <text x="60" y="690" font-size="28" font-weight="800" text-anchor="start" fill="#111">Three lines,</text>
+  <text x="60" y="722" font-size="28" font-weight="800" text-anchor="start" fill="#111">and what came next</text>
+  <rect x="440" y="668" width="4" height="36" fill="#111"></rect>
+  <rect x="456" y="672" width="130" height="9" fill="#c9c9c9"></rect>
+  <rect x="592" y="668" width="190" height="17" class="loud"></rect>
+  <rect x="456" y="690" width="90" height="6" fill="#c9c9c9"></rect>
+  <rect x="440" y="718" width="4" height="36" fill="#111"></rect>
+  <rect x="456" y="722" width="130" height="9" fill="#c9c9c9"></rect>
+  <rect x="592" y="718" width="210" height="17" class="loud"></rect>
+  <rect x="456" y="740" width="90" height="6" fill="#c9c9c9"></rect>
+  <rect x="440" y="768" width="4" height="36" fill="#111"></rect>
+  <rect x="456" y="772" width="130" height="9" fill="#c9c9c9"></rect>
+  <rect x="592" y="768" width="230" height="17" class="loud"></rect>
+  <rect x="456" y="790" width="90" height="6" fill="#c9c9c9"></rect>
+  <circle cx="30" cy="680" r="15" class="loud" stroke="#111" stroke-width="2"></circle>
+  <text x="30" y="686" font-size="17" font-weight="800" text-anchor="middle" fill="#111">2</text>
+  <text x="60" y="940" font-size="30" font-weight="800" text-anchor="start" fill="#111">Tonight</text>
+  <rect x="60" y="956" width="250" height="7" fill="#c9c9c9"></rect>
+  <rect x="60" y="972" width="210" height="7" fill="#c9c9c9"></rect>
+  <rect x="440" y="860" width="459" height="190" fill="#ececec" stroke="#111" stroke-width="2"></rect>
+  <rect x="480" y="886" width="419" height="164" fill="#fff" stroke="#111" stroke-width="2"></rect>
+  <rect x="500" y="910" width="190" height="11" fill="#c9c9c9"></rect>
+  <rect x="500" y="934" width="220" height="60" fill="#fff" stroke="#111" stroke-width="2"></rect>
+  <rect x="514" y="948" width="130" height="7" fill="#c9c9c9"></rect>
+  <rect x="514" y="966" width="160" height="7" fill="#c9c9c9"></rect>
+  <rect x="746" y="886" width="153" height="164" fill="#ececec" stroke="#111" stroke-width="2"></rect>
+  <rect x="760" y="906" width="124" height="52" fill="#fff" stroke="#111" stroke-width="2"></rect>
+  <circle cx="30" cy="930" r="15" class="loud" stroke="#111" stroke-width="2"></circle>
+  <text x="30" y="936" font-size="17" font-weight="800" text-anchor="middle" fill="#111">3</text>
+  <rect x="2" y="1070" width="896" height="240" fill="#ececec"></rect>
+  <rect x="120" y="1094" width="150" height="216" rx="18" fill="#fff" stroke="#111" stroke-width="2"></rect>
+  <rect x="136" y="1126" width="110" height="10" fill="#c9c9c9"></rect>
+  <rect x="136" y="1146" width="90" height="7" fill="#c9c9c9"></rect>
+  <rect x="136" y="1162" width="100" height="7" fill="#c9c9c9"></rect>
+  <rect x="121" y="1220" width="148" height="89" fill="#c9c9c9"></rect>
+  <rect x="136.0" y="1234.0" width="2.4" height="20" fill="#111"></rect>
+  <rect x="142.7" y="1237.0" width="2.4" height="14" fill="#111"></rect>
+  <rect x="149.3" y="1240.0" width="2.4" height="8" fill="#111"></rect>
+  <rect x="156.0" y="1241.0" width="2.4" height="6" fill="#111"></rect>
+  <rect x="162.7" y="1238.0" width="2.4" height="12" fill="#111"></rect>
+  <rect x="169.3" y="1235.0" width="2.4" height="18" fill="#111"></rect>
+  <rect x="176.0" y="1235.0" width="2.4" height="18" fill="#111"></rect>
+  <rect x="182.7" y="1238.0" width="2.4" height="12" fill="#111"></rect>
+  <rect x="189.3" y="1241.0" width="2.4" height="6" fill="#111"></rect>
+  <rect x="196.0" y="1240.0" width="2.4" height="8" fill="#111"></rect>
+  <rect x="202.7" y="1237.0" width="2.4" height="14" fill="#111"></rect>
+  <rect x="209.3" y="1234.0" width="2.4" height="20" fill="#111"></rect>
+  <rect x="216.0" y="1236.0" width="2.4" height="16" fill="#111"></rect>
+  <rect x="222.7" y="1239.0" width="2.4" height="10" fill="#111"></rect>
+  <rect x="229.3" y="1242.0" width="2.4" height="4" fill="#111"></rect>
+  <rect x="236.0" y="1239.0" width="2.4" height="10" fill="#111"></rect>
+  <rect x="242.7" y="1236.0" width="2.4" height="16" fill="#111"></rect>
+  <rect x="249.3" y="1234.0" width="2.4" height="20" fill="#111"></rect>
+  <circle cx="195" cy="1282" r="14" fill="#111"></circle>
+  <text x="440" y="1186" font-size="30" font-weight="800" text-anchor="start" fill="#111">Tomorrow</text>
+  <rect x="440" y="1202" width="260" height="7" fill="#c9c9c9"></rect>
+  <rect x="440" y="1218" width="220" height="7" fill="#c9c9c9"></rect>
+  <circle cx="30" cy="1110" r="15" class="loud" stroke="#111" stroke-width="2"></circle>
+  <text x="30" y="1116" font-size="17" font-weight="800" text-anchor="middle" fill="#111">4</text>
+  <text x="60" y="1400" font-size="30" font-weight="800" text-anchor="start" fill="#111">Sunday</text>
+  <rect x="60" y="1416" width="250" height="7" fill="#c9c9c9"></rect>
+  <rect x="60" y="1440" width="180" height="34" fill="#fff" stroke="#111" stroke-width="2"></rect>
+  <text x="72" y="1462" font-size="14" font-weight="500" text-anchor="start" fill="#5c594f">email</text>
+  <rect x="248" y="1440" width="100" height="34" fill="#111" stroke="#111" stroke-width="2"></rect>
+  <text x="298" y="1462" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">send it</text>
+  <rect x="440" y="1340" width="459" height="170" fill="#ececec" stroke="#111" stroke-width="2"></rect>
+  <rect x="480" y="1364" width="419" height="146" fill="#fff" stroke="#111" stroke-width="2"></rect>
+  <rect x="500" y="1386" width="80" height="7" fill="#c9c9c9"></rect>
+  <rect x="500" y="1410" width="220" height="12" fill="#c9c9c9"></rect>
+  <rect x="500" y="1434" width="170" height="7" fill="#c9c9c9"></rect>
+  <circle cx="30" cy="1390" r="15" class="loud" stroke="#111" stroke-width="2"></circle>
+  <text x="30" y="1396" font-size="17" font-weight="800" text-anchor="middle" fill="#111">5</text>
+  <rect x="2" y="1520" width="896" height="150" fill="#ececec"></rect>
+  <text x="60" y="1562" font-size="28" font-weight="800" text-anchor="start" fill="#111">Questions, answered plainly</text>
+  <rect x="60" y="1582" width="150" height="9" fill="#111"></rect>
+  <rect x="60" y="1598" width="220" height="7" fill="#c9c9c9"></rect>
+  <rect x="330" y="1582" width="150" height="9" fill="#111"></rect>
+  <rect x="330" y="1598" width="220" height="7" fill="#c9c9c9"></rect>
+  <rect x="600" y="1582" width="150" height="9" fill="#111"></rect>
+  <rect x="600" y="1598" width="220" height="7" fill="#c9c9c9"></rect>
+  <rect x="60" y="1624" width="150" height="9" fill="#111"></rect>
+  <rect x="60" y="1640" width="220" height="7" fill="#c9c9c9"></rect>
+  <rect x="330" y="1624" width="150" height="9" fill="#111"></rect>
+  <rect x="330" y="1640" width="220" height="7" fill="#c9c9c9"></rect>
+  <rect x="600" y="1624" width="150" height="9" fill="#111"></rect>
+  <rect x="600" y="1640" width="220" height="7" fill="#c9c9c9"></rect>
+  <circle cx="30" cy="1554" r="15" class="loud" stroke="#111" stroke-width="2"></circle>
+  <text x="30" y="1560" font-size="17" font-weight="800" text-anchor="middle" fill="#111">6</text>
+  <rect x="200" y="1690" width="500" height="86" fill="#fff" stroke="#111" stroke-width="2"></rect>
+  <text x="224" y="1728" font-size="24" font-weight="700" text-anchor="start" fill="#111">Your line. Now the next one.</text>
+  <rect x="224" y="1740" width="96" height="26" fill="#111" stroke="#111" stroke-width="2"></rect>
+  <rect x="330" y="1740" width="130" height="26" fill="#fff" stroke="#111" stroke-width="2"></rect>
+  <text x="395" y="1758" font-size="13" font-weight="600" text-anchor="middle" fill="#111">copy my line</text>
+  <circle cx="200" cy="1690" r="15" class="loud" stroke="#111" stroke-width="2"></circle>
+  <text x="200" y="1696" font-size="17" font-weight="800" text-anchor="middle" fill="#111">7</text>
+  <rect x="2" y="1796" width="896" height="40" fill="#111"></rect>
+</svg>

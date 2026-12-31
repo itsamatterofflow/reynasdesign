@@ -1,0 +1,78 @@
+---
+// Pages in tabs, each with a switch between design stages, for example before and after.
+// The last stage shows first. With one page there are no tabs, only the switch.
+import Frame from './Frame.astro';
+
+interface Stage {
+  name: string; // on the switch, e.g. "wireframe"
+  src: string;
+  label: string; // alt text
+  note?: string; // what changed and why
+}
+interface Props {
+  label: string; // names the tabs for screen readers
+  pages: { name: string; stages: Stage[] }[];
+  ratio?: string;
+}
+const { label, pages, ratio = '16 / 10' } = Astro.props;
+const id = `tabs-${label.toLowerCase().replace(/[^a-z]+/g, '-')}`;
+const tabs = pages.length > 1;
+---
+
+<div class="screen-tabs" data-screen-tabs>
+  {tabs && (
+    <div class="screen-tabs__tabs" role="tablist" aria-label={label}>
+      {pages.map((p, i) => (
+        <button type="button" role="tab" id={`${id}-tab-${i}`} aria-controls={`${id}-${i}`} aria-selected={String(i === 0)} tabindex={i === 0 ? 0 : -1}>
+          {p.name}
+        </button>
+      ))}
+    </div>
+  )}
+  {pages.map((p, i) => (
+    <div class="screen-tabs__page" id={`${id}-${i}`} role={tabs ? 'tabpanel' : undefined} aria-labelledby={tabs ? `${id}-tab-${i}` : undefined} hidden={i !== 0}>
+      <div class="screen-tabs__switch" role="group" aria-label={`${p.name}: design stage`}>
+        {p.stages.map((s, j) => <button type="button" aria-pressed={String(j === p.stages.length - 1)}>{s.name}</button>)}
+      </div>
+      {p.stages.map((s, j) => (
+        <div class="screen-tabs__stage" hidden={j !== p.stages.length - 1}>
+          <Frame src={s.src} label={s.label} caption={s.note} ratio={ratio} />
+        </div>
+      ))}
+    </div>
+  ))}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-screen-tabs]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const pages = [...root.querySelectorAll<HTMLElement>('.screen-tabs__page')];
+    const select = (n: number) => {
+      tabs.forEach((t, i) => {
+        t.setAttribute('aria-selected', String(i === n));
+        t.tabIndex = i === n ? 0 : -1;
+        pages[i].hidden = i !== n;
+      });
+      tabs[n].focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(i));
+      t.addEventListener('keydown', (e) => {
+        const to = { ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i - 1 + tabs.length) % tabs.length, Home: 0, End: tabs.length - 1 }[e.key];
+        if (to === undefined) return;
+        e.preventDefault();
+        select(to);
+      });
+    });
+    pages.forEach((page) => {
+      const buttons = [...page.querySelectorAll<HTMLButtonElement>('.screen-tabs__switch button')];
+      const stages = [...page.querySelectorAll<HTMLElement>('.screen-tabs__stage')];
+      buttons.forEach((b, i) =>
+        b.addEventListener('click', () => {
+          buttons.forEach((x, j) => x.setAttribute('aria-pressed', String(i === j)));
+          stages.forEach((s, j) => (s.hidden = i !== j));
+        }),
+      );
+    });
+  });
+</script>

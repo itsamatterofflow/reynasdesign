@@ -8,15 +8,43 @@ interface Props {
   tip?: string; // what to try, above the demo
   note?: string;
   height?: number;
-  button?: boolean; // a big "open full screen" button in place of the link
+  button?: string | boolean; // a big button in place of the link. Write its words, or leave it as "open full screen"
 }
-const { src, title, tip, note = 'This is only a prototype. Nothing you type is sent anywhere.', height = 760, button = false } = Astro.props;
+const { src, title, tip, note = 'This is a demo I made for my portfolio, not the shipped product. Nothing you type is sent anywhere.', height = 760, button = false } = Astro.props;
 ---
 
 <div class="demo">
   {tip && <p class="demo__tip">{tip}</p>}
-  <div class="frame"><iframe src={url(src)} title={title} loading="lazy" style={`--height: ${height}px`}></iframe></div>
-  {button && <p class="action"><a class="button" href={url(src)}>open full screen</a></p>}
+  <div class="frame"><iframe src={url(src)} title={title} loading="lazy" data-live-demo style={`--height: ${height}px`}></iframe></div>
+  {button && <p class="action"><a class="button" href={url(src)}>{button === true ? 'open full screen' : button}</a></p>}
   <p class="small-print">{note}</p>
   {!button && <a class="demo__link" href={url(src)}>open the demo</a>}
 </div>
+
+<script>
+  // Some prototypes put focus on their heading as they open, which scrolls this page down to them.
+  // If a demo takes focus and the reader didn't click or tab into it, put the page back where it was.
+  let y = scrollY;
+  let tabbedInto: Element | undefined; // where the last Tab press was headed
+  const demos = document.querySelectorAll<HTMLIFrameElement>('[data-live-demo]');
+  const check = () => {
+    const demo = [...demos].find((d) => d === document.activeElement);
+    if (!demo) return void (y = scrollY);
+    if (demo.dataset.liveDemo || demo.matches(':hover') || demo === tabbedInto) return void (demo.dataset.liveDemo = 'in use');
+    demo.blur();
+    scrollTo({ top: y, behavior: 'instant' });
+  };
+  addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    const stops = [...document.querySelectorAll<HTMLElement>('a[href], button, input, select, textarea, summary, iframe, [tabindex="0"]')].filter((s) => s.offsetParent);
+    tabbedInto = stops[stops.indexOf(document.activeElement as HTMLElement) + (e.shiftKey ? -1 : 1)];
+  });
+  addEventListener('scroll', check, { passive: true });
+  addEventListener('blur', check);
+  demos.forEach((d) =>
+    d.addEventListener('load', () => {
+      [0, 500, 1500].forEach((ms) => setTimeout(check, ms));
+      setTimeout(() => (d.dataset.liveDemo = 'in use'), 4000); // it has settled, so stop watching it
+    }),
+  );
+</script>

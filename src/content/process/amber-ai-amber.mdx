@@ -1,0 +1,157 @@
+---
+---
+
+<Section title="the goal">
+
+Writers wanted help when they were stuck, not an AI that kept interrupting. The team had the model and a long feature list, and we decided together what the first version needed. My job was how AI should show up in it.
+
+  <Points items={[
+    { title: 'Pick the first version', text: 'Cut a long feature list down to what writers need first.' },
+    { title: 'AI on request', text: 'Help shows up when you ask, where your cursor is.' },
+    { title: 'One app, three places', text: 'Mac, iPhone and the web, with the same patterns.' },
+  ]} />
+</Section>
+
+<Section title="what writers said">
+
+I surveyed writers about how they draft and where AI tools get in the way. Three things came up.
+
+</Section>
+
+<Band>
+  <BigPairs stacked items={[
+    { title: 'ai tools interrupt', text: 'Suggestions popped up mid-sentence and broke focus.' },
+    { title: 'notes live everywhere', text: 'Character sheets in one app, research in a browser tab.' },
+    { title: 'chapters, not files', text: 'Writers think in chapters and scenes, not documents.' },
+  ]} />
+</Band>
+
+<Section title="where amber fits">
+
+Scrivener has structure but feels like a filing cabinet. Google Docs plus ChatGPT puts the AI in another tab. Sudowrite makes AI the main event. I wanted a calm, native app where AI shows up only where your cursor is.
+
+  <Ratings
+    caption="My ratings, out of three, on what writers told me matters."
+    criteria={['structure', 'ai help', 'focus']}
+    rows={[
+      { name: 'scrivener', scores: [{ score: 3, note: 'Chapters and scenes in a binder.' }, { score: 1, note: 'No AI built in.' }, { score: 2, note: 'Feels like a filing cabinet.' }] },
+      { name: 'docs + chatgpt', scores: [{ score: 1, note: 'One long document.' }, { score: 2, note: 'Strong, but in another tab.' }, { score: 1, note: 'Copy, switch tabs, paste back.' }] },
+      { name: 'sudowrite', scores: [{ score: 2, note: 'Built around the AI.' }, { score: 3, note: 'AI is the main event.' }, { score: 1, note: 'The AI is always on screen.' }] },
+      { name: 'amber', us: true, scores: [{ score: 3, note: 'Chapters drawn as pages.' }, { score: 3, note: 'Right at your cursor.' }, { score: 3, note: 'Quiet until you ask.' }] },
+    ]}
+  />
+</Section>
+
+<Section title="seven must-haves">
+
+The feature list was long. I asked one thing of each idea: does it help a writer who’s stuck, without bugging one who isn’t?
+
+  <Rules items={[
+    { title: 'ai acts only when you ask', text: 'Pop-ups broke people’s focus.' },
+    { title: 'one way in', text: 'A ¶ beside every paragraph, or Cmd K.' },
+    { title: 'the same three verbs', text: 'Learn them once, use them on every device.' },
+    { title: 'chapters look like pages', text: 'Writers think in chapters, not files.' },
+    { title: 'notes beside the story', text: 'They used to live in other apps and tabs.' },
+    { title: 'real mac and iphone controls', text: 'Nothing new to learn before you write.' },
+    { title: 'ask before deleting', text: 'You can’t undo losing a chapter.' },
+  ]} />
+</Section>
+
+<Section title="three stories to get right">
+
+I wrote what each job had to do before I drew it.
+
+  <Points items={[
+    { title: 'Ask without leaving the page', text: 'A novelist stuck on a scene can ask right where they’re writing. Cmd K opens the bar over the page, answers copy in one click, and Esc puts the cursor back.' },
+    { title: 'Draft the next paragraph', text: 'A novelist with a blank spot gets something to react to. The draft shows up in place, on any paragraph, and they can undo it.' },
+    { title: 'Keep the story bible in view', text: 'A novelist with a big cast keeps names and details right. Notes sit beside the page, pinned ones stay on top, and each chapter can have its own.' },
+  ]} />
+</Section>
+
+<Section title="one workspace, four parts">
+
+One manuscript, with everything the writer needs around it.
+
+  <Sitemap root="workspace" note="One manuscript" branches={[
+    { name: 'sections', note: 'On the left', items: [
+      { label: 'Chapters, drawn as pages' },
+      { label: 'Add one', kind: 'inline' },
+      { label: 'Rename it', kind: 'inline' },
+      { label: 'Delete it', kind: 'popup', note: 'Asks first' },
+    ] },
+    { name: 'the manuscript', note: 'In the middle, in New York', items: [
+      { label: 'The ¶ menu', kind: 'inline', note: 'Three verbs' },
+      { label: 'The Ask bar', kind: 'popup', note: 'Cmd K' },
+      { label: 'The recording bar', kind: 'inline', note: 'Write with voice' },
+    ] },
+    { name: 'notes and sources', note: 'On the right', items: [
+      { label: 'Pinned notes' },
+      { label: 'Notes for each section' },
+      { label: 'Sources' },
+    ] },
+    { name: 'setup', note: 'The first time', items: [
+      { label: 'What are you working on?', kind: 'page', note: 'One question. You can skip it.' },
+    ] },
+  ]} />
+</Section>
+
+<Section title="the first idea was wrong">
+
+It put the AI in a side chat. Writers had to copy text in and paste answers back, twice, every time they got stuck. So I moved the AI onto the page.
+
+  <UserFlow old title="before: a side chat" steps={[
+    { label: 'Get stuck on a paragraph', kind: 'start' },
+    { label: 'Open the chat' },
+    { label: 'Copy the paragraph in', flag: 'Leaves the page' },
+    { label: 'Ask and wait' },
+    { label: 'Paste the answer back', flag: 'Copy and paste, twice' },
+    { label: 'Get back to writing', kind: 'end' },
+  ]} />
+  <UserFlow title="after: in the page" steps={[
+    { label: 'Get stuck on a paragraph', kind: 'start' },
+    { label: 'Click ¶ or press Cmd K', flag: 'Right at the cursor' },
+    { label: 'Pick ask, edit or voice', kind: 'choice' },
+    { label: 'The answer shows up in place', flag: 'No copy and paste' },
+    { label: 'Keep writing', kind: 'end' },
+  ]} />
+</Section>
+
+<Section title="the handle won">
+
+I sketched both ideas before picking one. The ¶ handle won: one way in, and the same three verbs everywhere. Ask a question, edit and author, or write with voice.
+
+</Section>
+
+<Section title="on a mac">
+
+Chapters on the left, drawn as pages. The manuscript in the middle, in a serif. Notes and sources on the right, so the story bible stays in view. A blank workspace asks one question and lets you skip it.
+
+  <LiveDemo
+    src="https://itsamatterofflow.github.io/amber-prototype/"
+    title="Amber writing app, live demo"
+    height={820}
+    tip="Type in the story, click the ¶ beside a paragraph, or press Ctrl K (Cmd K on a Mac) to ask Amber something."
+    note="This is only a prototype. The answers are written ahead of time."
+  />
+</Section>
+
+<Section title="on an iphone">
+
+The same three verbs sit above the keyboard. Menus turn into sheets your thumb can reach, in the same order as on the Mac.
+
+  <Frame ratio="16 / 9" src="/brands/amber-ai/product/mobile-trio.jpg" label="Three Amber iPhone screens: home, ask and text formatting" />
+</Section>
+
+<Section title="where it ended up">
+
+A long feature list became seven requirements, designed for Mac and iPhone and working on the web. Every screen uses only design system tokens.
+
+</Section>
+
+<Section title="what i learned">
+
+One way in beats five. Using the same three verbs everywhere did more to teach the app than any onboarding could.
+
+Next up: a chat panel, sharing and moving chapters around.
+
+</Section>

@@ -1,0 +1,23 @@
+---
+// A journey across people or apps: a lane for each, a column for each stage. Shows who acts when, and the handoffs.
+// Phones get one list, and each card names its lane.
+interface Props {
+  lanes: { name: string; place: string }[];
+  stages: { name: string; lane: number; steps: string[]; handoff?: string }[]; // lane counts from 0
+}
+const { lanes, stages } = Astro.props;
+---
+
+<div class="journey" style={`--stages: ${stages.length}`}>
+  {stages.map((s, i) => <p class="journey__stage" style={`--c: ${i + 2}`} aria-hidden="true">{i + 1}. {s.name}</p>)}
+  {lanes.map((l, i) => <p class="journey__lane" style={`--r: ${i + 2}`} aria-hidden="true"><strong>{l.name}</strong><span>{l.place}</span></p>)}
+  <ol>
+    {stages.map((s, i) => (
+      <li style={`--r: ${s.lane + 2}; --c: ${i + 2}`}>
+        <p class="journey__where"><strong>{i + 1}. {s.name}</strong><span>{lanes[s.lane].name}, {lanes[s.lane].place}</span></p>
+        <ul>{s.steps.map((step) => <li>{step}</li>)}</ul>
+        {s.handoff && <p class="journey__handoff"><span aria-hidden="true">→</span> {s.handoff}</p>}
+      </li>
+    ))}
+  </ol>
+</div>

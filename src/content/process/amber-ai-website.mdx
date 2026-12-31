@@ -1,0 +1,74 @@
+---
+---
+
+<Section title="the outline">
+
+Most app sites describe the app. This one lets writers use it first. So every section had to do one job, and most of them had to do something, too.
+
+  <Rows items={[
+    { title: '1. hero', text: 'Let writers try it before they read about it.', aside: 'The working app' },
+    { title: '2. three writers', text: 'Show what happens after a question.', aside: 'A marker draws itself as you scroll' },
+    { title: '3. tonight', text: 'Show asking a question without leaving the page.', aside: 'The question types itself' },
+    { title: '4. tomorrow', text: 'Show it works on a phone, by voice.', aside: 'Pause, resume, replay' },
+    { title: '5. sunday', text: 'Give people who aren’t ready a reason to come back.', aside: 'An email sign-up' },
+    { title: '6. questions', text: 'Answer price, AI and privacy in plain words.', aside: 'Nothing to click, just read' },
+    { title: '7. last call', text: 'End on the line they wrote, not a slogan.', aside: 'Copy your line to share' },
+  ]} />
+</Section>
+
+<Section title="how each part works">
+
+Four interactions carry the page. Here’s each one, frame by frame. The highlight shows what changes.
+
+  <Storyboard
+    title="type your line"
+    text="The hero is the real app, not a picture of it. So the first thing you do on the page is write."
+    drawings="amber-site/type"
+    steps={['A sample line is waiting, so the page never looks empty.', 'Click it and the whole line is selected, ready to replace.', 'Type the last line of your own novel.', 'Amber’s question changes to fit what you wrote.']}
+  />
+  <Storyboard
+    title="get unstuck"
+    text="Amber asks. You write. Nothing lands on the page until you put it there."
+    drawings="amber-site/unstuck"
+    steps={['Not the right question? Ask for another.', 'A new one swaps in. Pick “Write my answer.”', 'An empty line opens under yours, with the cursor in it.', 'Your answer is now the next line of the book.']}
+  />
+  <Storyboard
+    title="one mark, three tools"
+    text="Every paragraph has a ¶ beside it. It’s how you ask, edit or talk without leaving the sentence."
+    drawings="amber-site/mark"
+    steps={['Click the ¶ beside a paragraph.', 'Three choices open right there.', 'Talk, and the words land one at a time.', 'Press stop and the sentence joins the page.']}
+  />
+  <Storyboard
+    title="your line follows you"
+    text="Whatever you typed at the top shows up in every section below, so the page keeps feeling like yours."
+    drawings="amber-site/week"
+    steps={['Top: the line you typed.', 'Tonight: a question types itself under your line, and the answer comes from the notes.', 'Tomorrow: a voice note adds to it. You can pause it.', 'Sunday: the email carries your line and the same question.']}
+  />
+  <Note>Storyboards redrawn from the finished page.</Note>
+</Section>
+
+<Section title="the wireframe">
+
+The numbers match the outline. The app takes up most of the first screen, and one line runs from the top of the page to the bottom.
+
+  <Frames columns="2.45fr 1fr">
+    <Drawing name="amber-site/wireframe-computer" caption="On a computer." />
+    <Drawing name="amber-site/wireframe-phone" caption="On a phone." />
+  </Frames>
+  <Note>Also redrawn from the finished page.</Note>
+</Section>
+
+<Section title="try it">
+
+Click the line and type your own. Then keep scrolling and watch it follow you through the week.
+
+  <BuiltDemo name="amber-site" part="Page" height={2729} phoneHeight={2879} note="This is only a prototype. The questions come from a short list, and the voice note is a sample." />
+  <Button label="open the full page" href="https://itsamatterofflow.github.io/amber-prototype/landing-page/" />
+</Section>
+
+<Section title="on a phone">
+
+The same page, one column. Scroll inside it to see all of it. The three writers are examples, and so are the prices.
+
+  <Frame width="420px" scroll={760} src="/brands/amber-ai/website/home-mobile.jpg" label="The whole Amber landing page on a phone" />
+</Section>

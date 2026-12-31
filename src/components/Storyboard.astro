@@ -1,0 +1,20 @@
+---
+// An interaction, frame by frame. Frame 1 uses the drawing called `${drawings}-1`, and so on.
+import Drawing from './Drawing.astro';
+
+interface Props {
+  title: string;
+  text: string;
+  drawings: string; // e.g. "amber-site/type"
+  steps: string[];
+}
+const { title, text, drawings, steps } = Astro.props;
+---
+
+<div class="storyboard">
+  <h3>{title}</h3>
+  <p>{text}</p>
+  <ol>
+    {steps.map((s, i) => <li><Drawing name={`${drawings}-${i + 1}`} /><p><strong>{i + 1}.</strong> {s}</p></li>)}
+  </ol>
+</div>

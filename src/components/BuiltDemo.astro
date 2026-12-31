@@ -3,16 +3,21 @@
 import Demo from '../demos/Demo.jsx';
 
 interface Props {
-  name: 'slink';
+  name: 'slink' | 'amber-site';
   part: string;
   note: string;
-  height: number; // how tall it is, so the page doesn't jump while it loads
-  phoneHeight: number;
+  height?: number; // how tall it is, so the page doesn't jump while it loads
+  phoneHeight?: number;
+  scroll?: string; // shows it in a window you scroll inside. The words name the window for screen readers.
 }
-const { name, part, note, height, phoneHeight } = Astro.props;
+const { name, part, note, height, phoneHeight, scroll } = Astro.props;
+const heights = height && `--height: ${height}px; --phone-height: ${phoneHeight ?? height}px`;
+const region = scroll ? { class: 'demo__window', tabindex: 0, role: 'region', 'aria-label': scroll } : {};
 ---
 
 <div class="demo">
-  <div class="frame" style={`--height: ${height}px; --phone-height: ${phoneHeight}px`}><Demo client:visible={{ rootMargin: '600px' }} name={name} part={part} /></div>
+  <div class="frame" style={heights}>
+    <div {...region}><Demo client:visible={{ rootMargin: '600px' }} name={name} part={part} /></div>
+  </div>
   <p class="small-print">{note}</p>
 </div>

@@ -1,0 +1,46 @@
+---
+// A sitemap: one root, then branches. kind says how a part opens. later tags a part planned for a later version.
+interface Props {
+  root: string;
+  note?: string;
+  caption?: string;
+  branches: {
+    name: string;
+    note?: string;
+    later?: string;
+    items: { label: string; note?: string; kind?: 'inline' | 'popup' | 'page'; later?: string }[];
+  }[];
+}
+const { root, note, caption, branches } = Astro.props;
+const all = branches.flatMap((b) => b.items);
+const used = new Set(all.map((i) => i.kind));
+const later = [...branches, ...all].find((i) => i.later)?.later;
+const KINDS = { page: 'a new page', inline: 'opens in place', popup: 'a pop-up' } as const;
+const key = [
+  ...Object.entries(KINDS).filter(([k]) => used.has(k as keyof typeof KINDS)),
+  ...(later ? [['later', `planned for ${later}`]] : []),
+];
+---
+
+<figure class="sitemap">
+  <p class="sitemap__root"><strong>{root}</strong>{note && <span>{note}</span>}</p>
+  <ul class="sitemap__branches" style={`--n: ${branches.length}`}>
+    {branches.map((b) => (
+      <li class:list={{ 'is-later': b.later }}>
+        <h3>{b.name}{b.note && <span>{b.note}</span>}</h3>
+        <ul>
+          {b.items.map((i) => (
+            <li class:list={['map-box', i.kind && `is-${i.kind}`, (i.later ?? b.later) && 'is-later']}>
+              <strong>{i.label}</strong>
+              {i.note && <span>{i.note}</span>}
+              {i.kind && <span class="visually-hidden">{KINDS[i.kind]}</span>}
+              {(i.later ?? b.later) && <span class="visually-hidden">Planned for {i.later ?? b.later}</span>}
+            </li>
+          ))}
+        </ul>
+      </li>
+    ))}
+  </ul>
+  {key.length > 0 && <ul class="map-key">{key.map(([k, text]) => <li><i class={`is-${k}`} />{text}</li>)}</ul>}
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

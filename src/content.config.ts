@@ -83,7 +83,7 @@ const projects = defineCollection({
         thumb: z.string().optional(), // picture on the brand page, if it isn't the cover
         thumbLabel: z.string().optional(),
         button, // the primary button. The second one links the short and long pages.
-        next: z.object({ cue: z.string(), brand: z.string().optional() }).optional(), // changes the words over the next project. brand: sends people to that brand instead
+        next: z.object({ cue: z.string().optional(), brand: z.string().optional(), project: z.string().optional() }).optional(), // changes the words over the next project. brand or project: sends people there instead
         whole: z.string(), // what the long page adds, under "want the whole story?"
       })
       .optional(),

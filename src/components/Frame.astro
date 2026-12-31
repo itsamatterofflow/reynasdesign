@@ -11,18 +11,20 @@ interface Props {
   whole?: boolean;
   center?: boolean; // crop around the middle instead
   width?: string; // widest it can get, e.g. "640px"
+  scroll?: number; // for a very tall picture: shows it in a window this many pixels high that you scroll inside
   eager?: boolean; // for the picture at the top of a page
 }
-const { src, label, caption, ratio = '16 / 10', whole = false, center = false, width, eager = false } = Astro.props;
+const { src, label, caption, ratio = '16 / 10', whole = false, center = false, width, scroll, eager = false } = Astro.props;
+const region = scroll ? { tabindex: 0, role: 'region', 'aria-label': `${label}. Scroll to see all of it.`, style: `height: ${scroll}px` } : {};
 ---
 
 <figure style={width && `max-width: ${width}`}>
-  <div class="frame">
+  <div class:list={['frame', scroll && 'frame--scroll']} {...region}>
     <img
       src={url(src)}
       alt={label}
       class:list={{ 'is-whole': whole, 'is-centered': center }}
-      style={`aspect-ratio: ${ratio}`}
+      style={`aspect-ratio: ${scroll ? 'auto' : ratio}`}
       loading={eager ? 'eager' : 'lazy'}
     />
   </div>

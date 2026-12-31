@@ -1,0 +1,10 @@
+---
+// Two real numbers to compare, very large, for example before and after.
+interface Props {
+  items: { value: string; text: string }[];
+}
+---
+
+<ul class="big-numbers">
+  {Astro.props.items.map((i) => <li><strong>{i.value}</strong><span>{i.text}</span></li>)}
+</ul>

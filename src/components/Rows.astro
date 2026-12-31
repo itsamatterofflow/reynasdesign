@@ -1,10 +1,12 @@
 ---
-// A list with a label on the left and the detail on the right.
+// A list with a label on the left and the detail on the right. aside adds a third column. big makes the labels huge.
 interface Props {
-  items: { title: string; text: string }[];
+  items: { title: string; text: string; aside?: string }[];
+  big?: boolean;
 }
+const { items, big = false } = Astro.props;
 ---
 
-<ul class="rows">
-  {Astro.props.items.map((i) => <li><strong>{i.title}</strong><span>{i.text}</span></li>)}
+<ul class:list={['rows', big && 'rows--big', items.some((i) => i.aside) && 'rows--aside']}>
+  {items.map((i) => <li><strong>{i.title}</strong><span>{i.text}</span>{i.aside && <span>{i.aside}</span>}</li>)}
 </ul>

@@ -1,0 +1,17 @@
+---
+// A drawing from src/drawings, placed in the page so it follows the primary color (use class="loud" in the file).
+// Its alt text is the aria-label in the file.
+interface Props {
+  name: string; // path without .svg, e.g. "amber-site/type-1"
+  caption?: string;
+}
+const { name, caption } = Astro.props;
+const files = import.meta.glob<string>('../drawings/**/*.svg', { query: '?raw', import: 'default', eager: true });
+const svg = files[`../drawings/${name}.svg`];
+if (!svg) throw new Error(`No drawing at src/drawings/${name}.svg`);
+---
+
+<figure>
+  <div class="frame" set:html={svg} />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

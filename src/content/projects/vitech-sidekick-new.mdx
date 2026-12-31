@@ -65,12 +65,16 @@ Vitech makes GENESYS, a modeling tool for systems engineers. But the people who 
     other="Keep the team’s progress up front and one long form."
     mine="Home is now a list of your own work, and the form has a step list so you know where you are."
   />
-  <Frames columns="repeat(2, minmax(0, 1fr))">
-    <Frame src="/brands/vitech/sidekick/final-home.jpg" label="First version: charts of team progress above several tables" caption="Before: how is the team doing?" />
-    <Frame src="/brands/vitech/sidekick/updated-home-v2.jpg" label="Sidekick home page: a list of your own reviews and comments" caption="After: what do I need to do?" />
-    <Frame src="/brands/vitech/sidekick/final-review-builder-v2.jpg" label="First version: one long form with a publish button" caption="Before: keep scrolling." />
-    <Frame src="/brands/vitech/sidekick/updated-review-builder.jpg" label="Second version: the form with a step list on the right" caption="After: one step at a time." />
-  </Frames>
+  <ScreenTabs label="Before and after" pages={[
+    { name: 'home', stages: [
+      { name: 'before', src: '/brands/vitech/sidekick/final-home.jpg', label: 'First version: charts of team progress above several tables', note: 'How is the team doing?' },
+      { name: 'after', src: '/brands/vitech/sidekick/updated-home-v2.jpg', label: 'Sidekick home page: a list of your own reviews and comments', note: 'What do I need to do?' },
+    ] },
+    { name: 'review builder', stages: [
+      { name: 'before', src: '/brands/vitech/sidekick/final-review-builder-v2.jpg', label: 'First version: one long form with a publish button', note: 'Keep scrolling.' },
+      { name: 'after', src: '/brands/vitech/sidekick/updated-review-builder.jpg', label: 'Second version: the form with a step list on the right', note: 'One step at a time.' },
+    ] },
+  ]} />
 </Section>
 
 <Section title="what i learned">

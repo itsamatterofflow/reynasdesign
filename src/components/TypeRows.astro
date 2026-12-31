@@ -1,7 +1,7 @@
 ---
-// A brand's typefaces, each with a sample. name labels the style, if it isn't the font. Load the fonts with `fonts` in the project's frontmatter.
+// A brand's typefaces, each with a sample. name labels the style, if it isn't the font. fallback is what shows when the font isn't on the reader's computer. Load the fonts with `fonts` in the project's frontmatter.
 interface Props {
-  items: { name?: string; font: string; use: string; sample: string; weight: number; size: string }[];
+  items: { name?: string; font: string; fallback?: string; use: string; sample: string; weight: number; size: string }[];
 }
 ---
 
@@ -9,7 +9,7 @@ interface Props {
   {Astro.props.items.map((t) => (
     <div>
       <p><strong>{t.name ?? t.font}</strong>{t.use}</p>
-      <p class="type-rows__sample" style={`font-family: '${t.font}', sans-serif; font-weight: ${t.weight}; font-size: ${t.size}`}>{t.sample}</p>
+      <p class="type-rows__sample" style={`font-family: '${t.font}', ${t.fallback ?? 'sans-serif'}; font-weight: ${t.weight}; font-size: ${t.size}`}>{t.sample}</p>
     </div>
   ))}
 </div>

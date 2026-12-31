@@ -1,103 +1,73 @@
 ---
 title: Amber design system
-headline: Apple's design language, warmed up, so a small team could ship fast without drifting.
+headline: A fully native Apple system, warmed up for writers.
 brand: amber-ai
 type: Design System
 order: 2
-summary: Light and dark tokens named like Apple's, 12 components with every state, and an accessibility fix the Figma file needed.
-tldr:
-  problem: "Amber had to feel at home on a Mac and an iPhone, and a small team needed one source of truth so screens didn't drift apart."
-  did: "I named tokens the way Apple does, warmed them with the brand, built 12 components with every state and coded them in React."
-  result: "The system became the base for every Amber screen on Mac, iPhone and the web."
-role: Lead product designer
-tools: [Figma, React, Claude Code]
+summary: Light and dark tokens named like Apple's, 12 components with every state, and a gray people can read.
 cover: /brands/amber-ai/design-system/cover.jpg
-coverLabel: Amber design system page with the Ask bar and paragraph menu
-demo: https://itsamatterofflow.github.io/amber-prototype/design-system.html
-demoTips: [Pick a component on the left, Change its props below, Switch to Docs, Try the dark theme]
-process: [Audit, Define, Design, Build, Adopt]
-builtOn: [amber-ai-brand]
-links:
-  - label: Learn more
-    href: '#study'
-  - label: Open full screen
-    href: https://itsamatterofflow.github.io/amber-prototype/design-system.html
+coverLabel: Welcome page of the Amber design system
+page:
+  name: amber system
+  short: system
+  line: a fully native apple system, warmed up for writers.
+  blurb: A fully native Apple system, warmed up for writers.
+  facts:
+    - { label: role, value: Lead product designer }
+    - { label: status, value: In use in the app }
+    - { label: tools, value: 'Figma, React, Claude Code' }
+    - { label: client, value: '', brand: true }
+  button: { label: try the system, href: https://itsamatterofflow.github.io/amber-prototype/design-system.html }
+  stats:
+    - { value: '12', label: 'components, every state' }
+    - { value: '2', label: 'themes, light and dark' }
+    - { value: 3.8 to 6.2, label: small text contrast }
+  next: { project: amber-ai-brand }
+  whole: All 12 parts, the three rules behind them and the Ask bar up close.
 ---
 
-## The goal
+<Section title="one app, three places to write">
 
-Amber had to feel at home on a Mac and an iPhone. Writers shouldn't have to learn a new set of controls just to write. A small team also needed one source of truth, so screens didn't drift apart.
+Amber runs on Mac, iPhone and the web. It needed one set of parts that writers could use without thinking and developers could find without asking.
 
-<Grid cols={3}>
-  <Card title="Feel native" text="Apple's controls and names, so nothing feels new." />
-  <Card title="Ship fast" text="Build a screen from parts, not from scratch." />
-  <Card title="Pass AA" text="Readable in light and dark, at every size." />
-</Grid>
+</Section>
 
-## Why Apple's patterns
+<Section title="built on apple’s standards">
+  <Decision
+    problem="Writers shouldn’t have to learn new controls just to write."
+    other="Invent new controls, with new names for them."
+    mine="A native system on Apple’s font, spacing and color tokens. Only the colors changed, to Amber’s paper and gold."
+  />
+  <LiveDemo src="/playground/amber/" title="Amber Ask bar, live demo" height={600} note="This is only a prototype. It’s the Ask bar, in every state." />
+</Section>
 
-I named tokens the way Apple does (primary, secondary, tertiary) and used SF type, then tinted everything with the brand's parchment and amber. A developer who knows Apple's system already knows where things go.
+<Section title="the book has its own voice">
+  <Decision
+    problem="The writing and the buttons do different jobs, so they shouldn’t sound the same."
+    other="Use one font for everything. It would have been simpler."
+    mine="The book is set in New York and the controls in SF Pro. Writing feels like a book, and buttons feel like buttons."
+  />
+  <TypeRows items={[
+    { font: 'New York', fallback: 'ui-serif, Georgia, serif', use: 'The manuscript', sample: 'Chapter Three', weight: 700, size: 'clamp(34px, 5vw, 72px)' },
+    { font: 'New York', fallback: 'ui-serif, Georgia, serif', use: 'What you write', sample: 'The lamp was still warm when she found the letter.', weight: 400, size: 'clamp(24px, 2.8vw, 40px)' },
+    { font: 'SF Pro', fallback: '-apple-system, system-ui, sans-serif', use: 'Everything you click', sample: 'Ask Amber a question', weight: 600, size: 'clamp(24px, 2.8vw, 40px)' },
+  ]} />
+</Section>
 
-## Three principles
+<Section title="a gray people can read">
+  <Decision
+    problem="Small text in the Figma file scored 3.8 on Amber’s paper. Readable text needs 4.5."
+    other="Leave it alone and match the file."
+    mine="A darker gray, just for small text. It scores 6.2."
+  />
+  <BigNumbers items={[
+    { value: '3.8', text: 'The gray in the Figma file. Too light for small text.' },
+    { value: '6.2', text: 'The darker one I added. Easy to read.' },
+  ]} />
+</Section>
 
-<Grid cols={3}>
-  <Card title="The manuscript is the loudest thing" text="Chrome stays neutral and small." />
-  <Card title="AI waits to be asked" text="One bar, one menu, three verbs." />
-  <Card title="Native first, warm second" text="Apple patterns, Amber palette." />
-</Grid>
+<Section title="what came out of it">
 
-## Methodology
+12 components with every state, in light and dark. Each one has its own guide, so nobody has to ask me how it works.
 
-Before designing anything, I picked a method. I used Atomic Design by Brad Frost: small pieces combine into larger ones, which combine into full screens. That way a new feature starts from parts that are already built and tested.
-
-<AtomicLevels caption="Atomic Design, a method by Brad Frost, applied to Amber." levels={[
-  { name: 'Atoms', examples: 'Button, template chip, text field, tab item' },
-  { name: 'Molecules', examples: 'Alert, section thumbnail, stats, options menu' },
-  { name: 'Organisms', examples: 'Ask Amber bar, recording bar, notes panel, bottom sheet' },
-  { name: 'Templates', examples: 'Writing space layout' },
-  { name: 'Pages', examples: 'Amber prototype screens' },
-]} />
-
-## Color tokens
-
-Every color has a role name, and light and dark share the same names. Swapping themes swaps values, never names.
-
-<Palette colors={[
-  { name: 'background/primary', hex: '#FBFAF8', use: 'The page, clickable surfaces' },
-  { name: 'background/secondary', hex: '#E4E0D3', use: 'Borders and dividers' },
-  { name: 'brand/primary', hex: '#362F15', use: 'Links and primary actions' },
-  { name: 'text/primary', hex: '#443F2D', use: 'Main text' },
-  { name: 'text/secondary-aa', hex: '#665E46', use: 'Small secondary text' },
-]} />
-
-## Type scale
-
-Apple's text styles for the interface, and New York for the manuscript.
-
-<TypeScale color="#443F2D" styles={[
-  { name: 'Large Title', family: 'SF Pro', size: 26, weight: 700, lineHeight: 32, sample: 'Welcome to Amber', use: 'Window titles' },
-  { name: 'Title 2', family: 'SF Pro', size: 17, weight: 700, lineHeight: 22, sample: 'Notes', use: 'Section heads' },
-  { name: 'Body', family: 'SF Pro', size: 13, weight: 400, lineHeight: 16, sample: 'Ask Amber a question', use: 'Default interface text' },
-  { name: 'Callout', family: 'SF Pro', size: 12, weight: 590, lineHeight: 15, sample: 'Add Context', use: 'Buttons' },
-  { name: 'Subheadline', family: 'SF Pro', size: 11, weight: 590, lineHeight: 14, sample: 'Chapter 3', use: 'Tab labels, thumbnail titles' },
-  { name: 'Editor heading', family: 'New York', size: 24, weight: 700, lineHeight: 30, sample: 'Chapter Three', use: 'Headings in the manuscript' },
-  { name: 'Editor body', family: 'New York', size: 15, weight: 400, lineHeight: 20, sample: 'The lamp was still warm when she found the letter.', use: 'Manuscript text' },
-]} />
-
-## Components
-
-Twelve components, each with docs, do and don't pairs and accessibility notes.
-
-## Built in code
-
-I turned the Figma variables into CSS tokens and built the components in React. Every screen in the Amber prototype uses only system tokens.
-
-The Ask bar is the heart of the system, so you can try it here. It's the real component from the prototype: one bar for questions and commands, reached from the ¶ handle on any paragraph or from Cmd K.
-
-<Playground src="/playground/amber" title="Amber Ask bar playground" height={600} caption="Try it: hover a paragraph and click ¶, press Cmd K, or pick something from Try these. Switch to dark to see the same tokens in the dark theme." />
-
-## Next
-
-{/* Add what the team did with the system, or what you'd add next. */}
-
-The system became the base for every Amber screen on Mac, iPhone and the web.
+</Section>

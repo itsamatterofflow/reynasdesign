@@ -1,0 +1,84 @@
+---
+// Screens one at a time, with a strip of small ones to jump around. Click the big one to see it full size.
+// flag marks a problem on a screen. Its box is [left, top, width, height] in percent.
+import { url } from '../lib/url';
+
+interface Props {
+  label: string;
+  slides: { src: string; label: string; caption: string; flag?: { text: string; box: [number, number, number, number] } }[];
+}
+const { label, slides } = Astro.props;
+const n = slides.length;
+---
+
+<div class="slideshow" data-slideshow role="group" aria-roledescription="carousel" aria-label={label}>
+  {slides.map((s, i) => (
+    <div class="slideshow__slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${n}`} hidden={i !== 0}>
+      <div class="frame">
+        <button type="button" class="slideshow__open" aria-label={`See it full size: ${s.label}`}>
+          <img src={url(s.src)} alt={s.label} loading="lazy" />
+          {s.flag && <i style={`left: ${s.flag.box[0]}%; top: ${s.flag.box[1]}%; width: ${s.flag.box[2]}%; height: ${s.flag.box[3]}%`} />}
+        </button>
+      </div>
+      <p class="slideshow__caption"><strong>{i + 1}. {s.caption}</strong>{s.flag && <mark>{s.flag.text}</mark>}</p>
+    </div>
+  ))}
+  <div class="slideshow__nav">
+    <button type="button" class="button button--small" data-go="-1">back</button>
+    <button type="button" class="button button--small" data-go="1">next</button>
+  </div>
+  <ol>
+    {slides.map((s, i) => (
+      <li>
+        <button type="button" aria-label={`Screen ${i + 1}: ${s.caption}`} aria-current={i === 0 ? 'true' : undefined}>
+          <img src={url(s.src)} alt="" loading="lazy" /><span aria-hidden="true">{i + 1}</span>
+        </button>
+      </li>
+    ))}
+  </ol>
+  <p class="visually-hidden" aria-live="polite"></p>
+  <dialog aria-label={`${label}, full size`}>
+    <div></div>
+    <p></p>
+    <button type="button" class="button button--small">close</button>
+  </dialog>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-slideshow]').forEach((root) => {
+    const slides = [...root.querySelectorAll<HTMLElement>('.slideshow__slide')];
+    const thumbs = [...root.querySelectorAll<HTMLButtonElement>('ol button')];
+    const live = root.querySelector('[aria-live]')!;
+    const dialog = root.querySelector('dialog')!;
+    let now = 0;
+    const show = (to: number) => {
+      now = (to + slides.length) % slides.length;
+      slides.forEach((s, i) => (s.hidden = i !== now));
+      thumbs.forEach((t, i) => (i === now ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current')));
+      live.textContent = slides[now].querySelector('.slideshow__caption')!.textContent;
+      if (dialog.open) fill();
+    };
+    const fill = () => {
+      dialog.querySelector('div')!.innerHTML = slides[now].querySelector('.slideshow__open')!.innerHTML;
+      dialog.querySelector('img')!.loading = 'eager';
+      dialog.querySelector('p')!.innerHTML = slides[now].querySelector('.slideshow__caption')!.innerHTML;
+    };
+    root.querySelectorAll<HTMLElement>('[data-go]').forEach((b) => b.addEventListener('click', () => show(now + Number(b.dataset.go))));
+    thumbs.forEach((t, i) => t.addEventListener('click', () => show(i)));
+    root.querySelectorAll('.slideshow__open').forEach((b) =>
+      b.addEventListener('click', () => {
+        fill();
+        dialog.showModal();
+      }),
+    );
+    dialog.querySelector('button')!.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
+    root.addEventListener('keydown', (e) => {
+      const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      show(now + step);
+      if (document.activeElement?.closest('ol')) thumbs[now].focus();
+    });
+  });
+</script>

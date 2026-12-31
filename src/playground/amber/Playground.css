@@ -190,3 +190,26 @@ button {
   font: var(--text-callout);
   color: var(--text-secondary-aa);
 }
+@media (max-width: 820px) {
+  .pg {
+    height: auto;
+    min-height: 100vh;
+  }
+  .pg__bar {
+    flex-wrap: wrap;
+  }
+  .pg__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pg__page {
+    height: 480px;
+    padding: 0 14px 120px 44px;
+  }
+  .pg__try {
+    border-left: 0;
+    border-top: 1px solid var(--bg-secondary);
+  }
+  .pg__try button {
+    min-height: 44px;
+  }
+}
