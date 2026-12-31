@@ -5,6 +5,7 @@ import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { getProjects, projectHref } from '../lib/content';
 import { url } from '../lib/url';
+import { email } from '../lib/site';
 
 const page = (await getEntry('pages', 'home'))!.data;
 const prints = (await getProjects()).filter((p) => p.data.home).sort((a, b) => a.data.home!.order - b.data.home!.order);
@@ -40,11 +41,18 @@ const first = prints[0];
       <button class="button" type="button" id="next-print">next one</button>
     </div>
   </section>
-  <nav class="landing__jump" aria-label="Jump to a project">
-    {prints.map((p, i) => (
-      <button type="button" data-show={i} aria-pressed={i === 0 ? 'true' : 'false'}>{p.data.home!.name}</button>
-    ))}
-  </nav>
+  <div class="landing__foot">
+    <nav class="landing__jump" aria-label="Jump to a project">
+      {prints.map((p, i) => (
+        <button type="button" data-show={i} aria-pressed={i === 0 ? 'true' : 'false'}>{p.data.home!.name}</button>
+      ))}
+    </nav>
+    <nav class="landing__links" aria-label="Main">
+      <a href={url('/work/')}>all work</a>
+      <a href={url('/about/')}>about</a>
+      <a href={`mailto:${email}`}>hire me</a>
+    </nav>
+  </div>
 </Base>
 
 <script>

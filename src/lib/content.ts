@@ -7,11 +7,34 @@ export async function getBrands() {
   return (await getCollection('brands', (b) => !b.data.hidden)).sort((a, b) => a.data.order - b.data.order);
 }
 
-export async function getProjects() {
+// Every project on the site, plus new versions that are waiting (see `replaces`)
+async function getAllProjects() {
   const rank = Object.fromEntries((await getBrands()).map((b) => [b.id, b.data.order]));
   return (await getCollection('projects', (p) => p.data.brand in rank && !p.data.hidden)).sort((a, b) =>
     a.data.brand === b.data.brand ? a.data.order - b.data.order : (rank[a.data.brand] ?? 99) - (rank[b.data.brand] ?? 99),
   );
+}
+
+export async function getProjects() {
+  return (await getAllProjects()).filter((p) => !p.data.replaces);
+}
+
+// Projects in the new design. Waiting versions only get a page with `npm run dev`, or with PREVIEW=1 on a build.
+export async function getNewPages() {
+  const preview = import.meta.env.DEV || process.env.PREVIEW === '1';
+  return (await getAllProjects()).filter((p) => p.data.status === 'published' && p.data.page && (preview || !p.data.replaces));
+}
+
+// The words and picture for a project's card on its brand page
+export async function getCard(project: Project) {
+  const waiting = (await getAllProjects()).find((p) => p.data.replaces === project.id);
+  const { page, title, headline, cover, coverLabel } = (waiting ?? project).data;
+  return {
+    name: page?.short ?? title,
+    blurb: page?.blurb ?? headline,
+    image: page?.thumb ?? cover!,
+    imageLabel: page?.thumbLabel ?? coverLabel,
+  };
 }
 
 export async function getBrandProjects(brand: string) {
@@ -25,6 +48,6 @@ export const brandHref = (id: string) => `/brands/${id}/`;
 // The project after this one in its brand. The last one goes back to the first.
 export async function getNextProject(project: Project) {
   const all = (await getBrandProjects(project.data.brand)).filter((p) => p.data.status === 'published');
-  const i = all.findIndex((p) => p.id === project.id);
+  const i = all.findIndex((p) => p.id === (project.data.replaces ?? project.id));
   return { next: all[(i + 1) % all.length], isLast: i === all.length - 1 };
 }

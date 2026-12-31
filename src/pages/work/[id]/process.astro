@@ -2,11 +2,10 @@
 // The long page: how the project went, step by step. Its words are in src/content/process.
 import { getEntry } from 'astro:content';
 import CaseStudy from '../../../components/CaseStudy.astro';
-import { getProjects } from '../../../lib/content';
+import { getNewPages } from '../../../lib/content';
 
 export async function getStaticPaths() {
-  const projects = (await getProjects()).filter((p) => p.data.status === 'published' && p.data.page);
-  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+  return (await getNewPages()).map((project) => ({ params: { id: project.id }, props: { project } }));
 }
 const { project } = Astro.props;
 const process = await getEntry('process', project.id);

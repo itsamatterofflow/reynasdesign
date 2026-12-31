@@ -41,6 +41,13 @@ Schemas live in `src/content.config.ts`. Read it before adding fields.
      `src/components/mdx.ts`, `DESIGN-SYSTEM.md` and `src/pages/design-system.astro`.
 5. Run `npm run build`.
 
+## Trying a new version of a live page
+
+Add the new version as its own project file with `replaces: <project-id>`, and its long page in
+`src/content/process/`. It shows at `/work/<new-id>/` with `npm run dev`, but never on the live site.
+To put it live, move its contents into the old files, take out `replaces` and delete the new ones.
+The Sidekick pages are waiting this way (`vitech-sidekick-new`).
+
 ## Writing rules (Reyna's voice)
 
 - First person, plain words, short sentences. 12th grade reading level or lower.

@@ -1,0 +1,18 @@
+---
+// The people a project is for, in short: what they do, want and dislike. For a person with a quote, use Personas.
+interface Props {
+  items: { name: string; role: string; about: string; wants: string; dislikes: string }[];
+}
+---
+
+<ul class="people">
+  {Astro.props.items.map((p) => (
+    <li>
+      <h3>{p.name}</h3>
+      <p class="people__role">{p.role}</p>
+      <p>{p.about}</p>
+      <p><strong>Wants:</strong> {p.wants}</p>
+      <p><strong>Dislikes:</strong> {p.dislikes}</p>
+    </li>
+  ))}
+</ul>

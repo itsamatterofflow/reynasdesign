@@ -2,8 +2,9 @@
 // Framed pictures side by side. min is the narrowest a picture gets before the row wraps.
 interface Props {
   min?: number;
+  columns?: string; // sets the widths, e.g. "1.67fr 1fr". Phones still get one column.
 }
-const { min = 300 } = Astro.props;
+const { min = 300, columns } = Astro.props;
 ---
 
-<div class="frames" style={`--min: ${min}px`}><slot /></div>
+<div class:list={['frames', columns && 'frames--set']} style={`--min: ${min}px${columns ? `; --columns: ${columns}` : ''}`}><slot /></div>

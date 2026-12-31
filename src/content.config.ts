@@ -12,8 +12,9 @@ const button = z.object({ label: z.string(), href: z.string() });
 const hero = {
   name: z.string(), // the giant word, e.g. "landing page"
   line: z.string(), // one sentence under it
-  facts: z.array(z.object({ label: z.string(), value: z.string(), brand: z.boolean().default(false) })), // brand: true adds a link to the brand after the value
+  facts: z.array(z.object({ label: z.string(), value: z.string(), brand: z.boolean().default(false), mark: z.boolean().default(false) })), // brand: true adds a link to the brand after the value. mark: true highlights it
   stats: z.array(z.object({ value: z.string(), label: z.string() })).default([]), // real numbers only
+  note: z.string().optional(), // small print under the buttons
 };
 
 const brands = defineCollection({
@@ -33,6 +34,7 @@ const brands = defineCollection({
     page: z
       .object({
         ...hero,
+        wide: z.boolean().default(false), // a 16:9 picture that sits higher
         buttons: z.array(button),
         quote: z.object({ text: z.string(), who: z.string(), after: z.string() }).optional(), // a real quote
       })
@@ -71,6 +73,7 @@ const projects = defineCollection({
     home: z
       .object({ order: z.number(), name: z.string(), line: z.string(), role: z.string(), image: z.string() })
       .optional(),
+    replaces: z.string().optional(), // a new version waiting for Reyna's OK. Only shows with `npm run dev`. See CLAUDE.md.
     // The new design. A project without it still shows in the old look.
     page: z
       .object({
@@ -80,6 +83,7 @@ const projects = defineCollection({
         thumb: z.string().optional(), // picture on the brand page, if it isn't the cover
         thumbLabel: z.string().optional(),
         button, // the primary button. The second one links the short and long pages.
+        next: z.object({ cue: z.string(), brand: z.string().optional() }).optional(), // changes the words over the next project. brand: sends people to that brand instead
         whole: z.string(), // what the long page adds, under "want the whole story?"
       })
       .optional(),

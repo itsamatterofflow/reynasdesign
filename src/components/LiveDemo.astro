@@ -8,13 +8,15 @@ interface Props {
   tip?: string; // what to try, above the demo
   note?: string;
   height?: number;
+  button?: boolean; // a big "open full screen" button in place of the link
 }
-const { src, title, tip, note = 'This is only a prototype. Nothing you type is sent anywhere.', height = 760 } = Astro.props;
+const { src, title, tip, note = 'This is only a prototype. Nothing you type is sent anywhere.', height = 760, button = false } = Astro.props;
 ---
 
 <div class="demo">
   {tip && <p class="demo__tip">{tip}</p>}
   <div class="frame"><iframe src={url(src)} title={title} loading="lazy" style={`--height: ${height}px`}></iframe></div>
+  {button && <p class="action"><a class="button" href={url(src)}>open full screen</a></p>}
   <p class="small-print">{note}</p>
-  <a class="demo__link" href={url(src)}>open the demo</a>
+  {!button && <a class="demo__link" href={url(src)}>open the demo</a>}
 </div>

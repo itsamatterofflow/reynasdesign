@@ -1,0 +1,21 @@
+---
+// Notes on each competitor, folded away until someone opens them.
+interface Props {
+  title: string;
+  items: { name: string; good: string; short: string }[];
+}
+const { title, items } = Astro.props;
+---
+
+<details class="tool-notes">
+  <summary>{title}</summary>
+  <ul>
+    {items.map((i) => (
+      <li>
+        <strong>{i.name}</strong>
+        <p><b>Good at:</b> {i.good}</p>
+        <p><b>Falls short:</b> {i.short}</p>
+      </li>
+    ))}
+  </ul>
+</details>

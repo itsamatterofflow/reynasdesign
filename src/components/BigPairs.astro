@@ -1,10 +1,11 @@
 ---
-// Big lines, each with a short answer beside it. Goes in a <Band>.
+// Big lines, each with a short answer beside it, or under it with stacked. Goes in a <Band>.
 interface Props {
   items: { title: string; text: string }[];
+  stacked?: boolean;
 }
 ---
 
-<ul class="big-pairs">
+<ul class:list={['big-pairs', Astro.props.stacked && 'big-pairs--stacked']}>
   {Astro.props.items.map((i) => <li><strong>{i.title}</strong><span>{i.text}</span></li>)}
 </ul>

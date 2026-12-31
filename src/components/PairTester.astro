@@ -1,0 +1,54 @@
+---
+// Pick two blues from Vision's scale and see if small text passes.
+import { checkPair, label, readable, steps, tint } from '../lib/tints';
+
+const start = { background: 190, text: 100 };
+const pair = checkPair(start.background, start.text);
+---
+
+<div class="pair-tester" data-background={start.background} data-text={start.text}>
+  <div class="pair-tester__result" aria-live="polite" style={`background: ${pair.background}; color: ${pair.color}`}>
+    <strong>{pair.result}</strong>
+    <span>{pair.line}</span>
+  </div>
+  {(['background', 'text'] as const).map((kind) => (
+    <>
+      <p id={`pair-${kind}`}>{kind === 'text' ? 'Text' : 'Background'}</p>
+      <div class="pair-tester__steps" role="group" aria-labelledby={`pair-${kind}`}>
+        {steps.map((n) => (
+          <button
+            type="button"
+            data-kind={kind}
+            data-step={n}
+            aria-pressed={n === start[kind] ? 'true' : 'false'}
+            aria-label={`${label(n)} ${kind}`}
+            style={`background: ${tint(n)}; color: ${readable(tint(n))}`}
+          >
+            {String(n).padStart(3, '0')}
+          </button>
+        ))}
+      </div>
+    </>
+  ))}
+</div>
+
+<script>
+  import { checkPair } from '../lib/tints';
+
+  document.querySelectorAll<HTMLElement>('.pair-tester').forEach((tester) => {
+    const result = tester.querySelector<HTMLElement>('.pair-tester__result')!;
+    tester.addEventListener('click', (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>('button[data-step]');
+      if (!button) return;
+      tester.dataset[button.dataset.kind!] = button.dataset.step;
+      tester
+        .querySelectorAll(`[data-kind="${button.dataset.kind}"]`)
+        .forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+      const pair = checkPair(Number(tester.dataset.background), Number(tester.dataset.text));
+      result.style.background = pair.background;
+      result.style.color = pair.color;
+      result.children[0].textContent = pair.result;
+      result.children[1].textContent = pair.line;
+    });
+  });
+</script>

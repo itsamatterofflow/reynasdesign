@@ -1,0 +1,16 @@
+---
+// Color pairs shown on themselves, with the contrast result.
+interface Props {
+  items: { result: string; background: string; color: string; text: string; note: string }[];
+}
+---
+
+<ul class="contrast-cards">
+  {Astro.props.items.map((i) => (
+    <li style={`background: ${i.background}; color: ${i.color}`}>
+      <strong>{i.result}</strong>
+      <span>{i.text}</span>
+      <span style="color: #fff">{i.note}</span>
+    </li>
+  ))}
+</ul>

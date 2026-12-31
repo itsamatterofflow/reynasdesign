@@ -4,12 +4,13 @@ interface Props {
   criteria: string[];
   rows: { name: string; us?: boolean; scores: { score: 1 | 2 | 3; note: string }[] }[];
   caption?: string;
+  small?: boolean; // for long tables
   first?: string; // heading of the name column
 }
-const { criteria, rows, caption = 'My ratings, out of three.', first = 'tool' } = Astro.props;
+const { criteria, rows, caption = 'My ratings, out of three.', small = false, first = 'tool' } = Astro.props;
 ---
 
-<table class="ratings">
+<table class:list={['ratings', small && 'ratings--small']}>
   <caption>{caption}</caption>
   <thead>
     <tr>{[first, ...criteria].map((c) => <th scope="col">{c}</th>)}</tr>

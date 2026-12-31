@@ -6,17 +6,19 @@ import { url } from '../lib/url';
 interface Props {
   name: string;
   line: string;
-  facts: { label: string; value: string; brand?: boolean }[];
+  facts: { label: string; value: string; brand?: boolean; mark?: boolean }[];
   stats: { value: string; label: string }[];
   buttons: { label: string; href: string }[]; // the first one is the loud one
+  note?: string;
+  wide?: boolean; // a 16:9 picture that sits higher
   image: string;
   imageLabel: string;
   brand?: { name: string; href: string }; // for facts that end in a link to the brand
 }
-const { name, line, facts, stats, buttons, image, imageLabel, brand } = Astro.props;
+const { name, line, facts, stats, buttons, note, wide = false, image, imageLabel, brand } = Astro.props;
 ---
 
-<section class="page-top">
+<section class:list={['page-top', wide && 'page-top--wide']}>
   <h1 class:list={{ 'is-long': name.length > 12 }}>{name}</h1>
   <div class="hero__text">
     <p class="hero__line">{line}</p>
@@ -24,15 +26,16 @@ const { name, line, facts, stats, buttons, image, imageLabel, brand } = Astro.pr
       {facts.map((f) => (
         <>
           <dt>{f.label}</dt>
-          <dd>{f.value}{f.brand && brand && <> <a href={url(brand.href)}>{brand.name}</a></>}</dd>
+          <dd>{f.mark ? <mark>{f.value}</mark> : f.value}{f.brand && brand && <> <a href={url(brand.href)}>{brand.name}</a></>}</dd>
         </>
       ))}
     </dl>
     <div class="hero__buttons">
       {buttons.map((b, i) => <a class:list={['button button--small', i === 0 && 'button--primary']} href={url(b.href)}>{b.label}</a>)}
     </div>
+    {note && <p class="hero__note">{note}</p>}
   </div>
-  <div class="hero__pic"><Frame src={image} label={imageLabel} eager /></div>
+  <div class="hero__pic"><Frame src={image} label={imageLabel} ratio={wide ? '16 / 9' : undefined} eager /></div>
   {stats.length > 0 && (
     <ul class="stats" aria-label="Key numbers">
       {stats.map((s) => <li><strong>{s.value}</strong><span>{s.label}</span></li>)}

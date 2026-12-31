@@ -1,0 +1,229 @@
+---
+---
+
+<Section title="the experts were left out">
+
+Vitech makes GENESYS, a modeling tool for systems engineers in aerospace, automotive and defense. But the people who need to check that work often aren’t systems engineers. Program managers and subsystem experts had no easy way to review a model or send feedback.
+
+GENESYS already had TeamView, which packages a project so people can look but not touch. Sidekick takes that further. The engineer picks what to share. Reviewers explore it, comment, set a status and make a decision, and their answers go back to the engineer. They can’t change the model.
+
+  <Points min={240} items={[
+    { title: 'Easy to understand', text: 'People without MBSE training can use it on day one.' },
+    { title: 'Less busywork', text: 'Feedback flows back to the engineer, so nobody chases it by email.' },
+    { title: 'Grow the market', text: 'Reach teams that use GENESYS but have members who never open it.' },
+    { title: 'Fit the family', text: 'Built on Vision, so it looks and works like Vitech’s other products.' },
+  ]} />
+</Section>
+
+<Section title="learning the field first">
+
+MBSE, or model-based systems engineering, was new to me. Engineers build models of a system instead of stacks of documents. I had to understand that before I could design for the people around it, so I drew it out. My notes doubled as a study guide for future design hires.
+
+  <Frames min={290}>
+    <Frame src="/brands/vitech/sidekick/se-explained.svg" label="Diagram: a system holds entities, each with attributes, and they affect each other through cause and effect" caption="What a system is made of." ratio="1 / 1" />
+    <Frame src="/brands/vitech/sidekick/mbse-explained.svg" label="Notes on MBSE: a way of working that helps engineers work efficiently. A model has four parts: language, structure, argumentation and presentation" caption="My notes on MBSE." ratio="1 / 1" />
+    <Frame src="/brands/vitech/sidekick/system-layers.svg" label="Diagram: a system breaks down into subsystems, assemblies, subassemblies and parts" caption="How a system breaks down." ratio="1 / 1" />
+  </Frames>
+</Section>
+
+<Section title="reviews are serious">
+
+Big engineering programs move through formal reviews at set milestones. The team shares a frozen version of the design, and reviewers log comments on it. Every comment needs an answer: accepted, rejected or turned into an action item. Approvers sign off, and everything stays on record.
+
+Today that often means documents and long meetings. The people with the most to say are often the least comfortable in the modeling tool.
+
+</Section>
+
+<Band>
+
+## what that meant for the look, the steps and the words
+
+  <BigPairs stacked items={[
+    { title: 'keep the model in front', text: 'The diagram is the center of the screen, and comments pin to the part they’re about. A yellow question, a plain comment and a blue-green decision are easy to tell apart.' },
+    { title: 'follow the review', text: 'Reviewers give feedback but never change the model. Threads can be resolved, decisions can turn into action items, and the engineer chooses what to share.' },
+    { title: 'plain, calm, clear', text: 'No MBSE jargon. Everyday words like Reviews, Inbox, Question and Decision. It says exactly what happens next.' },
+  ]} />
+</Band>
+
+<Section title="what five engineers said">
+
+I talked with five systems engineers and surveyed them about the review tools they use. I asked what they liked and what got in their way.
+
+  <Points min={290} items={[
+    { title: 'Reviews are very formal', text: 'They follow a set process. Feedback is serious and on the record.' },
+    { title: 'Show the whole model', text: 'Engineers want to see all of it and be able to edit it, not a cut-down copy.' },
+    { title: 'Share when ready', text: 'They want to choose when work goes out, not have it seen half done.' },
+  ]} />
+</Section>
+
+<Section title="two people to design for">
+
+Two personas from Vitech’s product team shaped the plan. Neither one wants to learn MBSE jargon.
+
+  <People items={[
+    { name: 'maria', role: 'Electrical engineer. Admin in Sidekick.', about: 'She designs one subsystem in detail. Two years in, with no MBSE product knowledge.', wants: 'Clear tasks and clear requirements.', dislikes: 'MBSE jargon, documentation tasks and too many owners touching her work.' },
+    { name: 'john', role: 'Program manager. Editor in Sidekick.', about: 'He’s technical, but focused on cost, schedule and people. Three years in, with some MBSE knowledge.', wants: 'Short, clear reports and success he can measure.', dislikes: 'Schedule slips, long meetings and teams that don’t talk to each other.' },
+  ]} />
+</Section>
+
+<Section title="seven tools, one gap">
+
+I looked at seven tools, plus our own TeamView, to see how each one treats people who aren’t modelers.
+
+  <Ratings small criteria={['non-engineers', 'visual review', 'setup and roles']} caption="My ratings, out of three, on what matters to reviewers who aren’t systems engineers." rows={[
+    { name: 'cameo collaborator', scores: [{ score: 3, note: 'Minimal UI and plain copy.' }, { score: 3, note: 'Comments right on the graphics.' }, { score: 2, note: 'Role-based, with a simple filter.' }] },
+    { name: 'innoslate', scores: [{ score: 1, note: 'Built for MBSE teams.' }, { score: 2, note: 'Comments show the image they’re about.' }, { score: 1, note: 'Scattered and slow to set up.' }] },
+    { name: 'jama connect', scores: [{ score: 3, note: 'Friendly for non-technical people.' }, { score: 1, note: 'All reviews are text.' }, { score: 3, note: 'A simple wizard and three roles.' }] },
+    { name: 'prolaborate', scores: [{ score: 1, note: 'Built for enterprise architects.' }, { score: 2, note: 'Comment on diagrams, but don’t edit.' }, { score: 1, note: 'Little difference between roles.' }] },
+    { name: 'openmbee', scores: [{ score: 2, note: 'Non-modelers can edit live documents.' }, { score: 2, note: 'Comments on documents, not diagrams.' }, { score: 1, note: 'You host and connect it yourself.' }] },
+    { name: 'valispace', scores: [{ score: 1, note: 'Users call it hard to learn.' }, { score: 2, note: 'Comment on the data itself.' }, { score: 2, note: 'A Review Center with baselines.' }] },
+    { name: 'jira', scores: [{ score: 2, note: 'Known, but hard for some reviewers.' }, { score: 1, note: 'Tickets, not models.' }, { score: 2, note: 'Built around tickets, not reviews.' }] },
+    { name: 'sidekick', us: true, scores: [{ score: 3, note: 'For people who never open GENESYS.' }, { score: 3, note: 'Comment and decide in the diagram.' }, { score: 2, note: 'Step by step. Roles come later.' }] },
+  ]} />
+  <ToolNotes title="My notes on every tool" items={[
+    { name: 'TeamView, from GENESYS', good: 'Packages the whole project in one place, read-only.', short: 'No way to leave feedback, so reviews happen somewhere else.' },
+    { name: 'Cameo Collaborator', good: 'Open to non-engineers. Minimal UI, simple dashboard, role-based.', short: 'Looks like everybody else. Its model filter is a simple list of picked items.' },
+    { name: 'Innoslate', good: 'Comments live inside the modeling tool, and you can filter them.', short: 'Widgets are scattered and slow to set up. Templates would help.' },
+    { name: 'OpenMBEE', good: 'Free and fully customizable. Non-modelers can read and edit live documents.', short: 'You host and connect it yourself. Comments live on documents, not diagrams.' },
+    { name: 'Jama Connect', good: 'A simple setup wizard for reviews and a dashboard to track them.', short: 'No graphical review. Every review is text only.' },
+    { name: 'Prolaborate', good: 'A dashboard with diagram thumbnails, and diagrams you can drag.', short: 'Static diagrams. Little difference between user roles.' },
+    { name: 'Valispace', good: 'Reviews and comments happen on the data, with baselines to compare.', short: 'Users find it confusing to learn. Weak for functional diagrams.' },
+    { name: 'Jira', good: 'Boards, timelines and integrations that teams already know.', short: 'Not built for systems engineers. Model review needs another tool.' },
+  ]} />
+</Section>
+
+<Section title="what carried over">
+  <Points min={240} items={[
+    { title: 'Set up a review step by step', text: 'Jama’s wizard made setup feel easy. Creating a review in Sidekick is one step per screen, with a summary at the end.' },
+    { title: 'Comment on the diagram itself', text: 'Jama reviews are all text. In Sidekick, people comment and decide right in the diagram.' },
+    { title: 'Make roles matter', text: 'Prolaborate barely separates its users. In version two, a lens will set who sees what.' },
+    { title: 'Templates, but later', text: 'Innoslate is slow to set up without them. I planned templates, then saved them for version two.' },
+  ]} />
+</Section>
+
+<Section title="what the PM cut">
+
+I put every idea on the board: dashboards, templates, team tools and more. Then the product manager picked what a review can’t work without, and I designed how it works.
+
+  <Steps small lists={[
+    { title: 'version one', steps: [
+      'Find a review: to do, in progress, blocked or archived',
+      'Open it: priority, status, due date and comments',
+      'Talk about it: explore the diagram and comment on it',
+      'Decide, and send the answer back',
+    ] },
+    { title: 'saved for version two', bullets: true, steps: [
+      'Templates for lenses, task lists and workflows',
+      'Lenses, a different view for each role',
+      'Board, list and timeline views',
+      'Team status for the quarter',
+      'Notifications and team management',
+    ] },
+  ]} />
+</Section>
+
+<Section title="one review, two apps">
+
+Engineers and reviewers work in different apps. The engineer sets up the review in GENESYS. The reviewer picks it up in Sidekick, and their answers go back.
+
+  <Steps small lists={[
+    { title: 'the engineer, in genesys', steps: [
+      'Begin a review and choose the people',
+      'Set its purpose and due date',
+      'Assign parts of the model and diagrams',
+      'Build the workflow and save',
+      'Get the answers back',
+    ] },
+    { title: 'the reviewer, in sidekick', steps: [
+      'Log in and see the review',
+      'Open it and read the details',
+      'Start the first task',
+      'Ask, comment or decide',
+      'Change the status',
+    ] },
+  ]} />
+</Section>
+
+<Section title="the two main jobs">
+
+Set up a review, and talk about it. I mapped both before I drew any screens.
+
+  <Steps small lists={[
+    { title: 'create a review', steps: [
+      'Open Sidekick and start a new review',
+      'Add the details: name, due date, team',
+      'Add tasks',
+      'Set up the workflow and what needs approval',
+      'Check the summary',
+      'Done',
+    ] },
+    { title: 'add a comment', steps: [
+      'Open the thread',
+      'Start a new comment or reply',
+      'Assign it, if you want',
+      'Pick a type: question, comment or decision',
+      'Write it, and mention someone if you need to',
+      'Post it',
+    ] },
+  ]} />
+</Section>
+
+<Section title="comments came first">
+
+Comments were the first feature we worked on. The product manager’s wireframe put a discussions panel next to the diagram. I sketched my own layout from it, with threads right on the diagram, so feedback stays tied to what it’s about.
+
+  <Frame src="/brands/vitech/sidekick/layout-sketch.svg" label="Layout sketch: a discussions panel with filters beside a diagram with comment threads on it" caption="My first layout sketch, redrawn." ratio="auto" />
+  <Frames columns="repeat(2, minmax(0, 1fr))">
+    <Frame src="/brands/vitech/sidekick/pm-wireframe.jpg" label="The product manager’s wireframe: a discussions panel beside a system diagram with comment markers" caption="The product manager’s wireframe." ratio="5 / 4" />
+    <Frame src="/brands/vitech/sidekick/comments-sketch.svg" label="Comment sketch: a comment with a type, a priority and a reply button, and one reply below it" caption="A comment and its reply, redrawn." ratio="5 / 4" whole />
+  </Frames>
+  <Note>Next I moved the sketches into Figma, built with Microsoft Fluent UI. I kept them black and white, so people talked about what you can do instead of the colors.</Note>
+</Section>
+
+<Section title="“the home page should be what i’m doing.”">
+
+A product manager said that about my first mockup, which led with the whole team’s progress. Now home is a list of your own work, with filters to narrow it down.
+
+  <Frames min={290}>
+    <Frame src="/brands/vitech/sidekick/wireframe-home.jpg" label="Black and white wireframe of the home page with progress cards and tables" caption="Wireframe" ratio="16 / 11" />
+    <Frame src="/brands/vitech/sidekick/final-home.jpg" label="First version: charts of team progress above several tables" caption="Mockup one: how is the team doing?" ratio="16 / 11" />
+    <Frame src="/brands/vitech/sidekick/updated-home-v2.jpg" label="Sidekick home page: a list of your own reviews and comments" caption="Mockup two: what do I need to do?" ratio="16 / 11" />
+  </Frames>
+</Section>
+
+<Section title="“i can’t tell where i am when building a review.”">
+
+It was one long form with a Publish button at the end. Building a review takes more than one screen, so a step list now shows where you are and what comes next.
+
+  <Frames min={290}>
+    <Frame src="/brands/vitech/sidekick/wireframe-review-details.jpg" label="Wireframe of a new review: name, lead, priority and purpose" caption="Wireframe" ratio="16 / 11" />
+    <Frame src="/brands/vitech/sidekick/final-review-builder-v2.jpg" label="First version: one long form with a publish button" caption="Mockup one: keep scrolling." ratio="16 / 11" />
+    <Frame src="/brands/vitech/sidekick/updated-review-builder.jpg" label="Second version: the form with a step list on the right" caption="Mockup two: one step at a time." ratio="16 / 11" />
+  </Frames>
+</Section>
+
+<Section title="talk about it, right there">
+
+The thread sits next to the diagram, and each comment pins to the part of the model it’s about.
+
+  <Frames columns="repeat(2, minmax(0, 1fr))">
+    <Frame src="/brands/vitech/sidekick/wireframe-comments.jpg" label="Wireframe: a discussions tab beside a flow chart with a comment marker" caption="Wireframe" ratio="16 / 11" />
+    <Frame src="/brands/vitech/sidekick/final-task-execution.jpg" label="Sidekick review: a comments panel beside a large diagram" caption="Mockup, built from Vision" ratio="16 / 11" />
+  </Frames>
+</Section>
+
+<Section title="where it ended up">
+  <Points min={290} items={[
+    { title: 'A clear version one', text: 'Find a review, open it, talk about it and decide. Everything else waits.' },
+    { title: 'Built on Vision', text: 'Every final screen uses Vision’s parts, so it feels like the rest of the family.' },
+    { title: 'Shaped by feedback', text: 'Four product managers reviewed the mockups. They caught two big problems while the screens were still easy to change.' },
+  ]} />
+</Section>
+
+<Section title="what i learned">
+
+You can’t design for the people around a field until you understand the field. Learning MBSE gave me the words to talk with engineers, and it showed me which words to keep out.
+
+Cutting lenses and templates felt like a loss, but it let us get comments right first. Comments are the heart of a review.
+
+</Section>

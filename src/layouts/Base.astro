@@ -1,5 +1,5 @@
 ---
-// The page shell: head, header, main and footer. `home` is the landing page, which has no footer.
+// The page shell: head, header, main and footer. `home` is the landing page, which has its own foot.
 import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -36,7 +36,7 @@ const families = ['Archivo:wdth,wght@100..125,400..900', fonts].filter(Boolean).
   </head>
   <body class={home ? 'landing' : undefined}>
     <a class="skip" href="#main">Skip to content</a>
-    <SiteHeader />
+    <SiteHeader links={!home} />
     <main id="main" tabindex="-1"><slot /></main>
     {!home && <SiteFooter next={next} />}
   </body>

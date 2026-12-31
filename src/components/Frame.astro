@@ -9,10 +9,11 @@ interface Props {
   caption?: string;
   ratio?: string;
   whole?: boolean;
+  center?: boolean; // crop around the middle instead
   width?: string; // widest it can get, e.g. "640px"
   eager?: boolean; // for the picture at the top of a page
 }
-const { src, label, caption, ratio = '16 / 10', whole = false, width, eager = false } = Astro.props;
+const { src, label, caption, ratio = '16 / 10', whole = false, center = false, width, eager = false } = Astro.props;
 ---
 
 <figure style={width && `max-width: ${width}`}>
@@ -20,7 +21,7 @@ const { src, label, caption, ratio = '16 / 10', whole = false, width, eager = fa
     <img
       src={url(src)}
       alt={label}
-      class:list={{ 'is-whole': whole }}
+      class:list={{ 'is-whole': whole, 'is-centered': center }}
       style={`aspect-ratio: ${ratio}`}
       loading={eager ? 'eager' : 'lazy'}
     />

@@ -6,6 +6,8 @@ relationship: Client
 myRole: "Lead product designer for brand, design system, desktop and mobile product, and the React prototype"
 logo: /brands/amber-ai/branding/app-icon.png
 accent: '#F07C00'
+cover: /brands/amber-ai/product/cover.jpg
+coverLabel: Amber writing app
 ---
 
 The Amber team had an AI model, a gem logo someone else drew, and a long list of features writers had asked for. They didn't have a product yet.

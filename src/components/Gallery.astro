@@ -1,0 +1,12 @@
+---
+// Many small pictures with no frames, like a mood board.
+import { url } from '../lib/url';
+
+interface Props {
+  items: { src: string; label: string }[];
+}
+---
+
+<ul class="gallery">
+  {Astro.props.items.map((i) => <li><img src={url(i.src)} alt={i.label} loading="lazy" /></li>)}
+</ul>

@@ -18,6 +18,7 @@ const page = d.page!;
 const { Content } = await render(process ?? project);
 const brand = (await getBrands()).find((b) => b.id === d.brand)!;
 const { next, isLast } = await getNextProject(project);
+const toBrand = page.next?.brand ? (await getBrands()).find((b) => b.id === page.next!.brand) : undefined;
 const other = process
   ? { label: 'short version', href: projectHref(project) }
   : { label: 'see full process', href: processHref(project) };
@@ -28,10 +29,10 @@ const other = process
   description={d.summary}
   fonts={d.fonts}
   next={{
-    cue: isLast ? 'back to the start' : `next in ${brand.data.name.toLowerCase()}`,
-    name: next.data.page?.short ?? next.data.title,
-    href: projectHref(next),
-    image: next.data.cover!,
+    cue: page.next?.cue ?? (isLast ? 'back to the start' : `next in ${brand.data.name.toLowerCase()}`),
+    name: toBrand ? toBrand.data.name.toLowerCase() : (next.data.page?.short ?? next.data.title),
+    href: toBrand ? brandHref(toBrand.id) : projectHref(next),
+    image: toBrand ? toBrand.data.cover! : next.data.cover!,
   }}
 >
   <Hero

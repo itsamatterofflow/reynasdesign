@@ -1,11 +1,10 @@
 ---
 // The short page: the problem, three decisions, the result.
 import CaseStudy from '../../../components/CaseStudy.astro';
-import { getProjects } from '../../../lib/content';
+import { getNewPages } from '../../../lib/content';
 
 export async function getStaticPaths() {
-  const projects = (await getProjects()).filter((p) => p.data.status === 'published' && p.data.page);
-  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+  return (await getNewPages()).map((project) => ({ params: { id: project.id }, props: { project } }));
 }
 ---
 

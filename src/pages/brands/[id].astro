@@ -3,7 +3,7 @@
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
 import Quotes from '../../components/Quotes.astro';
-import { getBrands, getBrandProjects, projectHref, brandHref } from '../../lib/content';
+import { getBrands, getBrandProjects, getCard, projectHref, brandHref } from '../../lib/content';
 import { url } from '../../lib/url';
 
 export async function getStaticPaths() {
@@ -17,6 +17,7 @@ const { brand, next } = Astro.props;
 const d = brand.data;
 const page = d.page!;
 const projects = (await getBrandProjects(brand.id)).filter((p) => p.data.status === 'published');
+const cards = await Promise.all(projects.map(async (p) => ({ ...(await getCard(p)), href: projectHref(p) })));
 ---
 
 <Base
@@ -33,21 +34,21 @@ const projects = (await getBrandProjects(brand.id)).filter((p) => p.data.status 
     </section>
   )}
   <div class="brand-work">
-    {projects.map((p, i) => (
+    {cards.map((c, i) => (
       <article>
         <div class="frame">
           <img
-            src={url(p.data.page?.thumb ?? p.data.cover!)}
-            alt={p.data.page?.thumbLabel ?? p.data.coverLabel}
+            src={url(c.image)}
+            alt={c.imageLabel}
             loading="lazy"
             style="aspect-ratio: 16 / 9.4"
           />
         </div>
         <div>
-          <h2>{p.data.page?.short ?? p.data.title}</h2>
-          <p>{p.data.page?.blurb ?? p.data.headline}</p>
-          <a class:list={['button button--wide', i % 2 === 1 && 'button--primary']} href={url(projectHref(p))}>
-            read it<span class="visually-hidden">: {p.data.page?.short ?? p.data.title}</span>
+          <h2>{c.name}</h2>
+          <p>{c.blurb}</p>
+          <a class:list={['button button--wide', i % 2 === 1 && 'button--primary']} href={url(c.href)}>
+            read it<span class="visually-hidden">: {c.name}</span>
           </a>
         </div>
       </article>

@@ -1,0 +1,20 @@
+---
+// A spacing scale as bars. main marks the default step. The longest bar is 64% wide.
+interface Props {
+  items: { name: string; px: number }[];
+  main?: string;
+  slot?: string;
+}
+const { items, main } = Astro.props;
+const longest = Math.max(...items.map((i) => i.px));
+---
+
+<ul class="scale">
+  {items.map((i) => (
+    <li>
+      <strong>{i.name}</strong>
+      <i class:list={{ 'is-main': i.name === main }} style={`flex-basis: ${Math.round((i.px / longest) * 64)}%`} />
+      <span>{i.px}px</span>
+    </li>
+  ))}
+</ul>

@@ -5,251 +5,98 @@ brand: vitech
 type: Design System
 order: 3
 summary: Tokens, components and Storybook docs that replaced 2014-era Microsoft templates.
-tldr:
-  problem: "Vitech's UI still ran on Microsoft templates from 2014, and three products solved the same UI problems in different ways."
-  did: "I audited the old UI, interviewed the team, then designed and built the tokens, components and Storybook docs myself."
-  result: "After rollout, UX feedback was 40% more positive and UI builds were 50% faster."
-role: Design systems designer and developer
-timeline: 12 weeks
-team: 5 people, with the product team manager, product manager and product owner
-tools: [Figma, Storybook, Fluent UI, Claude Code]
 cover: /brands/vitech/vision/cover-grid.jpg
-coverLabel: 'Masonry grid of Vision components from Sidekick: buttons, a comment card, a review package with progress, a toast, navigation, a search field, a tooltip, color tints, surfaces and the Instrument Sans type sample'
-coverFrame: none
-process: [Audit, Define, Design, Build, Adopt, Evolve]
-builtOn: [vitech-brand]
-demo: /playground/vision
-demoTips: [Pick a component, Change its controls, Open Docs to see every state]
-links:
-  - label: Learn more
-    href: '#study'
-metrics:
-  - value: '40%'
-    label: more positive UX feedback
-  - value: '50%'
-    label: faster UI builds
-  - value: '1'
-    label: source of truth for UI
+coverLabel: Components from the Vision design system
+fonts: Instrument+Sans:wght@400..700
 home:
   order: 1
   name: vision
   line: one modernized design system for three products. developers on different teams now make cohesive products.
   role: Designer and developer. Shipped.
   image: /brands/vitech/vision/cover-grid.jpg
+page:
+  name: vision
+  short: vision
+  line: one modernized design system for three products. developers on different teams now make cohesive products.
+  blurb: One set of decisions for three products that used to disagree.
+  facts:
+    - { label: role, value: Design systems designer and developer }
+    - { label: status, value: Shipped, mark: true }
+    - { label: time, value: 12 weeks }
+    - { label: team, value: 5 people at, brand: true }
+  button: { label: try it live, href: /playground/vision/ }
+  note: The live demo is only a prototype, not the shipped product.
+  stats:
+    - { value: 50%, label: faster UI builds }
+    - { value: 40%, label: more positive UX feedback }
+    - { value: 40+, label: 'components, designed and coded' }
+    - { value: '3', label: products on one system }
+  next: { cue: next one, brand: amber-ai }
+  whole: The audit, interviews, mood board, tokens, type and spacing are all here.
 ---
 
-## Why
+<Section title="three products, no shared parts">
 
-Vitech builds Model Based Systems Engineering (MBSE) software, and its UI was still built on Microsoft templates from 2014. With one legacy product and two new ones on the way, every team was solving the same UI problems in different ways. I was hired to fix that at the source: one shared system that makes the products faster to build, easier to use, and consistent from one product to the next.
+Vitech’s UI was still built on Microsoft templates from 2014. With one legacy product and two new ones on the way, every team was solving the same UI problems in different ways. I was hired to fix that at the source. So I audited the old UI, then interviewed product managers, senior developers and leadership.
 
-Three products, one small team. Without shared UI, every new screen meant new decisions, new code, and new chances for inconsistency. The business needed to ship two new products without doubling design and development work. A design system was the most direct way to get there.
+  <Frames>
+    <Frame src="/brands/vitech/vision/legacy-properties.jpg" label="The old properties panel: a cramped grey form" caption="Every field looks the same." ratio="4 / 3" />
+    <Frame src="/brands/vitech/vision/ui-properties.jpg" label="The new properties panel: clear labels, blue tags and icons" caption="Now you can find the one you need." ratio="4 / 3" center />
+  </Frames>
+</Section>
 
-<Grid cols={3}>
-  <Card title="Cut inconsistency" text="Users can move between products without relearning them." />
-  <Card title="Faster handoff" text="Engineers spend their time on features, not on guessing at UI." />
-  <Card title="Meet accessibility standards" text="The products work for every engineer, and the team doesn't pay to fix it later." />
-</Grid>
+<Band>
+  <Quotes items={[{ text: 'I want you to decide how a component works and looks and where it goes, every time.', who: 'Senior developers' }]} />
+</Band>
 
-<Grid cols={3}>
-  <Card title="Design tokens" text="One source of truth for color, type and spacing. A change in one place updates every product." />
-  <Card title="Core components" text="Reusable, tested components, so teams build screens instead of rebuilding buttons." />
-  <Card title="Storybook docs" text="Usage rules where developers already work, so the system gets used right without a meeting." />
-</Grid>
+<Section title="every color has a job">
+  <Decision
+    problem="Without shared UI, every new screen meant new decisions and new chances for products to drift apart."
+    other="Developers pick a hex code for each screen."
+    mine="Colors named for what they do, like surface, primary or error. Developers pick by the job. Products stay consistent, and dark mode is possible later."
+  />
+  <Swatches colors={[
+    { name: 'primary', hex: '#0798E8', use: 'Key actions, links' },
+    { name: 'primary container', hex: '#097AB8', use: 'Hover' },
+    { name: 'on surface', hex: '#2B2E30', use: 'Body text' },
+    { name: 'on surface variant', hex: '#70797E', use: 'Secondary text' },
+    { name: 'error', hex: '#D31145', use: 'Errors' },
+    { name: 'warning', hex: '#FFD800', use: 'Warnings' },
+  ]} />
+</Section>
 
-A design system only works if people use it, so I built this one for three audiences: engineers who build with it, designers who update it, and stakeholders who need to trust it. I started with the common UI decisions every product needs, then added the patterns unique to MBSE work. Starting broad meant every team saw value early, before the harder product-specific work began.
+<Section title="the messy parts came first">
+  <Decision
+    problem="Real data is messy. Lists come back empty, names run long and people type the wrong thing."
+    other="Draw the perfect screen and leave developers to invent the rest."
+    mine="Every part had to answer four questions. Can people use it? Is data missing? Can the input be wrong? Can it be unavailable? Fixing that in design costs far less than in QA."
+  />
+  <LiveDemo src="/playground/vision-states/" title="Vision component states, live demo" height={620} note="Pick a part, then a state. This is only a prototype, not the shipped product." />
+</Section>
 
-## Audit
+<Section title="designed and coded">
+  <Decision
+    problem="We were a team of five. Waiting on engineering to build every part would have stalled the system for months."
+    other="Hand off the Figma file and wait."
+    mineTitle="what i built"
+    mine="Working Fluent UI components, made from my designs with Claude. Developers had parts they could use within days."
+  />
+  <LiveDemo src="/playground/vision/" title="Vision component docs, live demo" height={620} note="Pick a part and change its settings. This is only a prototype, not the shipped product." />
+</Section>
 
-Before designing anything new, I needed to know what already existed and what users depended on. I mapped our product against current and past versions of Microsoft UI. This kept me from throwing away patterns users relied on, and showed where the old UI was costing them time.
+<Section title="results">
 
-The last redesign was in 2014, so users had more than ten years of habits built around it. Changing too much would slow them down and hurt their trust. My goal was to find which unique UI the next product truly needed, so it would feel familiar on day one but be easier to use than ever.
+After rollout I checked back in with the same groups I interviewed at the start.
 
-<Screen src="/brands/vitech/vision/legacy-genesys.jpg" label="The legacy GENESYS desktop app: a ribbon toolbar, a project explorer tree, an entity browser and a diagram" caption="The legacy product, last redesigned in 2014." frame="browser" />
+  <Points items={[
+    { title: 'Product management', text: 'A consistent UI across the product, with 40% more positive UX feedback from users.' },
+    { title: 'Engineering', text: 'Ready-made coded components, so developers guess less and build UI 50% faster.' },
+    { title: 'Leadership', text: 'One shared source of truth, so design, product and engineering make UI decisions from the same system.' },
+  ]} />
+</Section>
 
-<Grid cols={2}>
-  <Screen src="/brands/vitech/vision/legacy-explorer.jpg" label="Legacy project explorer tree beside the entity browser list" caption="The project explorer. Users rely on this tree every day." frame="none" />
-  <Screen src="/brands/vitech/vision/legacy-properties.jpg" label="Legacy property sheet: a long form of labeled fields, dropdowns and radio buttons" caption="The property sheet. Dense, and every field looks the same." frame="none" />
-</Grid>
+<Section title="what i learned">
 
-## Listening to the people who'd use it
+A design system is a product, not a project. It has users, a roadmap and a job to do for the business. The real work was making it easy to adopt.
 
-A system no one agrees on is a system no one uses. I interviewed product managers, senior developers and leadership to learn what each group needed from it. That way I could design for buy-in from the start instead of selling it at the end.
-
-<Quote who="Product management">I want a clean, consistent interface.</Quote>
-<Quote who="Senior developers">I want you to decide how a component works and looks and where it goes, every time.</Quote>
-<Quote who="Leadership">I like the consistency and modern UI of Atlassian and other enterprise products.</Quote>
-
-<Grid cols={2}>
-  <Card title="Easy to build" text="Engineers needed less guessing." />
-  <Card title="Decide once" text="How a component works should be decided once, not on every ticket." />
-  <Card title="One family" text="Leadership wanted one modern, enterprise-quality experience across products." />
-  <Card title="Ready to ship" text="The system had to support real releases, not sit as a side project." />
-</Grid>
-
-The interviews shaped the workflow too. The team agreed that designs get approved in Figma, then built in Storybook for senior developers. That gave product a clear review point, gave engineers one place to build from, and cut the back-and-forth that slowed handoff.
-
-## Mood board
-
-Leadership pointed to modern enterprise products, so I gathered apps that already make teamwork feel easy. Sidekick would be the first product built on Vision, and its reviewers use tools like these every day. A look they already know helps them feel at home on day one.
-
-<Masonry tiles={[
-  { src: '/brands/vitech/sidekick/moodboard/ref-1.jpg', label: 'Projector dashboard: a sidebar with nested spaces, task cards with colored edges and avatar stacks, and a calendar on the right', rows: 4 },
-  { src: '/brands/vitech/sidekick/moodboard/ref-2.jpg', label: 'ProgressHub board: task columns with pill tags, and a detail panel with properties, sub-tasks and attachments', rows: 4 },
-  { src: '/brands/vitech/sidekick/moodboard/ref-3.jpg', label: 'Untitled UI onboarding: a step list on the left and a welcome video with a Finish up button', rows: 4 },
-  { src: '/brands/vitech/sidekick/moodboard/ref-4.jpg', label: 'Tuduu project board: a breadcrumb, a big project title with avatars, tabs and To Do, In Progress, In Review and Complete columns', rows: 4 },
-  { src: '/brands/vitech/sidekick/moodboard/ref-5.jpg', label: 'Presio team view: a week timeline with rounded project bars, team projects and a dark hours chart', rows: 4 },
-  { src: '/brands/vitech/sidekick/moodboard/ref-6.jpg', label: 'Settings page: a sidebar with count badges, a profile menu, brand colors and theme choices', rows: 4 },
-  { src: '/brands/vitech/sidekick/moodboard/ref-7.jpg', label: 'Promax project page: an orange sidebar, a property list with priority, assignees and tags, then a board', rows: 4 },
-  { src: '/brands/vitech/sidekick/moodboard/ref-8.jpg', label: 'Tasketeh dashboard: a big headline, progress rings, a task list and a dark project timeline', rows: 4 },
-  { src: '/brands/vitech/sidekick/moodboard/ref-9.jpg', label: 'Dashboard widgets: rounded blue and lime cards for meetings, revenue, sales and a day schedule', rows: 4 },
-  { src: '/brands/vitech/sidekick/moodboard/ref-10.jpg', label: 'Dark project board: task columns with progress bars, a calendar and a time spent gauge', rows: 4 },
-  { src: '/brands/vitech/sidekick/moodboard/ref-11.jpg', label: 'HR app on dark green: candidate cards and tables with colored status pills', rows: 4 },
-  { src: '/brands/vitech/sidekick/moodboard/ref-12.jpg', label: 'Ronas IT promo: bold type on a lavender field with bright geometric shapes', rows: 4 },
-]} />
-
-What I'm taking from them:
-
-<Grid cols={3}>
-  <Card title="Calm layout" text="A light gray canvas, white rounded cards and a quiet sidebar. The model needs the attention, not the frame around it." />
-  <Card title="Status at a glance" text="Pill tags, count badges and avatar stacks show where each review stands and who is on it, without opening it." />
-  <Card title="Details on the side" text="A right panel with properties and threads, like ProgressHub. Reviewers keep the diagram in view while they comment." />
-</Grid>
-
-I took layout and patterns from the board, not colors. Color and type come from Vision's own tokens, below, so every product stays part of the GENESYS family.
-
-<Credits items={['These shots were found online. The products shown, like Untitled UI, Projector, Presio, Tasketeh, Tuduu, Promax, ProgressHub and Ronas IT, belong to their makers.']} />
-
-## Methodology
-
-Before designing anything, I picked a method. I used Atomic Design by Brad Frost: small pieces combine into larger components, which combine into full screens. That makes the system easy to extend. When a new MBSE feature needs a new pattern, it is built from parts that are already tested and approved.
-
-<AtomicLevels caption="Atomic Design, a method by Brad Frost, applied to Vision." levels={[
-  { name: 'Atoms', examples: 'Button, input, icon, label' },
-  { name: 'Molecules', examples: 'Search field, dropdown, tag' },
-  { name: 'Organisms', examples: 'Toolbar, properties panel, comment' },
-  { name: 'Templates', examples: 'Review page layout' },
-  { name: 'Pages', examples: 'Sidekick and NxtGn screens' },
-]} />
-
-## Tokens
-
-Tokens are the cheapest place to make a decision. A change made once at the token level updates every product, instead of being hunted down screen by screen. Every component is built from the same four foundations: color, type, units and elevation.
-
-### Color starts with primitives
-
-I applied the Zuken brand colors to a set of tokens built on accessibility rules, then wrote standards from those rules. With accessibility built into the palette itself, teams can't ship text people can't read by accident.
-
-The names do the math for you. Every brand color starts at 100, its pure hue. Tints step down to 000 by adding white, 5% at a time, so blue 040 is 40% blue on white. Shades step up to 200 for dark themes. The number tells you how light or dark a color is, so it also tells you what can sit on it.
-
-<ColorScale dark="#0F1012" hues={[
-  { name: 'blue', hex: '#05A6FF' },
-  { name: 'yellow', hex: '#FFD800' },
-  { name: 'gray', hex: '#99A5AC' },
-  { name: 'red', hex: '#D31145' },
-]} pair={{ bg: 'blue 190', text: 'blue 100' }} layout="sidebar" />
-
-I checked pairs like these with a contrast tool and turned the results into rules anyone can follow. For example: backgrounds at 190 and above take text at 100 and below. Try it: set blue 160 as the background and watch small text fail.
-
-### Then each color gets a job
-
-Developers shouldn't have to pick a hex code. The products were built in Blazor with Fluent UI, so I based the token names on Microsoft Fluent's naming. Every color has a clear job, like surface, primary or error. Developers pick a color by what it does. That keeps products consistent and makes future themes, like dark mode, possible.
-
-Here is how the core colors travel from the scale to the screen:
-
-<TokenFlow font="Instrument Sans" tokens={[
-  { from: 'blue 110', name: 'primary', hex: '#0798E8', use: 'Key actions, links', sample: 'Create Review', as: 'fill' },
-  { from: 'blue 130', name: 'primary container', hex: '#097AB8', use: 'Hover', sample: 'Create Review', as: 'fill' },
-  { from: 'gray 180', name: 'on surface', hex: '#2B2E30', use: 'Body text', sample: 'Select an entity to see a view.', as: 'text' },
-  { from: 'gray 130', name: 'on surface variant', hex: '#70797E', use: 'Secondary text', sample: 'Modified by John Smith', as: 'text' },
-  { from: 'red 100', hex: '#D31145', use: 'Errors', sample: 'This field is required.', as: 'text' },
-  { from: 'yellow 100', hex: '#FFD800', use: 'Warnings', sample: 'Warning', as: 'fill' },
-]} />
-
-<Grid cols={2}>
-  <Screen src="/brands/vitech/vision/ui-properties.jpg" label="Properties panel built from the tokens: review, task and object tags in light blue, plus priority, resolver and dates" caption="Tokens in use: a properties panel." frame="none" />
-  <Screen src="/brands/vitech/vision/ui-comment.jpg" label="Comment card built from the tokens: avatar, name, time, a blue mention and body text" caption="Tokens in use: a comment." frame="none" />
-</Grid>
-
-### Type made for long reading
-
-Engineers spend long hours reading dense data in these tools. I chose Instrument Sans, an accessible, modern interface font, and a clear type scale, so screens stay readable and easy to scan, even at small sizes. Body medium at 14px is the default.
-
-<TypeScale fontsHref="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" color="#2B2E30" styles={[
-  { name: 'heading large', family: 'Instrument Sans', size: 20, weight: 700, sample: 'Properties of PRO-001' },
-  { name: 'heading medium', family: 'Instrument Sans', size: 18, weight: 700, sample: 'Discussions' },
-  { name: 'heading small', family: 'Instrument Sans', size: 16, weight: 600, sample: 'Customer Address' },
-  { name: 'label medium', family: 'Instrument Sans', size: 14, weight: 500, sample: 'Create Review', use: 'Buttons, links, field labels' },
-  { name: 'body medium', family: 'Instrument Sans', size: 14, weight: 400, sample: 'Select an entity to see a view.', use: 'The default' },
-  { name: 'body small', family: 'Instrument Sans', size: 12, weight: 400, sample: 'Modified by John Smith' },
-]} />
-
-### Units you can say out loud
-
-Padding, margins, corners and heights all follow one scale on a 4px grid. A shared scale takes small judgment calls out of every screen, so layouts line up across products and developers never have to guess a number.
-
-The names are short so designers and developers can say them out loud. md is the default, 16px or 1rem. Four steps go down (sm, xs, xxs and smaller) and four go up (lg, xl, xxl and larger). That gives fine control without too many choices.
-
-<SpacingScale base="md" units={[
-  { name: 'none', px: 0 },
-  { name: 'xxxxs', px: 4 },
-  { name: 'xxxs', px: 6 },
-  { name: 'xxs', px: 8 },
-  { name: 'xs', px: 10 },
-  { name: 'sm', px: 12 },
-  { name: 'md', px: 16 },
-  { name: 'lg', px: 20 },
-  { name: 'xl', px: 24 },
-  { name: 'xxl', px: 28 },
-  { name: 'xxxl', px: 32 },
-  { name: 'xxxxl', px: 36 },
-]} near={['md', 'sm', 'xs', 'xxs', 'xxxs', 'xxxxs']} far={['xxxl', 'xl']} />
-
-Pick spacing by what it means, not by what looks nice. Use none when there should be no space at all.
-
-## States and accessibility
-
-MBSE tools are complex, and complex tools need clear feedback. Every component has states that tell users what is happening, what went wrong and what they can do next. Complex components get extra ones. Defining states up front means developers don't invent them later, and users get the same feedback everywhere.
-
-Real data is messy. I planned for edge cases in every component, especially in complex areas like navigation, lists and collaboration. Catching these in design costs far less than finding them in QA or from a customer.
-
-For every component, I asked four questions:
-
-<Grid cols={2}>
-  <Card title="Can people interact with it?" text="Every interactive element gives feedback for mouse, keyboard and touch. States: hover, focused, pressed." />
-  <Card title="What if the data is missing or extreme?" text="I tested no content, too much content and slow content, so screens never break with real data. States: empty, long text, loading." />
-  <Card title="Can the input be wrong?" text="Validation says what went wrong and how to fix it, so users recover on their own instead of filing a ticket. States: error, warning, success." />
-  <Card title="Can it be unavailable?" text="Each component makes clear whether people can see it, use it, or neither. States: disabled, read-only, hidden." />
-</Grid>
-
-Here are the answers, built with the real Vision components. Pick a component and click through its states. Each one says what changed and why. The toolbar shows how one organism changes with what the user is doing.
-
-<Playground src="/playground/vision-states" title="Vision states playground" caption="Try it: pick a component, then a state. Turn on Compare all states to see them side by side." />
-
-## Build
-
-On a five-person team, waiting on engineering to build every component would have stalled the system for months. So I built it myself. I used Claude to turn my Figma designs into working Fluent UI components. That closed the gap between design and code and got usable components to developers within days.
-
-I wrote Claude Code skills that generate complete components that work as expected and run without errors. This made quality repeatable: every new component follows the same structure and standards, no matter when it's built.
-
-The tokens ship as CSS variables with the same names as in Figma, so a designer and a developer can point at the same thing. Every component is documented in Storybook with clear usage guidance, so developers can make the right call without waiting on design.
-
-## Results
-
-After rollout, I checked back in with product, management and development. I wanted to confirm the system solved the problems they raised in the first interviews, and to find what to improve next.
-
-<Grid cols={3}>
-  <Card title="Product management" text="A consistent UI across the product, with 40% more positive UX feedback from users." />
-  <Card title="Engineering" text="Ready-made coded components, so developers guess less and build UI 50% faster." />
-  <Card title="Leadership" text="One shared source of truth, so design, product and engineering make UI decisions from the same system." />
-</Grid>
-
-## What's next
-
-Building this system as both designer and developer taught me that a design system is a product, not a project. It has users, a roadmap and a job to do for the business. The real work was making it easy to adopt: strong defaults, clear docs and room to grow. Next, I'm keeping it healthy as the products scale.
-
-<Grid cols={2}>
-  <Card title="Governance" text="A clear process to propose, review and add components, so the system grows without losing consistency." />
-  <Card title="Versioning" text="Release notes so teams know what changed and when to update, which avoids surprise breaks." />
-  <Card title="New components" text="MBSE-specific patterns, so the hardest workflows get the same quality as the basics." />
-  <Card title="Theming" text="A dark theme, a top request from users, built on the color tokens already in place." />
-</Grid>
+</Section>

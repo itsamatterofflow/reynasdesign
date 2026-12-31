@@ -1,13 +1,15 @@
 ---
 // Text beside a picture. Put a <Frame slot="picture"> inside. flip puts the picture on the left.
+// wide gives the picture more room than the text.
 interface Props {
   title: string;
   flip?: boolean;
+  wide?: boolean;
 }
-const { title, flip = false } = Astro.props;
+const { title, flip = false, wide = false } = Astro.props;
 ---
 
-<div class="split">
+<div class:list={['split', wide && 'split--wide']}>
   {flip && <slot name="picture" />}
   <div>
     <h2 class="section__title">{title}</h2>
