@@ -18,12 +18,20 @@ Work is organized by **brand** (a client, company or product family), and each b
 | What | Where |
 | --- | --- |
 | A brand | `src/content/brands/<brand>.md` |
-| A case study | `src/content/projects/<project-id>.mdx` |
+| A case study, short page | `src/content/projects/<project-id>.mdx` |
+| Its long page, `/work/<project-id>/process/` | `src/content/process/<project-id>.mdx` |
+| Words on the landing and About pages | `src/content/pages/home.md` and `about.md` |
 | Its screens | `public/brands/<brand>/<project-short-name>/` |
 | The visual style | `src/styles/global.css` (all tokens at the top) |
 | The design system | `DESIGN-SYSTEM.md`, live at `/design-system` |
+| Drawings and built-in demos | `src/drawings/` and `src/demos/` |
+| The old look | `src/legacy/` |
 
 Schemas live in `src/content.config.ts`. Read it before adding fields.
+
+`src/legacy/` keeps the old look for pages that haven't moved to the new one. Today that's the live
+Sidekick page. Don't use it for new work. When the new Sidekick page goes live, move or remove
+the hidden projects that use it, then delete the folder.
 
 ## Adding a case study
 
@@ -32,14 +40,19 @@ Schemas live in `src/content.config.ts`. Read it before adding fields.
    - `type` is one of Branding, Marketing, Design System, Product, Development.
    - `order` is its place in the brand's journey.
    - `builtOn` lists project ids it reuses (for example a product built on the design system).
-   - `status: planned` shows it on the brand page as "Coming soon" with no page yet.
+   - `page` is the top of both pages: the giant name, one line, facts, buttons and numbers. A project
+     or brand without it isn't in the new look.
+   - `home` puts it on the landing page. On `/work/`, `page.full` and `page.alsoType` change its name
+     and filters, and `workOrder` in the brand file changes the order.
+   - `status: planned` or `hidden: true` keeps it off the site.
 3. Save real screens as JPEG (quality about 82, max 1440px wide) in the brand's folder.
-4. Build the body from the design system. Read `DESIGN-SYSTEM.md` first: it lists every component,
+4. Write the long page in `src/content/process/` with the same file name.
+5. Build both bodies from the design system. Read `DESIGN-SYSTEM.md` first: it lists every component,
    the section order and the rules. `docs/case-study-template.mdx` is a copy-ready file, and
    `/design-system` on the dev server shows a live example of each component.
    - No raw HTML patterns in .mdx files. If something repeats, make it a component and add it to
-     `src/components/mdx.ts`, `DESIGN-SYSTEM.md` and `src/pages/design-system.astro`.
-5. Run `npm run build`.
+     `src/components/mdx.ts`, `DESIGN-SYSTEM.md` and `docs/case-study-template.mdx`.
+6. Run `npm run build`.
 
 ## Trying a new version of a live page
 
@@ -52,6 +65,8 @@ The Sidekick pages are waiting this way (`vitech-sidekick-new`).
 
 - First person, plain words, short sentences. 12th grade reading level or lower.
 - Lead with the reason behind each decision, not just what was done.
+- Section headlines name what's in the section, like "the problem". No teasers or slogans. Lowercase.
+- The team or PM decided what to build. Reyna decided how it was designed. Word credit that way.
 - No em dashes. Use a period, comma or colon instead.
 - Section order that works: goal, research, findings, competitors, design (before and after), testing, results, next.
 - Never make up metrics and present them as real. If a number is missing, leave it out or ask.

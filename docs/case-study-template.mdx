@@ -1,90 +1,522 @@
 ---
-# Copy this file to src/content/projects/<brand>-<name>.mdx and fill it in.
-# Delete any section you don't have. Never make up numbers: leave Metrics out instead.
-title: Project title
-headline: One sentence on what changed and why it matters.
-brand: brand-id
-type: Product # Branding, Marketing, Design System, Product or Development
-order: 1 # its place in the brand's journey
-summary: One line for cards and search.
-tldr: # three lines at the top of the page, so someone who leaves after 30 seconds still knows what you did
-  problem: What was wrong, and for whom.
-  did: What I did about it, in one sentence.
-  result: What changed. Real outcomes only.
-role: Product designer
-timeline: 6 weeks
-team: Me, a product manager and a developer
-tools: [Figma]
-cover: /brands/brand-id/project/cover.jpg
-coverLabel: Alt text for the cover image
-process: [Research, Define, Design, Test]
-builtOn: [] # ids of projects this one reuses, like the design system
-links: []
 ---
 
-## The goal
+{/* Every component, with a real example. /design-system shows this page.
+    To start a case study, copy the parts you need. The top of the page comes from the `page` fields
+    in src/content/projects. See src/content.config.ts. */}
 
-Why this project existed, in two or three sentences.
+<Section title="decisions and findings">
 
-<Grid cols={2}>
-  <Card title="First goal" text="What it had to do." />
-  <Card title="Second goal" text="What it had to do." />
-</Grid>
+Lead with the reason. Decision is the main part of a short page.
 
-## Research
+</Section>
 
-How I learned what people needed.
+<Section>
 
-<Quote who="Role of the person">What they said, word for word.</Quote>
+### Decision
 
-## What I found
+  <Decision
+    problem="Pop-ups broke people’s focus."
+    other="Let the AI jump in while you type, like other tools do."
+    mine="AI that acts only when you ask. Click the ¶ or press Cmd K, and it’s there."
+  />
+</Section>
 
-<Grid cols={2}>
-  <Card title="Finding" text="What it means for the design." />
-  <Card title="Finding" text="What it means for the design." />
-</Grid>
+<Section>
 
-## Competitors
+### Points
 
-<Comparison
-  caption="Competitive analysis: tools rated on the things people care about"
-  criteria={['Speed', 'Price']}
-  rows={[
-    { name: 'Competitor', scores: [{ score: 2, note: 'Why.' }, { score: 2, note: 'Why.' }] },
-    { name: 'Our product', us: true, scores: [{ score: 3, note: 'Why.' }, { score: 2, note: 'Why.' }] },
-  ]}
-/>
+  <Points items={[
+    { title: 'Feel native', text: 'Apple’s controls and names, so nothing feels new.' },
+    { title: 'Ship fast', text: 'Build a screen from parts, not from scratch.' },
+    { title: 'Pass AA', text: 'Readable in light and dark, at every size.' },
+  ]} />
+</Section>
 
-## Requirements
+<Section>
 
-<Table caption="Requirements and why each one matters">
+### Rules
 
-| # | Requirement | Why |
-| --- | --- | --- |
-| R1 | What it must do. | The problem it fixes. |
+  <Rules items={[
+    { title: 'amplitude', text: 'Powerful, and hard to use if you’re not technical.' },
+    { title: 'mixpanel', text: 'Easier, but still built around events.' },
+    { title: 'firebase', text: 'Leans toward mobile and marketing.' },
+    { title: 'appfit', text: 'Clear dashboards and fast answers for everyone else.' },
+  ]} />
+</Section>
 
-</Table>
+<Section>
 
-## Design
+### Rows
 
-<Grid cols={2}>
-  <Screen src="/brands/brand-id/project/wireframe-1.jpg" label="Wireframe alt text" caption="What this option tried." />
-  <Screen src="/brands/brand-id/project/wireframe-2.jpg" label="Wireframe alt text" caption="What this option tried." />
-</Grid>
+  <Rows big items={[
+    { title: 'atoms', text: 'Button, text field, chip, avatar' },
+    { title: 'molecules', text: 'Select field, code input, banner, metric list item' },
+    { title: 'organisms', text: 'Metric card, side navigation, dialog' },
+    { title: 'templates', text: 'The dashboard layout' },
+    { title: 'pages', text: 'Dashboard and setup screens' },
+  ]} />
+</Section>
 
-<BeforeAfter
-  before={{ src: '/brands/brand-id/project/old.jpg', label: 'Alt text', caption: 'What was wrong.' }}
-  after={{ src: '/brands/brand-id/project/new.jpg', label: 'Alt text', caption: 'What changed.' }}
-/>
+<Section>
 
-## Testing
+### Steps
 
-What I tested, with whom, and what they did.
+  <Steps small lists={[
+    { title: 'version one', steps: ['Find a review', 'Open it', 'Talk about it', 'Decide'] },
+    { title: 'saved for version two', bullets: true, steps: ['Templates', 'Lenses, a view for each role', 'Board and timeline views', 'Team status'] },
+  ]} />
+</Section>
 
-## Results
+<Section>
 
-<Metrics items={[{ value: 'Real number', label: 'what it measures' }]} />
+### People
 
-## Next
+  <People items={[
+    { name: 'maria', role: 'Electrical engineer. Admin in Sidekick.', about: 'She designs one subsystem in detail. Two years in, with no MBSE product knowledge.', wants: 'Clear tasks and clear requirements.', dislikes: 'MBSE jargon, documentation tasks and too many owners touching her work.' },
+    { name: 'john', role: 'Program manager. Editor in Sidekick.', about: 'He’s technical, but focused on cost, schedule and people. Three years in, with some MBSE knowledge.', wants: 'Short, clear reports and success he can measure.', dislikes: 'Schedule slips, long meetings and teams that don’t talk to each other.' },
+  ]} />
+</Section>
 
-What I'd do next, in one short paragraph.
+<Section>
+
+### Personas
+
+  <Personas people={[
+  {
+    name: 'jordan',
+    role: 'Runs social media for a few local brands',
+    quote: 'I didn’t know if I had to sign up first or just paste my link.',
+    wants: 'Wants a short link that fits in a bio and sounds right out loud.',
+    pays: 'Not at first. Then $99 a year, once a link proves it works.',
+  },
+  {
+    name: 'maya',
+    role: 'Owns a small chocolate shop',
+    quote: 'If that word is mine, I want to know what it costs to keep it.',
+    wants: 'Wants one word for flyers and radio ads, and no surprise fees.',
+    pays: 'Yes. And $999 a year for a short word like slink.com/cafe.',
+  },
+]} />
+</Section>
+
+<Section title="on a gray band">
+
+Band breaks up a long page. These parts are made to sit on one.
+
+</Section>
+
+<Section>
+
+### Quotes
+
+</Section>
+
+<Band>
+  <Quotes items={[{ text: 'I want you to decide how a component works and looks and where it goes, every time.', who: 'Senior developers' }]} />
+</Band>
+
+<Section>
+
+### BigPairs
+
+</Section>
+
+<Band>
+  <BigPairs items={[
+    { title: 'warm', text: 'Paper and amber, not screens and neon.' },
+    { title: 'literary', text: 'It should feel at home next to a book.' },
+    { title: 'quietly smart', text: 'It’s there when you ask, and out of the way when you don’t.' },
+  ]} />
+</Band>
+
+<Section>
+
+### Results
+
+</Section>
+
+<Band>
+  <Results items={[
+    { value: '5', title: 'product managers tested it', text: 'Most of them found the new setup simpler.' },
+    { value: '3 of 5', title: 'asked what a metric meant', text: 'Simple isn’t the same as clear.' },
+    { value: '2 of 5', title: 'wanted fewer steps', text: 'Setup got easier. It could still get shorter.' },
+  ]} />
+</Band>
+
+<Section title="numbers and comparisons">
+
+Real numbers only.
+
+</Section>
+
+<Section>
+
+### BigNumbers
+
+  <BigNumbers items={[
+    { value: 'Q2', text: 'Get people to stay.' },
+    { value: 'Q3', text: 'Start charging for it.' },
+  ]} />
+</Section>
+
+<Section>
+
+### Ratings
+
+  <Ratings
+    caption="My ratings, out of three, on what writers told me matters."
+    criteria={['structure', 'ai help', 'focus']}
+    rows={[
+      { name: 'scrivener', scores: [{ score: 3, note: 'Chapters and scenes in a binder.' }, { score: 1, note: 'No AI built in.' }, { score: 2, note: 'Feels like a filing cabinet.' }] },
+      { name: 'docs + chatgpt', scores: [{ score: 1, note: 'One long document.' }, { score: 2, note: 'Strong, but in another tab.' }, { score: 1, note: 'Copy, switch tabs, paste back.' }] },
+      { name: 'sudowrite', scores: [{ score: 2, note: 'Built around the AI.' }, { score: 3, note: 'AI is the main event.' }, { score: 1, note: 'The AI is always on screen.' }] },
+      { name: 'amber', us: true, scores: [{ score: 3, note: 'Chapters drawn as pages.' }, { score: 3, note: 'Right at your cursor.' }, { score: 3, note: 'Quiet until you ask.' }] },
+    ]}
+  />
+</Section>
+
+<Section>
+
+### PositionMap
+
+  <PositionMap
+    ends={{ top: 'warm', bottom: 'cool', left: 'built for tech', right: 'built for craft' }}
+    items={[
+      { name: 'ChatGPT', x: 15, y: 70 },
+      { name: 'Jasper', x: 25, y: 58 },
+      { name: 'Grammarly', x: 35, y: 83 },
+      { name: 'NovelAI', x: 65, y: 80 },
+      { name: 'Sudowrite', x: 75, y: 62 },
+      { name: 'amber', x: 76, y: 20, us: true },
+    ]}
+  />
+</Section>
+
+<Section>
+
+### ToolNotes
+
+  <ToolNotes title="My notes on every tool" items={[
+    { name: 'TeamView, from GENESYS', good: 'Packages the whole project in one place, read-only.', short: 'No way to leave feedback, so reviews happen somewhere else.' },
+    { name: 'Cameo Collaborator', good: 'Open to non-engineers. Minimal UI, simple dashboard, role-based.', short: 'Looks like everybody else. Its model filter is a simple list of picked items.' },
+    { name: 'Innoslate', good: 'Comments live inside the modeling tool, and you can filter them.', short: 'Widgets are scattered and slow to set up. Templates would help.' },
+  ]} />
+</Section>
+
+<Section title="pictures">
+
+Always write the label. It’s the alt text.
+
+</Section>
+
+<Section>
+
+### Frame
+
+  <Frame src="/brands/amber-ai/branding/touch-email.jpg" label="Welcome email mockup" caption="Email" />
+</Section>
+
+<Section>
+
+### Frames
+
+  <Frames columns="2.45fr 1fr">
+    <Drawing name="amber-site/wireframe-computer" caption="On a computer." />
+    <Drawing name="amber-site/wireframe-phone" caption="On a phone." />
+  </Frames>
+</Section>
+
+<Section>
+
+### Split
+
+  <Split title="the phone version">
+
+The box and the button still come first, and the sections keep their order.
+
+    <Frame slot="picture" width="420px" ratio="390 / 760" src="/brands/slink/landing/home-mobile.jpg" label="The new landing page on a phone" />
+  </Split>
+</Section>
+
+<Section>
+
+### Gallery
+
+  <Gallery items={[
+    { src: '/brands/vitech/sidekick/moodboard/ref-1.jpg', label: 'Projector dashboard with task cards and a calendar' },
+    { src: '/brands/vitech/sidekick/moodboard/ref-2.jpg', label: 'ProgressHub board with a detail panel' },
+    { src: '/brands/vitech/sidekick/moodboard/ref-3.jpg', label: 'Untitled UI onboarding steps' },
+    { src: '/brands/vitech/sidekick/moodboard/ref-4.jpg', label: 'Tuduu project board' },
+    { src: '/brands/vitech/sidekick/moodboard/ref-5.jpg', label: 'Presio week timeline' },
+    { src: '/brands/vitech/sidekick/moodboard/ref-6.jpg', label: 'Settings page with a sidebar and theme choices' },
+  ]} />
+</Section>
+
+<Section>
+
+### ScreenTabs
+
+  <ScreenTabs label="Sidekick pages" pages={[
+    { name: 'home', stages: [
+      { name: 'before', src: '/brands/vitech/sidekick/wireframe-comments.jpg', label: 'Wireframe: a discussions tab beside a flow chart', note: 'What changed and why goes here.' },
+      { name: 'after', src: '/brands/vitech/sidekick/final-task-execution.jpg', label: 'Sidekick review: comments beside a large diagram', note: 'The last stage shows first.' },
+    ] },
+    { name: 'a live demo as a stage', stages: [
+      { name: 'before', src: '/brands/appfit/product/original-dashboard.jpg', label: 'The old AppFit summary page', note: 'Before.' },
+      { name: 'after', demo: { src: 'https://itsamatterofflow.github.io/appfit-prototype/summary?demo=oneYear', title: 'AppFit dashboard, live demo', height: 820 } },
+    ] },
+  ]} />
+</Section>
+
+<Section>
+
+### Slideshow
+
+  <Slideshow label="The old sign-up, screen by screen" slides={[
+  { src: '/brands/slink/onboarding/old/old-1.jpg', label: 'An empty word field under the heading Start slinking', caption: 'Type a word' },
+  { src: '/brands/slink/onboarding/old/old-2.jpg', label: 'The word testslink typed, and a small yellow go button', caption: 'Press go' },
+  { src: '/brands/slink/onboarding/old/old-3.jpg', label: 'slink.com/testslink is available, with try for free, add to cart and cancel buttons', caption: 'Free, cart or cancel?', flag: { text: 'Most people dropped off here.', box: [31, 61, 26.5, 5.9] } },
+  { src: '/brands/slink/onboarding/old/old-4.jpg', label: 'Where would you like to point the slink? An empty link field', caption: 'Only now, the link' },
+  ]} />
+</Section>
+
+<Section>
+
+### Drawing
+
+  <Drawing name="amber-site/wireframe-phone" caption="On a phone." />
+</Section>
+
+<Section>
+
+### Storyboard
+
+  <Storyboard
+    title="one mark, three tools"
+    text="Every paragraph has a ¶ beside it. It’s how you ask, edit or talk without leaving the sentence."
+    drawings="amber-site/mark"
+    steps={['Click the ¶ beside a paragraph.', 'Three choices open right there.', 'Talk, and the words land one at a time.', 'Press stop and the sentence joins the page.']}
+  />
+</Section>
+
+<Section title="structure and flows">
+
+Plans, drawn with the same boxes.
+
+</Section>
+
+<Section>
+
+### Sitemap
+
+  <Sitemap root="workspace" note="One manuscript" branches={[
+    { name: 'sections', note: 'On the left', items: [
+      { label: 'Chapters, drawn as pages' },
+      { label: 'Add one', kind: 'inline' },
+      { label: 'Rename it', kind: 'inline' },
+      { label: 'Delete it', kind: 'popup', note: 'Asks first' },
+    ] },
+    { name: 'the manuscript', note: 'In the middle, in New York', items: [
+      { label: 'The ¶ menu', kind: 'inline', note: 'Three verbs' },
+      { label: 'The Ask bar', kind: 'popup', note: 'Cmd K' },
+      { label: 'The recording bar', kind: 'inline', note: 'Write with voice' },
+    ] },
+    { name: 'notes and sources', note: 'On the right', items: [
+      { label: 'Pinned notes' },
+      { label: 'Notes for each section' },
+      { label: 'Sources' },
+    ] },
+    { name: 'setup', note: 'The first time', items: [
+      { label: 'What are you working on?', kind: 'page', note: 'One question. You can skip it.' },
+    ] },
+  ]} />
+</Section>
+
+<Section>
+
+### UserFlow
+
+  <UserFlow title="after: in the page" steps={[
+    { label: 'Get stuck on a paragraph', kind: 'start' },
+    { label: 'Click ¶ or press Cmd K', flag: 'Right at the cursor' },
+    { label: 'Pick ask, edit or voice', kind: 'choice' },
+    { label: 'The answer shows up in place', flag: 'No copy and paste' },
+    { label: 'Keep writing', kind: 'end' },
+  ]} />
+</Section>
+
+<Section>
+
+### Journey
+
+  <Journey
+    lanes={[
+      { name: 'engineer', place: 'GENESYS' },
+      { name: 'reviewer', place: 'Sidekick' },
+    ]}
+    stages={[
+      { name: 'set up', lane: 0, steps: ['Begin a review and choose the people', 'Set its purpose and due date', 'Assign parts of the model and diagrams'] },
+      { name: 'build', lane: 0, steps: ['Build the workflow and save'], handoff: 'It shows up in Sidekick' },
+      { name: 'pick it up', lane: 1, steps: ['Log in and see the review', 'Open it and read the details'] },
+      { name: 'respond', lane: 1, steps: ['Start the first task', 'Ask, comment or decide', 'Change the status'], handoff: 'It goes back to the engineer' },
+      { name: 'see answers', lane: 0, steps: ['Get the answers back in GENESYS'] },
+    ]}
+  />
+</Section>
+
+<Section title="demos">
+
+LiveDemo is a prototype in a frame. BuiltDemo runs inside the page.
+
+</Section>
+
+<Section>
+
+### LiveDemo
+
+  <LiveDemo src="https://itsamatterofflow.github.io/slink-prototype/components" title="Slink buttons, fields, checkboxes and pills, live demo" />
+</Section>
+
+<Section>
+
+### BuiltDemo
+
+  <BuiltDemo name="appfit" part="Parts" height={554} phoneHeight={818} note="This is a demo I made for my portfolio, not the shipped product, and every number is made up." />
+</Section>
+
+<Section title="brand and system">
+
+For brand and design system pages.
+
+</Section>
+
+<Section>
+
+### Swatches
+
+  <Swatches colors={[
+    { name: 'highlight', hex: '#FFA000', use: 'Buttons' },
+    { name: 'body', hex: '#F07C00', use: 'Shapes only' },
+    { name: 'shadow', hex: '#B8400C', use: 'Safe for text' },
+    { name: 'paper', hex: '#FBFAF8', use: 'The page' },
+    { name: 'ink', hex: '#443F2D', use: 'All the words' },
+  ]} />
+</Section>
+
+<Section>
+
+### ThemeRows
+
+  <ThemeRows items={[
+    { token: 'primary', light: '#4152D8', dark: '#63B6FF', use: 'Buttons, links, charts' },
+    { token: 'secondary', light: '#00AB5A', dark: '#13E27F', use: 'AppFit’s green' },
+    { token: 'surface', light: '#FFFFFF', dark: '#1C1C2C', use: 'Cards' },
+  ]} />
+</Section>
+
+<Section>
+
+### TokenRows
+
+  <TokenRows items={[
+    { color: 'blue 110', hex: '#0798E8', token: 'primary', use: 'Key actions, links', sample: 'Create Review', fill: '#111' },
+    { color: 'blue 130', hex: '#097AB8', token: 'primary container', use: 'Hover', sample: 'Create Review', fill: '#fff' },
+    { color: 'gray 180', hex: '#2B2E30', token: 'on surface', use: 'Body text', sample: 'Select an entity to see a view.' },
+    { color: 'gray 130', hex: '#70797E', token: 'on surface variant', use: 'Secondary text', sample: 'Modified by John Smith' },
+    { color: 'red 100', hex: '#D31145', token: 'error', use: 'Errors', sample: 'This field is required.' },
+    { color: 'yellow 100', hex: '#FFD800', token: 'warning', use: 'Warnings', sample: 'Warning', fill: '#111' },
+  ]} />
+</Section>
+
+<Section>
+
+### TypeRows
+
+  <TypeRows scale items={[
+    { name: 'display small', font: 'DM Sans', use: '30px. The number on a card', sample: '1,284', weight: 400, size: '60px' },
+    { name: 'title medium', font: 'DM Sans', use: '16px. Metric names', sample: 'New Installs', weight: 500, size: '32px' },
+  ]} />
+</Section>
+
+<Section>
+
+### Scale
+
+  <Scale main="md" items={[
+      { name: 'none', px: 0 },
+      { name: 'xxxxs', px: 4 },
+      { name: 'xxxs', px: 6 },
+      { name: 'xxs', px: 8 },
+      { name: 'xs', px: 10 },
+      { name: 'sm', px: 12 },
+      { name: 'md', px: 16 },
+      { name: 'lg', px: 20 },
+      { name: 'xl', px: 24 },
+      { name: 'xxl', px: 28 },
+      { name: 'xxxl', px: 32 },
+      { name: 'xxxxl', px: 36 },
+    ]} />
+</Section>
+
+<Section>
+
+### Atoms
+
+  <Atoms items={[
+    { title: 'atoms', text: 'Button, input, icon, label.' },
+    { title: 'molecules', text: 'A label, a tag and an icon become one field. Also a search field and a dropdown.' },
+    { title: 'organisms', text: 'Fields stack up into the properties panel. Also the toolbar and a comment.' },
+    { title: 'templates', text: 'Where each piece goes, before any real content. Here, the review page.' },
+    { title: 'pages', text: 'Real data goes in, and it’s a screen people use, in Sidekick and NxtGn.' },
+  ]} />
+</Section>
+
+<Section>
+
+### ContrastCards
+
+  <ContrastCards items={[
+    { result: 'passes', background: '#0E1F2A', color: '#05A6FF', text: 'Blue 100 text on blue 190. Contrast 6.3 to 1.', note: 'Small text needs 4.5 or more.' },
+    { result: 'fails', background: '#0B4C71', color: '#05A6FF', text: 'Blue 100 text on blue 160. Contrast 3.5 to 1.', note: 'Too low for small text.' },
+  ]} />
+</Section>
+
+<Section>
+
+### PairTester
+
+  <PairTester />
+</Section>
+
+<Section>
+
+### Tags
+
+  <Tags items={[{ text: 'keep it, $99 a year' }, { text: 'renew, $99 a year', on: true }, { text: '3 more, $5.99 a year' }]} />
+</Section>
+
+<Section>
+
+### SlinkLogo
+
+  <SlinkLogo />
+</Section>
+
+<Section title="small parts">
+
+</Section>
+
+<Section>
+
+### Button
+
+  <Button label="see the dashboard" href="/work/appfit-product/" />
+</Section>
+
+<Section>
+
+### Note
+
+  <Note>My read of each brand.</Note>
+</Section>

@@ -19,9 +19,9 @@ Open this repo in Claude Code and say something like:
 > Add a case study for the Slink dashboard. Use the screens in my slink-prototype repo.
 
 Claude follows the rules in `CLAUDE.md`. To do it by hand, copy any file in
-`src/content/projects/`, change the frontmatter, and drop screens into `public/brands/<brand>/`.
+`src/content/projects/` and `src/content/process/`, change the words, and drop screens into `public/brands/<brand>/`.
 
 ## Change the look
 
-The current style is a plain wireframe placeholder. Every visual choice lives in
-`src/styles/global.css`, so a new design style can replace that one file.
+Colors, fonts and spacing are at the top of `src/styles/global.css`. Change `--primary` and the
+loud color changes on every page except the landing page.
