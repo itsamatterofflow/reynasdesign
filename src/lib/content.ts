@@ -28,9 +28,11 @@ export async function getNewPages() {
 // The words and picture for a project's card on its brand page
 export async function getCard(project: Project) {
   const waiting = (await getAllProjects()).find((p) => p.data.replaces === project.id);
-  const { page, title, headline, cover, coverLabel } = (waiting ?? project).data;
+  const { page, title, headline, cover, coverLabel, type } = (waiting ?? project).data;
   return {
     name: page?.short ?? title,
+    full: page?.full ?? page?.short ?? title,
+    types: [type, page?.alsoType].filter(Boolean),
     blurb: page?.blurb ?? headline,
     image: page?.thumb ?? cover!,
     imageLabel: page?.thumbLabel ?? coverLabel,

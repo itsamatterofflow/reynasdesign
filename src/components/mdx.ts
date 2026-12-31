@@ -22,6 +22,7 @@ import Points from './Points.astro';
 import PositionMap from './PositionMap.astro';
 import Quotes from './Quotes.astro';
 import Ratings from './Ratings.astro';
+import Results from './Results.astro';
 import Rows from './Rows.astro';
 import Rules from './Rules.astro';
 import Scale from './Scale.astro';
@@ -64,6 +65,7 @@ export const mdxComponents = {
   PositionMap,
   Quotes,
   Ratings,
+  Results,
   Rows,
   Rules,
   Scale,

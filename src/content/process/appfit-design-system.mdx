@@ -1,0 +1,139 @@
+---
+---
+
+<Section title="the problem">
+
+Engineers were building for Android, iPhone and the web at the same time. Without shared parts, the three would drift apart. One system had to make them feel like the same product.
+
+</Section>
+
+<Section title="starting with google’s design system">
+
+AppFit was built with Flutter, Google’s app framework. So I started from Material 3, Google’s design system, then changed the font and the colors to make it AppFit’s own.
+
+It meant the engineers already knew the names. When a spec said “primary container,” everyone pictured the same thing.
+
+  <Points items={[
+    { title: 'kept', text: 'Material’s color names, type names and component patterns.' },
+    { title: 'changed', text: 'The font, to DM Sans. The colors, to AppFit’s indigo, navy and green.' },
+    { title: 'added', text: 'The parts Material doesn’t have, like the metric card and the team focus panel.' },
+  ]} />
+</Section>
+
+<Band>
+
+## three design rules
+
+  <BigPairs stacked items={[
+    { title: 'numbers first', text: 'The number is the biggest thing on any card.' },
+    { title: 'one next step', text: 'Every screen has one main action, even an empty one.' },
+    { title: 'names, not hex codes', text: 'Every color has a job, with a light and a dark value.' },
+  ]} />
+</Band>
+
+<Section title="methodology">
+
+I used Atomic Design by Brad Frost. Small pieces combine into larger ones, and those combine into full screens. All 11 parts live in the first three levels.
+
+  <Rows big items={[
+    { title: 'atoms', text: 'Button, text field, chip, avatar' },
+    { title: 'molecules', text: 'Select field, code input, banner, metric list item' },
+    { title: 'organisms', text: 'Metric card, side navigation, dialog' },
+    { title: 'templates', text: 'The dashboard layout' },
+    { title: 'pages', text: 'Dashboard and setup screens' },
+  ]} />
+</Section>
+
+<Section title="the colors">
+
+The names are Google’s. The colors are AppFit’s. Each name has a light and a dark value, so switching themes swaps values, never names.
+
+  <ThemeRows items={[
+    { token: 'primary', light: '#4152D8', dark: '#63B6FF', use: 'Buttons, links, charts' },
+    { token: 'secondary', light: '#00AB5A', dark: '#13E27F', use: 'AppFit’s green' },
+    { token: 'surface', light: '#FFFFFF', dark: '#1C1C2C', use: 'Cards' },
+    { token: 'surface variant', light: '#F4F4F8', dark: '#101021', use: 'The page behind them' },
+    { token: 'on surface', light: '#000000', dark: '#F2F2F2', use: 'Main text' },
+    { token: 'on surface variant', light: '#666666', dark: '#B2B2B2', use: 'Smaller text' },
+    { token: 'error', light: '#DA0000', dark: '#EE4A40', use: 'When something breaks' },
+  ]} />
+</Section>
+
+<Section title="the font">
+
+One font, DM Sans, in Material’s type styles. Numbers get the most room.
+
+  <TypeRows scale items={[
+    { name: 'display small', font: 'DM Sans', use: '30px. The number on a card', sample: '1,284', weight: 400, size: '60px' },
+    { name: 'headline small', font: 'DM Sans', use: '24px. Page sections', sample: 'This week', weight: 400, size: '48px' },
+    { name: 'title large', font: 'DM Sans', use: '20px. Page titles on a phone', sample: 'Metrics', weight: 500, size: '40px' },
+    { name: 'title medium', font: 'DM Sans', use: '16px. Metric names', sample: 'New Installs', weight: 500, size: '32px' },
+    { name: 'body medium', font: 'DM Sans', use: '14px. Sentences', sample: 'Installs increased 80% this week.', weight: 400, size: '28px' },
+    { name: 'label large', font: 'DM Sans', use: '14px. Buttons', sample: 'Create team metric', weight: 500, size: '28px' },
+  ]} />
+  <Note>Shown at twice the real size.</Note>
+</Section>
+
+<Section title="designing every state">
+
+A metric doesn’t always have data. It can be waiting, going up, going down or broken. If nobody draws that, a developer has to guess.
+
+So each part is a set of states, in light and dark. Pick a part, then pick a state, or see them all at once. These are the real components from the React version I built.
+
+  <BuiltDemo name="appfit" part="States" height={1080} phoneHeight={1474} note="This is a demo I made for my portfolio, not the shipped product, and every number is made up." />
+  <Button label="try the full system" href="https://itsamatterofflow.github.io/appfit-prototype/design-system/" />
+</Section>
+
+<Section title="handing off to developers">
+
+My favorite way to hand off a design is to show it over time. A single perfect screen hides most of the work. A row of screens shows what happens on day one, in week one and after that.
+
+I set up each Figma page the same way, so developers always knew where to look.
+
+  <Points items={[
+    { title: '1. base parts', text: 'Header, navigation and date picker, with every state.' },
+    { title: '2. the page over time', text: 'Loading, day 1, week 1, last week, last month.' },
+    { title: '3. every version', text: 'Desktop and phone. Then all of it again in dark mode.' },
+  ]} />
+  <Frames min={420}>
+    <Frame ratio="4 / 3" src="/brands/appfit/design-system/navigation.jpg" label="Page header and side navigation in light and dark, with link states" caption="Base part: page header and side navigation." />
+    <Frame ratio="4 / 3" src="/brands/appfit/design-system/date-header.jpg" label="Date header at the start, at the end, on mobile and hovered, in light and dark" caption="Base part: the date header." />
+  </Frames>
+  <Frame ratio="auto" src="/brands/appfit/design-system/over-time.jpg" label="Figma board: the metrics page while loading, on day 1, in week 1, last week and last month, on desktop and phone, in light and dark" caption="The metrics page over time, light on top and dark below." />
+</Section>
+
+<Section title="try the page over time">
+
+Here’s that same page, working. Move through time, then switch it to dark.
+
+  <BuiltDemo name="appfit" part="OverTime" height={1089} phoneHeight={1441} note="This is a demo I made for my portfolio, not the shipped product, and every number is made up." />
+</Section>
+
+<Section title="fixing the error color">
+
+The color page works out contrast live. That’s how I found error text sitting just under the limit for readable text, which is 4.5 to 1.
+
+  <BigNumbers items={[
+    { value: '4.4', text: 'Error text on its banner. Just under the limit.' },
+    { value: '5.2', text: 'The darker red I proposed. It passes.' },
+  ]} />
+  <Frame ratio="16 / 8" src="/brands/appfit/design-system/color.jpg" label="Color page with light and dark values and live contrast scores" />
+  <Button label="try the system" href="https://itsamatterofflow.github.io/appfit-prototype/design-system/" />
+</Section>
+
+<Section title="using the system in the product">
+
+The dashboard and setup screens use only these colors and parts. I wrote how each part should act, and how to know it’s done, for every new and existing component.
+
+Then I built it all in React, with a panel that jumps from your first visit to one day, one week and one year.
+
+  <Button label="see the dashboard" href="/work/appfit-product/" />
+</Section>
+
+<Section title="what’s next">
+  <Points items={[
+    { title: 'darker red', text: 'Use the red that passes for error text on banners.' },
+    { title: 'more docs', text: 'Write up the date picker and the chart pieces.' },
+    { title: 'mobile sheet', text: 'Document the panel that slides up on a phone.' },
+  ]} />
+</Section>

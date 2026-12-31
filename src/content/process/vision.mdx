@@ -1,7 +1,7 @@
 ---
 ---
 
-<Section title="why">
+<Section title="the problem">
 
 Vitech builds Model Based Systems Engineering (MBSE) software, and its UI was still built on Microsoft templates from 2014. With one legacy product and two new ones on the way, every team was solving the same UI problems in different ways. I was hired to fix that at the source: one shared system that makes the products faster to build, easier to use, and consistent from one product to the next.
 
@@ -27,7 +27,7 @@ A design system only works if people use it, so I built this one for three audie
 
 </Section>
 
-<Section title="audit">
+<Section title="auditing the old ui">
 
 Before designing anything new, I needed to know what already existed and what users depended on. I mapped our product against current and past versions of Microsoft UI. This kept me from throwing away patterns users relied on, and showed where the old UI was costing them time.
 
@@ -39,14 +39,14 @@ The last redesign was in 2014, so users had more than ten years of habits built 
   </Frames>
 </Section>
 
-<Section title="before, after">
+<Section title="before and after">
   <Frames>
     <Frame src="/brands/vitech/vision/legacy-properties.jpg" label="The old properties panel: a cramped grey form" caption="Every field looks the same." ratio="1 / 1" />
     <Frame src="/brands/vitech/vision/ui-properties.jpg" label="The new properties panel: clear labels, blue tags and icons" caption="Now you can find the one you need." ratio="1 / 1" center />
   </Frames>
 </Section>
 
-<Section title="listening first">
+<Section title="interviews">
 
 A system no one agrees on is a system no one uses. I interviewed product managers, senior developers and leadership to learn what each group needed from it. That way I could design for buy-in from the start instead of selling it at the end.
 
@@ -115,13 +115,13 @@ I took layout and patterns from the board, not colors. Color and type come from 
   <Note>These shots were found online. The products shown, like Untitled UI, Projector, Presio, Tasketeh, Tuduu, Promax, ProgressHub and Ronas IT, belong to their makers.</Note>
 </Section>
 
-<Section title="tokens">
+<Section title="design tokens">
 
 Tokens are the cheapest place to make a decision. A change made once at the token level updates every product, instead of being hunted down screen by screen. Every component is built from the same four foundations: color, type, units and elevation.
 
 </Section>
 
-<Section title="the number does the math">
+<Section title="the color scale">
 
 I applied the Zuken brand colors to a set of tokens built on accessibility rules, then wrote standards from those rules. With accessibility built into the palette itself, teams can’t ship text people can’t read by accident.
 
@@ -155,7 +155,7 @@ Set blue 160 as the background and watch small text fail.
   <PairTester />
 </Section>
 
-<Section title="then each color gets a job">
+<Section title="naming colors by how they’re used">
 
 Developers shouldn’t have to pick a hex code. The products were built in Blazor with Fluent UI, so I based the token names on Microsoft Fluent’s naming. Every color has a clear job, like surface, primary or error. Developers pick a color by what it does. That keeps products consistent and makes future themes, like dark mode, possible.
 
@@ -173,7 +173,7 @@ Developers shouldn’t have to pick a hex code. The products were built in Blazo
   </Frames>
 </Section>
 
-<Section title="type made for long reading">
+<Section title="the font">
 
 Engineers spend long hours reading dense data in these tools. I chose Instrument Sans, an accessible, modern interface font, and a clear type scale, so screens stay readable and easy to scan, even at small sizes. Body medium at 14px is the default.
 
@@ -189,7 +189,7 @@ Engineers spend long hours reading dense data in these tools. I chose Instrument
 </Section>
 
 <Section>
-  <Split title="units you can say out loud" wide>
+  <Split title="spacing and sizes" wide>
 
 Padding, margins, corners and heights all follow one scale on a 4px grid. A shared scale takes small judgment calls out of every screen, so layouts line up across products and developers never have to guess a number.
 
@@ -214,7 +214,7 @@ The names are short so designers and developers can say them out loud. md is the
 
 <Band>
 
-## four questions for every part
+## four questions i asked about every component
 
   <BigPairs stacked items={[
     { title: 'can people interact with it?', text: 'Every interactive element gives feedback for mouse, keyboard and touch. Hover, focused, pressed.' },
@@ -224,7 +224,7 @@ The names are short so designers and developers can say them out loud. md is the
   ]} />
 </Band>
 
-<Section title="real data is messy">
+<Section title="designing for errors and missing data">
 
 MBSE tools are complex, and complex tools need clear feedback. Every component has states that tell users what is happening, what went wrong and what they can do next. Defining states up front means developers don’t invent them later.
 
@@ -233,7 +233,7 @@ I planned for edge cases in every component, especially in navigation, lists and
   <LiveDemo src="/playground/vision-states/" title="Vision component states, live demo" height={620} button note="This is only a prototype, not the shipped product." />
 </Section>
 
-<Section title="designed and coded">
+<Section title="coding the components">
 
 On a five-person team, waiting on engineering to build every component would have stalled the system for months. So I built it myself. I used Claude to turn my Figma designs into working Fluent UI components. That closed the gap between design and code and got usable components to developers within days.
 

@@ -1,0 +1,16 @@
+---
+// What testing showed: a real count, what it means and a short note. Goes in a <Band>.
+interface Props {
+  items: { value: string; title: string; text: string }[];
+}
+---
+
+<ul class="results">
+  {Astro.props.items.map((i) => (
+    <li>
+      <strong>{i.value}</strong>
+      <h3>{i.title}</h3>
+      <p>{i.text}</p>
+    </li>
+  ))}
+</ul>

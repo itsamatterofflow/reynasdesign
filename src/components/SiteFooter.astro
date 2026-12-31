@@ -6,12 +6,13 @@ import { email, linkedin } from '../lib/site';
 
 interface Props {
   next?: { cue: string; name: string; href: string; image: string };
+  slim?: boolean; // just the links
 }
-const { next } = Astro.props;
+const { next, slim = false } = Astro.props;
 const brands = await getBrands();
 ---
 
-<footer class="site-foot">
+<footer class:list={['site-foot', slim && 'site-foot--slim']}>
   {next && (
     <a class="site-foot__next" href={url(next.href)}>
       <span>
@@ -22,11 +23,11 @@ const brands = await getBrands();
     </a>
   )}
   <div class="site-foot__end">
-    <div class="site-foot__hire">
+    {!slim && <div class="site-foot__hire">
       <h2>need a designer?</h2>
       <a class="site-foot__mail" href={`mailto:${email}`}>{email}</a>
       <a class="button button--primary button--wide" href={`mailto:${email}`}>hire me</a>
-    </div>
+    </div>}
     <nav class="site-foot__links" aria-label="Footer">
       <ul>{brands.map((b) => <li><a href={url(brandHref(b.id))}>{b.data.name.toLowerCase()}</a></li>)}</ul>
       <ul>

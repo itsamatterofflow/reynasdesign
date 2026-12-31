@@ -2,6 +2,7 @@
 name: Amber
 tagline: Amber, a writing app for novelists. I built the brand from an existing logo, then the system, then the Mac, iPhone and web product.
 order: 2
+workOrder: [amber-ai-amber, amber-ai-system, amber-ai-brand, amber-ai-website]
 relationship: Client
 myRole: "Lead product designer for brand, design system, desktop and mobile product, and the React prototype"
 logo: /brands/amber-ai/branding/app-icon.png

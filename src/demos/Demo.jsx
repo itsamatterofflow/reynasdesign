@@ -2,6 +2,7 @@
 import * as React from 'react';
 
 const demos = {
+  appfit: () => Promise.all([import('./appfit-demo.js'), import('./appfit-demo.css')]).then(() => window.AppFitDemo),
   'amber-site': () => Promise.all([import('./amber-site-demo.js'), import('./amber-site-demo.css')]).then(() => window.AmberSiteDemo),
   slink: () => Promise.all([import('./slink-demo.js'), import('./slink-demo.css')]).then(() => window.SlinkDemo),
 };

@@ -1,71 +1,78 @@
 ---
-title: AppFit V2 design system
-headline: One Material 3 system so web, iPhone and Android felt like the same product.
+title: AppFit design system
+headline: Web, iPhone and Android. One product.
 brand: appfit
 type: Design System
 order: 1
-summary: Light and dark role tokens, 11 components with every state, and interaction specs engineers could build from on three platforms.
-tldr:
-  problem: "Engineers were building AppFit on Android, iPhone and the web at once. Without shared parts, the three would drift apart."
-  did: "I built on Material 3 with light and dark role tokens, 11 components with every state, and specs engineers could build from."
-  result: "The dashboard and onboarding use only its tokens and components, and dark mode needed no extra code."
-role: Product designer
-tools: [Figma, Material 3, React]
+summary: Color names with light and dark values, 11 components with every state, and a handoff that shows each page over time.
 cover: /brands/appfit/design-system/cover.jpg
-coverLabel: AppFit design system introduction page with a metric card and primary button
-process: [Audit, Define, Design, Build, Adopt]
-links:
-  - label: Browse the design system
-    href: https://itsamatterofflow.github.io/appfit-prototype/design-system/
-  - label: View React prototype
-    href: https://itsamatterofflow.github.io/appfit-prototype/
+coverLabel: Introduction page of the AppFit design system
+fonts: DM+Sans:opsz,wght@9..40,300..700
+page:
+  name: appfit system
+  short: system
+  full: design system
+  line: web, iphone and android. one product.
+  blurb: One system, so three apps feel like one product.
+  facts:
+    - { label: role, value: Product designer }
+    - { label: status, value: Shipped, mark: true }
+    - { label: tools, value: 'Figma, Material 3, React' }
+    - { label: for, value: '', brand: true }
+  button: { label: try the system, href: https://itsamatterofflow.github.io/appfit-prototype/design-system/ }
+  stats:
+    - { value: '11', label: 'components, every state' }
+    - { value: '3', label: 'platforms, one look' }
+    - { value: '2', label: 'themes, light and dark' }
+  whole: All the colors and type, the base parts, and how each state was planned.
 ---
 
-## Three principles
+<Section title="the problem">
 
-<Grid cols={3}>
-  <Card title="Numbers first" text="The number is the biggest thing on any card." />
-  <Card title="One clear next step" text="Every screen, even an empty one, has one primary action." />
-  <Card title="Roles, not hex codes" text="Every color has a light and a dark value." />
-</Grid>
+Engineers were building for Android, iPhone and the web at the same time. Without shared parts, the three would drift apart.
 
-## Methodology
+</Section>
 
-AppFit shipped on Flutter, Google's app framework, for Android, iPhone and the web. So I started from Material 3, Google's design system that Flutter is built around. It gave the engineers names they already knew, so a spec that said `primary container` meant the same thing to everyone.
+<Section title="starting with google’s design system">
+  <Decision
+    problem="Three apps, one small team, and engineers who already knew Google’s Material 3."
+    other="Start from zero, with new names for everything."
+    mine="A system that keeps Material’s names and patterns, with a new font and colors that make it AppFit’s."
+  />
+  <ThemeRows items={[
+    { token: 'primary', light: '#4152D8', dark: '#63B6FF', use: 'Buttons, links, charts' },
+    { token: 'secondary', light: '#00AB5A', dark: '#13E27F', use: 'AppFit’s green' },
+    { token: 'surface', light: '#FFFFFF', dark: '#1C1C2C', use: 'Cards' },
+  ]} />
+  <TypeRows scale items={[
+    { name: 'display small', font: 'DM Sans', use: '30px. The number on a card', sample: '1,284', weight: 400, size: '60px' },
+    { name: 'title medium', font: 'DM Sans', use: '16px. Metric names', sample: 'New Installs', weight: 500, size: '32px' },
+  ]} />
+  <Note>The font is DM Sans, shown at twice the real size.</Note>
+</Section>
 
-Material 3 was the base, not the final look. I customized a lot of it to make it AppFit's own. I wrote interaction specs and acceptance criteria for every new and existing component on top of it.
+<Section title="designing every state">
+  <Decision
+    problem="A metric can be waiting, going up, going down or broken. If nobody draws that, someone has to guess."
+    other="Draw how each part looks when all goes well."
+    mine="Every part as a set of states, in light and dark. Try them here."
+  />
+  <BuiltDemo name="appfit" part="Parts" height={554} phoneHeight={818} note="This is a demo I made for my portfolio, not the shipped product, and every number is made up." />
+</Section>
 
-I organized the components with Atomic Design by Brad Frost: small pieces combine into larger ones, which combine into full screens. That way a new feature starts from parts that are already built and tested.
+<Section title="handing off to developers">
+  <Decision
+    problem="One perfect screen doesn’t say what happens on day one, or when only half the data shows up."
+    other="Hand over the finished screen with notes."
+    mine="A handoff for developers. It starts with the base parts, then shows the same page while loading, on day 1, in week 1 and last week."
+  />
+  <BuiltDemo name="appfit" part="OverTime" height={1089} phoneHeight={1441} note="Move through time, or switch to dark. This is a demo I made for my portfolio, not the shipped product, and every number is made up." />
+</Section>
 
-<AtomicLevels caption="Atomic Design, a method by Brad Frost, applied to AppFit." levels={[
-  { name: 'Atoms', examples: 'Button, text field, chip, avatar' },
-  { name: 'Molecules', examples: 'Select field, code input, banner, metric list item' },
-  { name: 'Organisms', examples: 'Metric card, side navigation, dialog' },
-  { name: 'Templates', examples: 'Dashboard layout' },
-  { name: 'Pages', examples: 'Dashboard and onboarding screens' },
-]} />
-
-## Tokens in light and dark
-
-Every component uses role tokens from the Figma **theme appearance** collection, never a raw color. Dark mode came for free. The color page works out each token's contrast live, which is how I caught one to fix: error text on its banner is 4.4:1, just under AA. I proposed a darker red (5.2:1).
-
-<Screen src="/brands/appfit/design-system/color.jpg" label="Color page with light and dark values and live contrast badges for each role token" caption="Contrast is calculated from the real tokens, not typed in." frame="browser" />
-
-## Components with every state
-
-Button, text field, select field, code input, banner, chip, metric list item, metric card, avatar, side navigation and dialog. Each one has live controls, all its states, do and don't pairs, accessibility notes and a React snippet that matches the prototype's props.
-
-<Grid cols={2}>
-  <Screen src="/brands/appfit/design-system/button.jpg" label="Button component on the canvas with editable props for label, variant, size and icon" caption="Change a prop, the button updates." frame="browser" />
-  <Screen src="/brands/appfit/design-system/card-docs.jpg" label="Metric card docs showing default, loading and error states and a do and don't pair" caption="States and a do and don't for the metric card." frame="browser" />
-</Grid>
-
-## Built in code
-
-I turned the Figma variables into CSS tokens and built every component in React for the prototype. The same tokens drive both themes, so the dark text field below needed no extra code.
-
-<Screen src="/brands/appfit/design-system/textfield-dark.jpg" label="Text field in dark mode showing the error state with its message" caption="Error state in dark mode." frame="browser" />
-
-## What's next
-
-Point `on-error-container` at the darker red, then document the pieces still only in Figma: the date range picker, chart building blocks and the mobile sheet.
+<Section title="the rules i followed">
+  <Points items={[
+    { title: 'numbers first', text: 'The number is the biggest thing on any card.' },
+    { title: 'names, not hex codes', text: 'Every color has a job, with a light and a dark value.' },
+    { title: 'checked, not guessed', text: 'Error text scored 4.4 and needed 4.5. I proposed a darker red that scores 5.2.' },
+  ]} />
+</Section>

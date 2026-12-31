@@ -2,12 +2,13 @@
 // A headline and whatever goes under it. With nothing inside, it titles the band that comes next.
 interface Props {
   title?: string;
+  id?: string; // so another page can link straight to it
 }
-const { title } = Astro.props;
+const { title, id } = Astro.props;
 const empty = !Astro.slots.has('default');
 ---
 
-<section class:list={['section', empty && 'section--title']}>
+<section id={id} class:list={['section', empty && 'section--title']}>
   {title && <h2 class="section__title">{title}</h2>}
   <slot />
 </section>

@@ -1,7 +1,7 @@
 ---
 ---
 
-<Section title="the experts were left out">
+<Section title="the problem">
 
 Vitech makes GENESYS, a modeling tool for systems engineers in aerospace, automotive and defense. But the people who need to check that work often aren’t systems engineers. Program managers and subsystem experts had no easy way to review a model or send feedback.
 
@@ -15,7 +15,7 @@ GENESYS already had TeamView, which packages a project so people can look but no
   ]} />
 </Section>
 
-<Section title="learning the field first">
+<Section title="learning systems engineering">
 
 MBSE, or model-based systems engineering, was new to me. Engineers build models of a system instead of stacks of documents. I had to understand that before I could design for the people around it, so I drew it out. My notes doubled as a study guide for future design hires.
 
@@ -26,7 +26,7 @@ MBSE, or model-based systems engineering, was new to me. Engineers build models 
   </Frames>
 </Section>
 
-<Section title="reviews are serious">
+<Section title="how formal reviews work">
 
 Big engineering programs move through formal reviews at set milestones. The team shares a frozen version of the design, and reviewers log comments on it. Every comment needs an answer: accepted, rejected or turned into an action item. Approvers sign off, and everything stays on record.
 
@@ -36,7 +36,7 @@ Today that often means documents and long meetings. The people with the most to 
 
 <Band>
 
-## what that meant for the look, the steps and the words
+## how that shaped the design
 
   <BigPairs stacked items={[
     { title: 'keep the model in front', text: 'The diagram is the center of the screen, and comments pin to the part they’re about. A yellow question, a plain comment and a blue-green decision are easy to tell apart.' },
@@ -45,7 +45,7 @@ Today that often means documents and long meetings. The people with the most to 
   ]} />
 </Band>
 
-<Section title="what five engineers said">
+<Section title="talking to five engineers">
 
 I talked with five systems engineers and surveyed them about the review tools they use. I asked what they liked and what got in their way.
 
@@ -56,7 +56,7 @@ I talked with five systems engineers and surveyed them about the review tools th
   ]} />
 </Section>
 
-<Section title="two people to design for">
+<Section title="who it’s for">
 
 Two personas from Vitech’s product team shaped the plan. Neither one wants to learn MBSE jargon.
 
@@ -66,7 +66,7 @@ Two personas from Vitech’s product team shaped the plan. Neither one wants to 
   ]} />
 </Section>
 
-<Section title="seven tools, one gap">
+<Section title="competitors">
 
 I looked at seven tools, plus our own TeamView, to see how each one treats people who aren’t modelers.
 
@@ -92,7 +92,7 @@ I looked at seven tools, plus our own TeamView, to see how each one treats peopl
   ]} />
 </Section>
 
-<Section title="what carried over">
+<Section title="what i took from them">
   <Points min={240} items={[
     { title: 'Set up a review step by step', text: 'Jama’s wizard made setup feel easy. Creating a review in Sidekick is one step per screen, with a summary at the end.' },
     { title: 'Comment on the diagram itself', text: 'Jama reviews are all text. In Sidekick, people comment and decide right in the diagram.' },
@@ -101,7 +101,7 @@ I looked at seven tools, plus our own TeamView, to see how each one treats peopl
   ]} />
 </Section>
 
-<Section title="what the PM cut">
+<Section title="choosing what to build first">
 
 I put every idea on the board: dashboards, templates, team tools and more. Then the product manager picked what a review can’t work without, and I designed how it works.
 
@@ -158,7 +158,7 @@ I put every idea on the board: dashboards, templates, team tools and more. Then 
   ]} />
 </Section>
 
-<Section title="one review, two apps">
+<Section title="how a review moves between apps">
 
 Engineers and reviewers work in different apps. The engineer sets up the review in GENESYS. The reviewer picks it up in Sidekick, and their answers go back.
 
@@ -177,7 +177,7 @@ Engineers and reviewers work in different apps. The engineer sets up the review 
   />
 </Section>
 
-<Section title="the two main jobs">
+<Section title="user flows">
 
 Set up a review, and talk about it. I mapped both before I drew any screens.
 
@@ -206,7 +206,7 @@ Set up a review, and talk about it. I mapped both before I drew any screens.
   ]} />
 </Section>
 
-<Section title="comments came first">
+<Section title="first sketches and wireframes">
 
 Comments were the first feature we worked on. The product manager’s wireframe put a discussions panel next to the diagram. I sketched my own layout from it, with threads right on the diagram, so feedback stays tied to what it’s about.
 
@@ -218,7 +218,7 @@ Comments were the first feature we worked on. The product manager’s wireframe 
   <Note>Next I moved the sketches into Figma, built with Microsoft Fluent UI. I kept them black and white, so people talked about what you can do instead of the colors.</Note>
 </Section>
 
-<Section title="“the home page should be what i’m doing.”">
+<Section title="changing the home page">
 
 A product manager said that about my first mockup, which led with the whole team’s progress. Now home is a list of your own work, with filters to narrow it down.
 
@@ -231,7 +231,7 @@ A product manager said that about my first mockup, which led with the whole team
   ]} />
 </Section>
 
-<Section title="“i can’t tell where i am when building a review.”">
+<Section title="making the review builder easier to follow">
 
 It was one long form with a Publish button at the end. Building a review takes more than one screen, so a step list now shows where you are and what comes next.
 
@@ -244,7 +244,7 @@ It was one long form with a Publish button at the end. Building a review takes m
   ]} />
 </Section>
 
-<Section title="talk about it, right there">
+<Section title="designing the comments">
 
 The thread sits next to the diagram, and each comment pins to the part of the model it’s about.
 
@@ -256,7 +256,7 @@ The thread sits next to the diagram, and each comment pins to the part of the mo
   ]} />
 </Section>
 
-<Section title="where it ended up">
+<Section title="results">
   <Points min={290} items={[
     { title: 'A clear version one', text: 'Find a review, open it, talk about it and decide. Everything else waits.' },
     { title: 'Built on Vision', text: 'Every final screen uses Vision’s parts, so it feels like the rest of the family.' },

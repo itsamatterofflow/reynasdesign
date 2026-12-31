@@ -1,78 +1,65 @@
 ---
-// The landing page: a stack of prints, one project on top at a time.
-// Each print comes from the `home` fields of a project.
+// The landing page: who I am in five facts, then one row per project.
+// The facts are in pages/home.md. Each row comes from the `home` fields of a project.
 import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { getProjects, projectHref } from '../lib/content';
 import { url } from '../lib/url';
-import { email } from '../lib/site';
 
 const page = (await getEntry('pages', 'home'))!.data;
-const prints = (await getProjects()).filter((p) => p.data.home).sort((a, b) => a.data.home!.order - b.data.home!.order);
-const first = prints[0];
+const rows = (await getProjects()).filter((p) => p.data.home).sort((a, b) => a.data.home!.order - b.data.home!.order);
+// Each button lights up the projects of one `type`
+const filters = [
+  { label: 'All', type: '' },
+  { label: 'Design systems', type: 'Design System' },
+  { label: 'Products', type: 'Product' },
+  { label: 'Websites', type: 'Marketing' },
+];
 ---
 
-<Base title={page.title} home>
+<Base title={page.title} fonts="Schibsted+Grotesk:wght@400..900" home>
   <h1>{page.headline}</h1>
-  <p class="landing__intro">{page.intro}</p>
-  <div class="stack">
-    {prints.map((p, i) => (
-      <button
-        type="button"
-        class="print"
-        data-show={i}
-        data-spot={i}
-        data-name={p.data.home!.name}
-        data-line={p.data.home!.line}
-        data-role={p.data.home!.role}
-        data-href={url(projectHref(p))}
-        aria-label={`show ${p.data.home!.name}`}
-      >
-        <img src={url(p.data.home!.image)} alt="" />
-      </button>
-    ))}
-  </div>
-  <section class="landing__now" aria-live="polite">
-    <h2 id="now-name">{first.data.home!.name}</h2>
-    <p class="landing__line" id="now-line">{first.data.home!.line}</p>
-    <p class="landing__role" id="now-role">{first.data.home!.role}</p>
-    <div class="landing__buttons">
-      <a class="button button--primary" id="now-link" href={url(projectHref(first))}>read it</a>
-      <button class="button" type="button" id="next-print">next one</button>
+  <dl class="facts">
+    {page.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+  </dl>
+  <section aria-labelledby="projects">
+    <div class="scan__top">
+      <h2 id="projects">{page.projects}</h2>
+      <div class="scan__filters" role="group" aria-label="Highlight projects">
+        {filters.map((f) => (
+          <button type="button" data-filter={f.type} aria-pressed={f.type === '' ? 'true' : 'false'}>{f.label}</button>
+        ))}
+      </div>
     </div>
+    <div class="scan__row scan__head" aria-hidden="true">
+      <span></span><span>Project</span><span>What changed</span><span>My role</span><span>Status</span>
+    </div>
+    {rows.map((p) => {
+      const { name, line, role, status, image } = p.data.home!;
+      // A planned project has no page yet, so its row isn't a link
+      const Row = p.data.status === 'published' ? 'a' : 'div';
+      return (
+        <Row class="scan__row" href={Row === 'a' ? url(projectHref(p)) : undefined} data-type={p.data.type}>
+          <img src={url(image)} alt="" />
+          <span class="scan__name">{name}</span>
+          <span class="scan__line">{line}</span>
+          <span>{role}</span>
+          <span class:list={['scan__status', status === 'Shipped' && 'is-shipped']}>{status}</span>
+        </Row>
+      );
+    })}
   </section>
-  <div class="landing__foot">
-    <nav class="landing__jump" aria-label="Jump to a project">
-      {prints.map((p, i) => (
-        <button type="button" data-show={i} aria-pressed={i === 0 ? 'true' : 'false'}>{p.data.home!.name}</button>
-      ))}
-    </nav>
-    <nav class="landing__links" aria-label="Main">
-      <a href={url('/work/')}>all work</a>
-      <a href={url('/about/')}>about</a>
-      <a href={`mailto:${email}`}>hire me</a>
-    </nav>
-  </div>
 </Base>
 
 <script>
-  const prints = [...document.querySelectorAll<HTMLButtonElement>('.print')];
-  const jumps = [...document.querySelectorAll<HTMLButtonElement>('.landing__jump button')];
-  const put = (id: string, text: string) => (document.getElementById(id)!.textContent = text);
-  let top = 0;
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  const rows = [...document.querySelectorAll<HTMLElement>('[data-type]')];
 
-  function show(i: number) {
-    top = i;
-    const { name, line, role, href } = prints[i].dataset;
-    // data-spot says where a print lies, counted from the one on top. The places are in global.css.
-    prints.forEach((p, k) => (p.dataset.spot = String((k - i + prints.length) % prints.length)));
-    jumps.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
-    put('now-name', name!);
-    put('now-line', line!);
-    put('now-role', role!);
-    document.getElementById('now-link')!.setAttribute('href', href!);
-  }
-
-  [...prints, ...jumps].forEach((b) => b.addEventListener('click', () => show(Number(b.dataset.show))));
-  document.getElementById('next-print')!.addEventListener('click', () => show((top + 1) % prints.length));
+  buttons.forEach((button) =>
+    button.addEventListener('click', () => {
+      const type = button.dataset.filter;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+      rows.forEach((r) => r.classList.toggle('is-dim', !!type && r.dataset.type !== type));
+    }),
+  );
 </script>

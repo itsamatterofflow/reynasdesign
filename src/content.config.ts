@@ -23,6 +23,7 @@ const brands = defineCollection({
     name: z.string(),
     tagline: z.string(),
     order: z.number(), // position on the home page
+    workOrder: z.array(z.string()).default([]), // project ids in the order they show on /work/, if it isn't the journey order
     relationship: z.string(), // e.g. "Agency client", "In-house"
     years: z.string().optional(),
     myRole: z.string(),
@@ -36,6 +37,9 @@ const brands = defineCollection({
         ...hero,
         wide: z.boolean().default(false), // a 16:9 picture that sits higher
         buttons: z.array(button),
+        more: z
+          .array(z.object({ name: z.string(), blurb: z.string(), href: z.string(), image: z.string(), imageLabel: z.string() }))
+          .default([]), // work that's part of another project's page, listed after the projects
         quote: z.object({ text: z.string(), who: z.string(), after: z.string() }).optional(), // a real quote
       })
       .optional(),
@@ -69,9 +73,9 @@ const projects = defineCollection({
     links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
     builtOn: z.array(z.string()).default([]), // other project ids this one depends on
     fonts: z.string().optional(), // extra Google Fonts for samples in the brand's own type, e.g. "Poppins:wght@700"
-    // The print on the landing page
+    // The row on the landing page
     home: z
-      .object({ order: z.number(), name: z.string(), line: z.string(), role: z.string(), image: z.string() })
+      .object({ order: z.number(), name: z.string(), line: z.string(), role: z.string(), status: z.string(), image: z.string() })
       .optional(),
     replaces: z.string().optional(), // a new version waiting for Reyna's OK. Only shows with `npm run dev`. See CLAUDE.md.
     // The new design. A project without it still shows in the old look.
@@ -79,6 +83,8 @@ const projects = defineCollection({
       .object({
         ...hero,
         short: z.string(), // the name in lists and in "next in ..."
+        full: z.string().optional(), // the name on /work/, where it needs more words
+        alsoType: z.string().optional(), // a second `type` for the filters on /work/
         blurb: z.string(), // one sentence on the brand page
         thumb: z.string().optional(), // picture on the brand page, if it isn't the cover
         thumbLabel: z.string().optional(),
@@ -96,8 +102,29 @@ const process = defineCollection({
 });
 
 const pages = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
-  schema: z.object({ title: z.string(), headline: z.string(), intro: z.string() }),
+  loader: glob({ pattern: 'home.md', base: './src/content/pages' }),
+  schema: z.object({
+    title: z.string(),
+    headline: z.string(),
+    facts: z.array(z.object({ label: z.string(), value: z.string() })),
+    projects: z.string(), // the heading over the project rows
+  }),
 });
 
-export const collections = { brands, projects, process, pages };
+// The words on the About page
+const about = defineCollection({
+  loader: glob({ pattern: 'about.md', base: './src/content/pages' }),
+  schema: z.object({
+    name: z.string(),
+    line: z.string(),
+    photo: z.string(),
+    photoLabel: z.string(),
+    teaching: z.object({ title: z.string(), text: z.string() }),
+    skills: z.array(z.object({ title: z.string(), text: z.string() })),
+    jobsTitle: z.string(),
+    jobs: z.array(z.object({ place: z.string(), role: z.string(), years: z.string() })),
+    where: z.string(),
+  }),
+});
+
+export const collections = { brands, projects, process, pages, about };

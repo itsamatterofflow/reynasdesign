@@ -34,7 +34,7 @@ const cards = await Promise.all(projects.map(async (p) => ({ ...(await getCard(p
     </section>
   )}
   <div class="brand-work">
-    {cards.map((c, i) => (
+    {[...cards, ...page.more].map((c, i) => (
       <article>
         <div class="frame">
           <img
@@ -48,7 +48,7 @@ const cards = await Promise.all(projects.map(async (p) => ({ ...(await getCard(p
           <h2>{c.name}</h2>
           <p>{c.blurb}</p>
           <a class:list={['button button--wide', i % 2 === 1 && 'button--primary']} href={url(c.href)}>
-            read it<span class="visually-hidden">: {c.name}</span>
+            {i < cards.length ? 'read it' : 'read more'}<span class="visually-hidden">: {c.name}</span>
           </a>
         </div>
       </article>

@@ -12,7 +12,7 @@ Amber had to feel at home on a Mac and an iPhone. A small team also needed one s
   ]} />
 </Section>
 
-<Section title="nothing new to learn">
+<Section title="starting with apple’s design system">
 
 Writers shouldn’t have to learn new controls just to write. So I built the system on Apple’s design standards at the time. It’s completely native, down to the font, spacing and color tokens. I kept Apple’s fonts and filled the color tokens with Amber’s paper and gold.
 
@@ -22,7 +22,7 @@ The tokens are named the way Apple names them: primary, secondary, tertiary. A d
 
 <Band>
 
-## three rules
+## three design rules
 
   <BigPairs stacked items={[
     { title: 'your words are the loudest', text: 'The controls around the page stay small and quiet.' },
@@ -44,7 +44,7 @@ Before designing anything, I picked a method. I used Atomic Design by Brad Frost
   ]} />
 </Section>
 
-<Section title="colors keep their names">
+<Section title="the colors">
 
 Every color has a role name, and light and dark share the same names. Swapping themes swaps values, never names.
 
@@ -58,11 +58,11 @@ Every color has a role name, and light and dark share the same names. Swapping t
   <Frame ratio="auto" src="/brands/amber-ai/design-system/color.jpg" label="Color page showing light and dark tokens with contrast scores" caption="Every color, with its contrast score." />
 </Section>
 
-<Section title="two voices">
+<Section title="the fonts">
 
 Both fonts are Apple’s, and so are the font tokens. SF Pro runs the interface and New York runs the manuscript, so writing feels like a book and buttons feel like buttons.
 
-  <TypeRows items={[
+  <TypeRows scale items={[
     { name: 'Large Title', font: 'SF Pro', fallback: '-apple-system, system-ui, sans-serif', use: 'SF Pro, 26px. Window titles', sample: 'Welcome to Amber', weight: 700, size: '52px' },
     { name: 'Title 2', font: 'SF Pro', fallback: '-apple-system, system-ui, sans-serif', use: 'SF Pro, 17px. Section heads', sample: 'Notes', weight: 700, size: '34px' },
     { name: 'Body', font: 'SF Pro', fallback: '-apple-system, system-ui, sans-serif', use: 'SF Pro, 13px. Default interface text', sample: 'Ask Amber a question', weight: 400, size: '26px' },
@@ -74,13 +74,13 @@ Both fonts are Apple’s, and so are the font tokens. SF Pro runs the interface 
   <Note>Shown at twice the real size.</Note>
 </Section>
 
-<Section title="all 12 parts">
+<Section title="all 12 components">
 
 Each one comes with docs, do and don’t pairs and accessibility notes.
 
 </Section>
 
-<Section title="designed and coded">
+<Section title="coding the components">
 
 I turned the Figma variables into CSS tokens and built the components in React. Every screen in the Amber prototype uses only system tokens.
 
@@ -89,7 +89,7 @@ The Ask bar is the heart of the system, so you can try it here. It’s one bar f
   <LiveDemo src="/playground/amber/" title="Amber Ask bar, live demo" height={600} button note="Hover over a paragraph and click ¶, or pick something from “Try these.” Switch to dark to see the same tokens in the dark theme. This is only a prototype, and the AI’s answers are set ahead of time." />
 </Section>
 
-<Section title="where it ended up">
+<Section title="results">
 
 The system became the base for every Amber screen on Mac, iPhone and the web.
 

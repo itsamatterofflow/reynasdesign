@@ -1,18 +1,22 @@
 ---
 import { url } from '../lib/url';
-import { email } from '../lib/site';
+import { email, linkedin } from '../lib/site';
 
 interface Props {
-  links?: boolean; // the landing page has its links at the bottom
+  home?: boolean; // the landing page has its own links
 }
-const { links = true } = Astro.props;
+const { home = false } = Astro.props;
+const here = (page: string) => (Astro.url.pathname.endsWith(page) ? 'page' : undefined);
 ---
 
 <header class="site-head">
-  <a class="site-head__name" href={url('/')}><img src={url('/reyna.jpg')} alt="" width="42" height="42" />reyna perez</a>
-  {links && <nav aria-label="Main">
-    <a class="button button--quiet" href={url('/work/')}>all work</a>
-    <a class="button button--quiet" href={url('/about/')}>about</a>
+  <a class="site-head__name" href={url('/')}><img src={url('/reyna.jpg')} alt="" width="42" height="42" />{home ? 'Reyna Perez' : 'reyna perez'}</a>
+  {home ? <nav aria-label="Main">
+    <a href={linkedin} target="_blank" rel="noopener" aria-label="LinkedIn, opens in a new tab">LinkedIn</a>
+    <a class="site-head__email" href={`mailto:${email}`}>Email me</a>
+  </nav> : <nav aria-label="Main">
+    <a class="button button--quiet" href={url('/work/')} aria-current={here('/work/')}>all work</a>
+    <a class="button button--quiet" href={url('/about/')} aria-current={here('/about/')}>about</a>
     <a class="button" href={`mailto:${email}`}>hire me</a>
   </nav>}
 </header>

@@ -2,10 +2,11 @@
 // A brand's typefaces, each with a sample. name labels the style, if it isn't the font. fallback is what shows when the font isn't on the reader's computer. Load the fonts with `fonts` in the project's frontmatter.
 interface Props {
   items: { name?: string; font: string; fallback?: string; use: string; sample: string; weight: number; size: string }[];
+  scale?: boolean; // for a list of text styles: samples keep the font's own spacing
 }
 ---
 
-<div class="rows type-rows">
+<div class:list={['rows type-rows', Astro.props.scale && 'type-rows--scale']}>
   {Astro.props.items.map((t) => (
     <div>
       <p><strong>{t.name ?? t.font}</strong>{t.use}</p>

@@ -9,14 +9,16 @@ cover: /brands/vitech/vision/cover-grid.jpg
 coverLabel: Components from the Vision design system
 fonts: Instrument+Sans:wght@400..700
 home:
-  order: 1
-  name: vision
-  line: one modernized design system for three products. developers on different teams now make cohesive products.
-  role: Designer and developer. Shipped.
+  order: 3
+  name: Vision
+  line: Three products now share one system of 40+ coded components.
+  role: Designer and developer
+  status: Shipped
   image: /brands/vitech/vision/cover-grid.jpg
 page:
   name: vision
   short: vision
+  full: vision design system
   line: one modernized design system for three products. developers on different teams now make cohesive products.
   blurb: One set of decisions for three products that used to disagree.
   facts:
@@ -35,7 +37,7 @@ page:
   whole: The audit, interviews, mood board, tokens, type and spacing are all here.
 ---
 
-<Section title="three products, no shared parts">
+<Section title="the problem">
 
 Vitech’s UI was still built on Microsoft templates from 2014. With one legacy product and two new ones on the way, every team was solving the same UI problems in different ways. I was hired to fix that at the source. So I audited the old UI, then interviewed product managers, senior developers and leadership.
 
@@ -49,7 +51,7 @@ Vitech’s UI was still built on Microsoft templates from 2014. With one legacy 
   <Quotes items={[{ text: 'I want you to decide how a component works and looks and where it goes, every time.', who: 'Senior developers' }]} />
 </Band>
 
-<Section title="every color has a job">
+<Section title="naming colors by how they’re used">
   <Decision
     problem="Without shared UI, every new screen meant new decisions and new chances for products to drift apart."
     other="Developers pick a hex code for each screen."
@@ -65,7 +67,7 @@ Vitech’s UI was still built on Microsoft templates from 2014. With one legacy 
   ]} />
 </Section>
 
-<Section title="the messy parts came first">
+<Section title="designing for errors and missing data">
   <Decision
     problem="Real data is messy. Lists come back empty, names run long and people type the wrong thing."
     other="Draw the perfect screen and leave developers to invent the rest."
@@ -74,7 +76,7 @@ Vitech’s UI was still built on Microsoft templates from 2014. With one legacy 
   <LiveDemo src="/playground/vision-states/" title="Vision component states, live demo" height={620} note="Pick a part, then a state. This is only a prototype, not the shipped product." />
 </Section>
 
-<Section title="designed and coded">
+<Section title="coding the components">
   <Decision
     problem="We were a team of five. Waiting on engineering to build every part would have stalled the system for months."
     other="Hand off the Figma file and wait."

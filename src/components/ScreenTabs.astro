@@ -2,12 +2,14 @@
 // Pages in tabs, each with a switch between design stages, for example before and after.
 // The last stage shows first. With one page there are no tabs, only the switch.
 import Frame from './Frame.astro';
+import LiveDemo from './LiveDemo.astro';
 
 interface Stage {
   name: string; // on the switch, e.g. "wireframe"
-  src: string;
-  label: string; // alt text
+  src?: string;
+  label?: string; // alt text
   note?: string; // what changed and why
+  demo?: { src: string; title: string; tip?: string; note?: string; height?: number }; // a working prototype in place of the picture
 }
 interface Props {
   label: string; // names the tabs for screen readers
@@ -36,7 +38,7 @@ const tabs = pages.length > 1;
       </div>
       {p.stages.map((s, j) => (
         <div class="screen-tabs__stage" hidden={j !== p.stages.length - 1}>
-          <Frame src={s.src} label={s.label} caption={s.note} ratio={ratio} />
+          {s.demo ? <LiveDemo {...s.demo} /> : <Frame src={s.src!} label={s.label!} caption={s.note} ratio={ratio} />}
         </div>
       ))}
     </div>

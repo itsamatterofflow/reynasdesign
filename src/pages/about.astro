@@ -1,37 +1,71 @@
 ---
-import Base from '../legacy/LegacyBase.astro';
+// About me. The words are in content/pages/about.md.
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Rules from '../components/Rules.astro';
+import { url } from '../lib/url';
+import { email, linkedin } from '../lib/site';
+
+const me = (await getEntry('about', 'about'))!.data;
+const mail = `mailto:${email}?subject=${encodeURIComponent('Hi from your portfolio')}`;
 ---
 
-<Base title="About">
-  <div class="project-head">
-    <p class="eyebrow">About</p>
-    <h1>Designer, developer, teacher.</h1>
-    <p class="lede">
-      I've been designing digital products since 2018. Over the last few years my job turned me into a
-      designer who also ships the code.
-    </p>
-  </div>
-  <div class="prose">
-    <p>
-      I'm usually the first designer in the room. That means I build the foundations: the brand, the
-      design system, the research habits, and then the products on top of them. I've done this at
-      startups, at agencies, and in-house at Vitech, where I design and build tools for systems
-      engineers.
-    </p>
-    <p>
-      I also teach. At Valencia College I write curriculum for advanced interactive design and teach
-      HTML, CSS, Sass and UI/UX to students who are just finding their way in. Teaching keeps me honest
-      about why a design decision is right, not just that it is.
-    </p>
-    <h2>What I do</h2>
-    <ul>
-      <li>Product design for web and mobile, from research to high-fidelity prototypes</li>
-      <li>Design systems in Figma and code (Storybook, React, Fluent UI)</li>
-      <li>Branding: logos, style guides, marketing sites and print</li>
-      <li>Accessibility reviews and usability testing</li>
-    </ul>
-    <p>
-      <a class="btn btn--solid" href="https://www.linkedin.com/in/reynasdesign/">Say hi on LinkedIn</a>
-    </p>
+<Base title="About" slim>
+  <section class="about-top">
+    <h1 class="giant">{me.name}</h1>
+    <div class="about-top__pic"><div class="frame"><img src={url(me.photo)} alt={me.photoLabel} width="520" height="520" /></div></div>
+    <div class="about-top__text">
+      <p class="about-top__line">{me.line}</p>
+      <div class="about-top__buttons">
+        <a class="button button--primary button--wide" href={`mailto:${email}`}>hire me</a>
+        <a class="button button--wide" href={url('/work/')}>all work</a>
+      </div>
+    </div>
+  </section>
+  <div class="flow flow--long">
+    <section class="band band--teaching">
+      <div class="band__grid">
+        <h2 class="band__title">{me.teaching.title}</h2>
+        <p>{me.teaching.text}</p>
+      </div>
+    </section>
+    <section class="section">
+      <h2 class="section__title">what i do</h2>
+      <Rules items={me.skills} />
+    </section>
+    <section class="band">
+      <h2>{me.jobsTitle}</h2>
+      <ul class="jobs">
+        {me.jobs.map((j) => <li><strong>{j.place}</strong><span>{j.role}</span><span class="jobs__years">{j.years}</span></li>)}
+      </ul>
+    </section>
+    <section class="band about-talk">
+      <h2 class="band__title">let’s talk</h2>
+      <!-- There's no server, so this opens the visitor's email app with their note in it. -->
+      <form data-note>
+        <label for="note">what are you working on?</label>
+        <div>
+          <input id="note" type="text" autocomplete="off" />
+          <a class="button button--primary button--wide" href={mail} data-send>send</a>
+        </div>
+      </form>
+      <p>Or email me at <a href={`mailto:${email}`}>{email}</a>.</p>
+      <p>{me.where}</p>
+      <a class="button" href={linkedin}>linkedin</a>
+    </section>
   </div>
 </Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-note]')!;
+  const send = form.querySelector<HTMLAnchorElement>('[data-send]')!;
+  const start = send.href;
+  form.querySelector('input')!.addEventListener('input', (e) => {
+    const note = (e.target as HTMLInputElement).value.trim();
+    send.href = note ? `${start}&body=${encodeURIComponent(note)}` : start;
+  });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    send.click();
+  });
+</script>

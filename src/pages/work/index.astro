@@ -1,95 +1,63 @@
 ---
-import Base from '../../legacy/LegacyBase.astro';
-import { getBrands, getBrandProjects, projectHref, brandHref } from '../../lib/content';
+// Every project, by brand, with buttons that filter by kind of work.
+import Base from '../../layouts/Base.astro';
+import { getBrands, getBrandProjects, getCard, projectHref, brandHref } from '../../lib/content';
 import { url } from '../../lib/url';
 
-// Brands A to Z. Inside each brand, projects stay in journey order.
-const brands = (await getBrands()).sort((a, b) => a.data.name.localeCompare(b.data.name));
-const groups = await Promise.all(brands.map(async (b) => ({ brand: b, projects: await getBrandProjects(b.id) })));
-const types = ['All', ...new Set(groups.flatMap((g) => g.projects.map((p) => p.data.type)))];
+const filters = [
+  { label: 'everything', types: '' },
+  { label: 'products', types: 'Product' },
+  { label: 'design systems', types: 'Design System' },
+  { label: 'brands and sites', types: 'Branding,Marketing' },
+];
+const groups = await Promise.all(
+  (await getBrands()).map(async (brand) => {
+    const place = (id: string) => brand.data.workOrder.indexOf(id);
+    const projects = (await getBrandProjects(brand.id))
+      .filter((p) => p.data.status === 'published')
+      .sort((a, b) => place(a.id) - place(b.id));
+    return { brand, cards: await Promise.all(projects.map(async (p) => ({ ...(await getCard(p)), href: projectHref(p) }))) };
+  }),
+);
+const first = groups[0].cards[0];
 ---
 
-<Base title="All work">
-  <div class="project-head">
-    <p class="eyebrow">Every case study</p>
-    <h1>All work</h1>
-    <p class="lede">Grouped by brand, A to Z. Filter by the kind of work. Dashed cards are on the way.</p>
-  </div>
-
-  <div class="filters" role="group" aria-label="Filter by type">
-    {types.map((t, i) => (
-      <button type="button" data-filter={t} aria-pressed={i === 0 ? 'true' : 'false'}>
-        {t}
-      </button>
-    ))}
-  </div>
-
-  <div class="brand-groups" id="work-list">
-    {groups.map(({ brand, projects }) => (
-      <details class="brand-group" open data-brand={brand.id}>
-        <summary>
-          <span class="brand-group__name">{brand.data.name}</span>
-          <span class="brand-group__meta">
-            {[brand.data.years, brand.data.relationship].filter(Boolean).join(' · ')}
-          </span>
-          <span class="brand-group__count">
-            {projects.length} {projects.length === 1 ? 'project' : 'projects'}
-          </span>
-        </summary>
-
-        <ul class="work-cards">
-          {projects.map((p) => {
-            const planned = p.data.status === 'planned';
-            const body = (
-              <>
-                <span class="work-card__top">
-                  <span class="tag">{p.data.type}</span>
-                  {planned && <span class="tag tag--planned">Coming soon</span>}
-                </span>
-                <span class="work-card__title">{p.data.title}</span>
-                <span class="work-card__headline">{p.data.headline}</span>
-                {p.data.timeline && (
-                  <span class="work-card__fact">
-                    <span class="work-card__label">Timeline</span> {p.data.timeline}
-                  </span>
-                )}
-              </>
-            );
-            return (
-              <li data-type={p.data.type}>
-                {planned ? (
-                  <div class="work-card is-planned">{body}</div>
-                ) : (
-                  <a class="work-card" href={url(projectHref(p))}>{body}</a>
-                )}
-              </li>
-            );
-          })}
+<Base title="All work" next={{ cue: 'or start at the top', name: 'vision', href: first.href, image: first.image }}>
+  <div class="work">
+    <h1 class="giant">all work</h1>
+    <div class="work__filters" role="group" aria-label="Show">
+      {filters.map((f, i) => (
+        <button type="button" class="button button--filter" data-types={f.types} aria-pressed={String(i === 0)}>{f.label}</button>
+      ))}
+    </div>
+    {groups.map(({ brand, cards }) => (
+      <section class="work__brand">
+        <h2><a href={url(brandHref(brand.id))}>{brand.data.name.toLowerCase()}</a></h2>
+        <ul>
+          {cards.map((c) => (
+            <li data-kinds={c.types.join(',')}>
+              <a href={url(c.href)}>
+                <span class="frame"><img src={url(c.image)} alt="" loading="lazy" style="aspect-ratio: 16 / 10" /></span>
+                <span class="work__name">{c.full}</span>
+              </a>
+            </li>
+          ))}
         </ul>
-        <p class="brand-group__link">
-          <a href={url(brandHref(brand.id))}>See the {brand.data.name} journey →</a>
-        </p>
-      </details>
+      </section>
     ))}
   </div>
 </Base>
 
 <script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
-  const groups = document.querySelectorAll<HTMLDetailsElement>('#work-list .brand-group');
-  buttons.forEach((btn) =>
-    btn.addEventListener('click', () => {
-      const f = btn.dataset.filter;
-      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      groups.forEach((g) => {
-        const items = g.querySelectorAll<HTMLLIElement>('li[data-type]');
-        let shown = 0;
-        items.forEach((li) => {
-          li.hidden = f !== 'All' && li.dataset.type !== f;
-          if (!li.hidden) shown++;
-        });
-        // Hide a brand with nothing left to show for this filter.
-        g.hidden = shown === 0;
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-types]')];
+  buttons.forEach((button) =>
+    button.addEventListener('click', () => {
+      const types = button.dataset.types!.split(',');
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+      document.querySelectorAll<HTMLElement>('.work__brand').forEach((brand) => {
+        const cards = [...brand.querySelectorAll<HTMLElement>('[data-kinds]')];
+        cards.forEach((c) => (c.hidden = !!types[0] && !c.dataset.kinds!.split(',').some((k) => types.includes(k))));
+        brand.hidden = cards.every((c) => c.hidden);
       });
     }),
   );
