@@ -70,6 +70,17 @@ Lead with the reason. Decision is the main part of a short page.
 
 <Section>
 
+### UserStory
+
+  <UserStory stories={[
+    { title: 'Ask without leaving the page', area: 'manuscript', who: 'a novelist stuck on a scene', want: 'ask a question right where I’m writing', so: 'I don’t lose my place in another tab', done: ['Cmd K opens the Ask bar over the page', 'Answers can be copied in one click', 'Esc closes it and puts the cursor back'] },
+    { title: 'Draft the next paragraph', area: 'manuscript', who: 'a novelist with a blank spot', want: 'have Amber write what comes next', so: 'I have something to react to', done: ['Edit and Author is on every paragraph', 'The draft appears in place', 'I can undo it'] },
+    { title: 'Keep the story bible in view', area: 'notes and sources', who: 'a novelist with a big cast', want: 'see my character notes while I write', so: 'names and details stay right', done: ['Notes sit beside the manuscript', 'Pinned notes stay at the top', 'Each chapter can have its own notes'] },
+  ]} />
+</Section>
+
+<Section>
+
 ### People
 
   <People items={[
@@ -487,6 +498,62 @@ For brand and design system pages.
 ### PairTester
 
   <PairTester />
+</Section>
+
+<Section>
+
+### TokenFlow
+
+  <TokenFlow font="Instrument Sans" tokens={[
+    { from: 'blue 110', name: 'primary', hex: '#0798E8', use: 'Key actions, links', sample: 'Create Review', fill: '#111' },
+    { from: 'blue 130', name: 'primary container', hex: '#097AB8', use: 'Hover', sample: 'Create Review', fill: '#fff' },
+    { from: 'gray 180', name: 'on surface', hex: '#2B2E30', use: 'Body text', sample: 'Select an entity to see a view.' },
+    { from: 'gray 130', name: 'on surface variant', hex: '#70797E', use: 'Secondary text', sample: 'Modified by John Smith' },
+    { from: 'red 100', name: 'error', hex: '#D31145', use: 'Errors', sample: 'This field is required.' },
+    { from: 'yellow 100', name: 'warning', hex: '#FFD800', use: 'Warnings', sample: 'Warning', fill: '#111' },
+  ]} />
+</Section>
+
+<Section>
+
+### TokenNames
+
+  <TokenNames font="Instrument Sans"
+    roles={[{ name: 'surface', note: 'A background.' }, { name: 'primary', note: 'Key actions.' }]}
+    versions={[{ name: 'container', note: 'A fill that holds things.' }]}
+    tokens={[
+      { name: 'surface', bg: '#FFFFFF', on: '#2B2E30' },
+      { name: 'surface container', bg: '#EBEDEE', on: '#2B2E30' },
+      { name: 'primary', bg: '#0798E8', on: '#0F1012' },
+      { name: 'primary container', bg: '#097AB8', on: '#FFFFFF' },
+    ]}
+  />
+</Section>
+
+<Section>
+
+### ColorScale
+
+  <ColorScale dark="#0F1012" hues={[
+    { name: 'blue', hex: '#05A6FF' },
+    { name: 'yellow', hex: '#FFD800' },
+    { name: 'gray', hex: '#99A5AC' },
+    { name: 'red', hex: '#D31145' },
+  ]} pair={{ bg: 'blue 190', text: 'blue 100' }} />
+</Section>
+
+<Section>
+
+### IconLadder
+
+  <IconLadder src="/brands/amber-ai/branding/app-icon.png" label="Amber app icon" caption="It still reads at 16 pixels." />
+</Section>
+
+<Section>
+
+### BrandMotion
+
+  <BrandMotion kind="menu" prompt="Ask Amber a question" button="Add Context" items={[{ label: 'Entire workspace', icon: 'docs' }, { label: 'Section notes', icon: 'notes' }, { label: 'Current section', icon: 'doc' }, { label: 'Pinned notes', icon: 'pin' }]} label="In the Ask Amber box, the cursor clicks Add Context and a menu opens with Entire workspace, Section notes, Current section and Pinned notes. The cursor lands on Section notes." caption="The Add Context menu opening." />
 </Section>
 
 <Section>

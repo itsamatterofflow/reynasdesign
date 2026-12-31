@@ -29,9 +29,8 @@ Work is organized by **brand** (a client, company or product family), and each b
 
 Schemas live in `src/content.config.ts`. Read it before adding fields.
 
-`src/legacy/` keeps the old look for pages that haven't moved to the new one. Today that's the live
-Sidekick page. Don't use it for new work. When the new Sidekick page goes live, move or remove
-the hidden projects that use it, then delete the folder.
+`src/legacy/` keeps the old look for hidden projects that haven't moved to the new one, like PrismLabs
+and the Vitech brand. Don't use it for new work. Once those are moved or removed, delete the folder.
 
 ## Adding a case study
 
@@ -59,7 +58,6 @@ the hidden projects that use it, then delete the folder.
 Add the new version as its own project file with `replaces: <project-id>`, and its long page in
 `src/content/process/`. It shows at `/work/<new-id>/` with `npm run dev`, but never on the live site.
 To put it live, move its contents into the old files, take out `replaces` and delete the new ones.
-The Sidekick pages are waiting this way (`vitech-sidekick-new`).
 
 ## Writing rules (Reyna's voice)
 

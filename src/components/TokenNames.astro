@@ -2,7 +2,6 @@
 // How color token names are built: a role (what it is for) plus an optional version, and "on" for
 // the text that sits on it. A grid shows every token. Click one to see its name split into parts,
 // what each part means, and a live sample with its contrast.
-// Usage in MDX:
 // <TokenNames font="Instrument Sans"
 //   roles={[{ name: 'surface', note: 'Backgrounds, from the gray scale.' }]}
 //   versions={[{ name: 'container', note: 'A fill that holds things, like a card.' }]}
@@ -31,21 +30,21 @@ const id = `tn-${Math.random().toString(36).slice(2, 8)}`;
 const notes = Object.fromEntries([...roles, ...versions].map((p) => [p.name, p.note]));
 ---
 
-<div class="tnames" id={id} style={font ? `--tnames-font:'${font}'` : undefined}>
-  <div class="tnames__grid" style={`--cols: ${versions.length + 1}`}>
+<div class="token-names" id={id} style={font ? `--token-names-font:'${font}'` : undefined}>
+  <div class="token-names__grid" style={`--cols: ${versions.length + 1}`}>
     <span></span>
-    <span class="tnames__col">base</span>
-    {versions.map((v) => <span class="tnames__col">{v.name}</span>)}
+    <span class="token-names__col">base</span>
+    {versions.map((v) => <span class="token-names__col">{v.name}</span>)}
     {
       roles.map((r) => (
         <>
-          <span class="tnames__role">{r.name}</span>
+          <span class="token-names__role">{r.name}</span>
           {[undefined, ...versions.map((v) => v.name)].map((v) => {
             const t = find(r.name, v);
             return t ? (
               <button
                 type="button"
-                class="tnames__cell"
+                class="token-names__cell"
                 style={`background:${t.bg};color:${t.on}`}
                 data-name={t.name}
                 data-bg={t.bg}
@@ -57,7 +56,7 @@ const notes = Object.fromEntries([...roles, ...versions].map((p) => [p.name, p.n
                 Aa
               </button>
             ) : (
-              <span class="tnames__none" aria-hidden="true" />
+              <span class="token-names__none" aria-hidden="true" />
             );
           })}
         </>
@@ -65,18 +64,18 @@ const notes = Object.fromEntries([...roles, ...versions].map((p) => [p.name, p.n
     }
   </div>
 
-  <div class="tnames__panel">
-    <div class="tnames__mode" role="radiogroup" aria-label="Show the token for the">
+  <div class="token-names__panel">
+    <div class="token-names__mode" role="radiogroup" aria-label="Show the token for the">
       <button type="button" role="radio" aria-checked="true" data-mode="bg">Background</button>
       <button type="button" role="radio" aria-checked="false" data-mode="on">Text on it</button>
     </div>
-    <p class="tnames__label">The name, part by part</p>
-    <p class="tnames__parts" data-out="parts"></p>
-    <div class="tnames__sample" data-out="sample">
+    <p class="token-names__label">The name, part by part</p>
+    <p class="token-names__parts" data-out="parts"></p>
+    <div class="token-names__sample" data-out="sample">
       <p data-out="sample-name"></p>
       <p>Every background comes with its text color.</p>
     </div>
-    <p class="tnames__hex" data-out="hex"></p>
+    <p class="token-names__hex" data-out="hex"></p>
     <p class="visually-hidden" aria-live="polite" data-out="live"></p>
   </div>
 </div>
@@ -95,12 +94,12 @@ const notes = Object.fromEntries([...roles, ...versions].map((p) => [p.name, p.n
     return (hi + 0.05) / (lo + 0.05);
   };
   const part = (word, note, kind) =>
-    `<span class="tnames__part tnames__part--${kind}"><b>${word}</b><small>${note}</small></span>`;
+    `<span class="token-names__part token-names__part--${kind}"><b>${word}</b><small>${note}</small></span>`;
   const render = () => {
     const { name, bg, on } = state.token;
     const parts = name.split(' ').map((w) => part(w, notes[w], roleNames.includes(w) ? 'role' : 'version'));
     if (state.mode === 'on') parts.unshift(part('on', 'The text and icons that sit on it.', 'on'));
-    out('parts').innerHTML = parts.join('<span class="tnames__plus" aria-hidden="true">+</span>');
+    out('parts').innerHTML = parts.join('<span class="token-names__plus" aria-hidden="true">+</span>');
     const full = state.mode === 'on' ? `on ${name}` : name;
     const r = ratio(bg, on);
     out('sample').style.background = bg;
@@ -110,11 +109,11 @@ const notes = Object.fromEntries([...roles, ...versions].map((p) => [p.name, p.n
     out('hex').innerHTML =
       `<span><i style="background:${bg}"></i>${name} <code>${bg}</code></span>` +
       `<span><i style="background:${on}"></i>on ${name} <code>${on}</code></span>` +
-      `<span class="${r >= 4.5 ? 'is-pass' : 'is-fail'}">${r.toFixed(2)}:1, ${r >= 4.5 ? 'passes' : 'fails'} AA</span>`;
-    out('live').textContent = `${full}: ${r.toFixed(2)} to 1 contrast`;
-    root.querySelectorAll('.tnames__cell').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.name === name)));
+      `<span class="${r >= 4.5 ? 'is-pass' : 'is-fail'}">${r.toFixed(1)} to 1, ${r >= 4.5 ? 'passes' : 'fails'}</span>`;
+    out('live').textContent = `${full}: ${r.toFixed(1)} to 1 contrast`;
+    root.querySelectorAll('.token-names__cell').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.name === name)));
   };
-  root.querySelectorAll('.tnames__cell').forEach((c) =>
+  root.querySelectorAll('.token-names__cell').forEach((c) =>
     c.addEventListener('click', () => {
       state.token = { name: c.dataset.name, bg: c.dataset.bg, on: c.dataset.on };
       render();

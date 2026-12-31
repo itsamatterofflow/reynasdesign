@@ -150,22 +150,27 @@ I checked pairs like these with a contrast tool and turned the results into rule
 
 ### try a pair
 
-Set blue 160 as the background and watch small text fail.
+Click a step to set the background, then one for the text. Set blue 160 behind blue 100 and watch small text fail.
 
-  <PairTester />
+  <ColorScale dark="#0F1012" hues={[
+    { name: 'blue', hex: '#05A6FF' },
+    { name: 'yellow', hex: '#FFD800' },
+    { name: 'gray', hex: '#99A5AC' },
+    { name: 'red', hex: '#D31145' },
+  ]} pair={{ bg: 'blue 190', text: 'blue 100' }} />
 </Section>
 
 <Section title="naming colors by how they’re used">
 
 Developers shouldn’t have to pick a hex code. The products were built in Blazor with Fluent UI, so I based the token names on Microsoft Fluent’s naming. Every color has a clear job, like surface, primary or error. Developers pick a color by what it does. That keeps products consistent and makes future themes, like dark mode, possible.
 
-  <TokenRows items={[
-    { color: 'blue 110', hex: '#0798E8', token: 'primary', use: 'Key actions, links', sample: 'Create Review', fill: '#111' },
-    { color: 'blue 130', hex: '#097AB8', token: 'primary container', use: 'Hover', sample: 'Create Review', fill: '#fff' },
-    { color: 'gray 180', hex: '#2B2E30', token: 'on surface', use: 'Body text', sample: 'Select an entity to see a view.' },
-    { color: 'gray 130', hex: '#70797E', token: 'on surface variant', use: 'Secondary text', sample: 'Modified by John Smith' },
-    { color: 'red 100', hex: '#D31145', token: 'error', use: 'Errors', sample: 'This field is required.' },
-    { color: 'yellow 100', hex: '#FFD800', token: 'warning', use: 'Warnings', sample: 'Warning', fill: '#111' },
+  <TokenFlow font="Instrument Sans" tokens={[
+    { from: 'blue 110', name: 'primary', hex: '#0798E8', use: 'Key actions, links', sample: 'Create Review', fill: '#111' },
+    { from: 'blue 130', name: 'primary container', hex: '#097AB8', use: 'Hover', sample: 'Create Review', fill: '#fff' },
+    { from: 'gray 180', name: 'on surface', hex: '#2B2E30', use: 'Body text', sample: 'Select an entity to see a view.' },
+    { from: 'gray 130', name: 'on surface variant', hex: '#70797E', use: 'Secondary text', sample: 'Modified by John Smith' },
+    { from: 'red 100', name: 'error', hex: '#D31145', use: 'Errors', sample: 'This field is required.' },
+    { from: 'yellow 100', name: 'warning', hex: '#FFD800', use: 'Warnings', sample: 'Warning', fill: '#111' },
   ]} />
   <Frames min={420}>
     <Frame src="/brands/vitech/vision/ui-properties.jpg" label="Properties panel built from the tokens, with light blue tags, priority, resolver and dates" caption="Tokens in use: a properties panel." ratio="1092 / 750" />

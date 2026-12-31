@@ -18,8 +18,8 @@ run `npm run dev` and open http://localhost:4321/design-system.
 ## The look
 
 - Big Archivo headlines, white pages, light gray bands and thin gray frames. No large black areas.
-- One loud color, `--primary`. Change it in `global.css` and the whole inner site follows, including
-  the text on it. The landing page has its own red.
+- One loud color, `--primary`. Change it in `global.css` and the whole site follows, including
+  the text on it.
 - A brand's own colors only go where they show the brand: Swatches, TokenRows, ThemeRows, TypeRows,
   SlinkLogo, demos and screenshots.
 
@@ -78,6 +78,7 @@ The full list of props is at the top of each file in `src/components/`.
 - `<Rows items={[{ title, text, aside }]} big />` a list with labels on the left.
 - `<Steps lists={[{ title, steps, bullets }]} small />` numbered steps in boxes, for example before and after.
 - `<BigPairs items={[{ title, text }]} stacked />` big lines with short answers. In a Band.
+- `<UserStory stories={[{ title, area, who, want, so, done }]} min />` features as user stories, with when each one is done.
 - `<Quotes items={[{ text, who }]} big />` real quotes only. In a Band.
 - `<Results items={[{ value, title, text }]} />` what testing showed, with real counts. In a Band.
 - `<BigNumbers items={[{ value, text }]} />` two real numbers, very large.
@@ -120,6 +121,11 @@ portfolio, not the shipped product.
 - `<ContrastCards items={[{ result, background, color, text, note }]} />` color pairs shown on themselves.
 - `<PairTester />` pick two of Vision's blues and see if small text passes.
 - `<Tags items={[{ text, on }]} />` words from a product's buttons, shown large.
+- `<TokenFlow font tokens={[{ from, name, hex, use, sample, fill }]} />` a color's way to the screen: the color, its token, a sample.
+- `<TokenNames font roles versions tokens={[{ name, bg, on }]} />` click a token to take its name apart.
+- `<ColorScale dark hues={[{ name, hex }]} pair={{ bg, text }} />` a scale from 200 to 000. Click two steps to check their contrast.
+- `<IconLadder src label sizes dark caption />` an app icon at its real sizes, on light and dark.
+- `<BrandMotion kind label caption />` brand motion drawn in code. `kind` is `logo`, `clouds`, `reveal` or `menu`. The props for each are in the file.
 - `<SlinkLogo />` the Slink logo.
 
 ### Made by the page, not used in .mdx

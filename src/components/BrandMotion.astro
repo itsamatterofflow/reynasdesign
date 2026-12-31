@@ -1,7 +1,6 @@
 ---
 // Coded brand motion on the brand gradient: the logo build, drifting clouds, a text reveal, or a cursor opening a menu.
 // It plays when it scrolls into view. People who ask for less motion see the last frame.
-// Usage in MDX:
 // <BrandMotion kind="logo" icon="/brands/amber-ai/branding/app-icon.png" name="Amber" wordmark="/brands/amber-ai/branding/wordmark.svg" tagline="Write the book. Ask when you're stuck." label="..." caption="..." />
 // <BrandMotion kind="clouds" label="..." caption="..." />
 // <BrandMotion kind="reveal" text="Write anytime, anywhere. ..." label="..." caption="..." />
@@ -42,49 +41,49 @@ const clouds = [
   { x: 30, bottom: -24, w: 44, speed: 29, delay: -3 },
 ];
 ---
-<figure class:list={['bmotion', `bmotion--${kind}`]} style={sky ? `--bm-sky:${sky}` : undefined}>
-  <div class="bmotion__stage" role="img" aria-label={label}>
+<figure class:list={['brand-motion', `brand-motion--${kind}`]} style={sky ? `--bm-sky:${sky}` : undefined}>
+  <div class="brand-motion__stage" role="img" aria-label={label}>
     {(kind === 'clouds' || kind === 'reveal') && clouds.map((c) => (
-      <img class="bmotion__cloud" src={url(cloudSrc)} alt="" aria-hidden="true" style={`--x:${c.x}%;--bottom:${c.bottom}%;--w:${c.w}%;--speed:${c.speed}s;--delay:${c.delay}s`} />
+      <img class="brand-motion__cloud" src={url(cloudSrc)} alt="" aria-hidden="true" style={`--x:${c.x}%;--bottom:${c.bottom}%;--w:${c.w}%;--speed:${c.speed}s;--delay:${c.delay}s`} />
     ))}
     {kind === 'logo' && (
-      <div class="bmotion__logo" aria-hidden="true">
-        <div class="bmotion__lockup">
-          <span class="bmotion__icon" style={`--icon:url('${url(icon ?? '')}')`}>
+      <div class="brand-motion__logo" aria-hidden="true">
+        <div class="brand-motion__lockup">
+          <span class="brand-motion__icon" style={`--icon:url('${url(icon ?? '')}')`}>
             <img src={url(icon ?? '')} alt="" />
           </span>
-          <span class="bmotion__name">{wordmark ? <img src={url(wordmark)} alt="" /> : name}</span>
+          <span class="brand-motion__name">{wordmark ? <img src={url(wordmark)} alt="" /> : name}</span>
         </div>
-        {tagline && <p class="bmotion__tagline">{tagline}</p>}
+        {tagline && <p class="brand-motion__tagline">{tagline}</p>}
       </div>
     )}
     {kind === 'reveal' && (
-      <p class="bmotion__text" aria-hidden="true">
+      <p class="brand-motion__text" aria-hidden="true">
         {words.map((w, i) => <><span style={`--i:${i}`}>{w}</span>{' '}</>)}
       </p>
     )}
     {kind === 'menu' && (
-      <div class="bmotion__panel" aria-hidden="true">
-        <div class="bmotion__ask">
-          <p class="bmotion__prompt"><svg viewBox="0 0 16 16" set:html={icons.search} />{prompt}</p>
-          <span class="bmotion__chip">
+      <div class="brand-motion__panel" aria-hidden="true">
+        <div class="brand-motion__ask">
+          <p class="brand-motion__prompt"><svg viewBox="0 0 16 16" set:html={icons.search} />{prompt}</p>
+          <span class="brand-motion__chip">
             <svg viewBox="0 0 16 16" set:html={icons.plus} />{button}
-            <span class="bmotion__menu">
+            <span class="brand-motion__menu">
               {items.map((it) => (
-                <span class="bmotion__item">
+                <span class="brand-motion__item">
                   {it.icon && <svg viewBox="0 0 16 16" set:html={icons[it.icon]} />}
                   {it.label}
                 </span>
               ))}
             </span>
-            <svg class="bmotion__cursor" viewBox="4 4 28 28"><path d="M5.81291 6.75035C5.75608 6.61919 5.73999 6.47397 5.76674 6.33355C5.7935 6.19313 5.86185 6.064 5.96293 5.96293C6.064 5.86185 6.19313 5.7935 6.33355 5.76674C6.47397 5.73999 6.61919 5.75608 6.75035 5.81291L29.7903 15.1729C29.9304 15.23 30.049 15.3297 30.1292 15.458C30.2094 15.5863 30.2471 15.7365 30.2371 15.8875C30.2271 16.0384 30.1697 16.1824 30.0733 16.2989C29.9768 16.4154 29.8461 16.4986 29.6996 16.5366L20.8811 18.8118C20.3828 18.9399 19.928 19.1991 19.5638 19.5625C19.1997 19.9259 18.9395 20.3802 18.8104 20.8782L16.5366 29.6996C16.4986 29.8461 16.4154 29.9768 16.2989 30.0733C16.1824 30.1697 16.0384 30.2271 15.8875 30.2371C15.7365 30.2471 15.5863 30.2094 15.458 30.1292C15.3297 30.049 15.23 29.9304 15.1729 29.7903L5.81291 6.75035Z" /></svg>
+            <svg class="brand-motion__cursor" viewBox="4 4 28 28"><path d="M5.81291 6.75035C5.75608 6.61919 5.73999 6.47397 5.76674 6.33355C5.7935 6.19313 5.86185 6.064 5.96293 5.96293C6.064 5.86185 6.19313 5.7935 6.33355 5.76674C6.47397 5.73999 6.61919 5.75608 6.75035 5.81291L29.7903 15.1729C29.9304 15.23 30.049 15.3297 30.1292 15.458C30.2094 15.5863 30.2471 15.7365 30.2371 15.8875C30.2271 16.0384 30.1697 16.1824 30.0733 16.2989C29.9768 16.4154 29.8461 16.4986 29.6996 16.5366L20.8811 18.8118C20.3828 18.9399 19.928 19.1991 19.5638 19.5625C19.1997 19.9259 18.9395 20.3802 18.8104 20.8782L16.5366 29.6996C16.4986 29.8461 16.4154 29.9768 16.2989 30.0733C16.1824 30.1697 16.0384 30.2271 15.8875 30.2371C15.7365 30.2471 15.5863 30.2094 15.458 30.1292C15.3297 30.049 15.23 29.9304 15.1729 29.7903L5.81291 6.75035Z" /></svg>
           </span>
         </div>
       </div>
     )}
   </div>
-  {(kind === 'logo' || kind === 'reveal') && <button type="button" class="bmotion__replay">Replay</button>}
   {caption && <figcaption>{caption}</figcaption>}
+  {(kind === 'logo' || kind === 'reveal') && <button type="button" class="button button--small brand-motion__replay">replay</button>}
 </figure>
 
 <script>
@@ -102,8 +101,8 @@ const clouds = [
       }
     });
   }, { threshold: 0.4 });
-  document.querySelectorAll('.bmotion').forEach((el) => {
+  document.querySelectorAll('.brand-motion').forEach((el) => {
     io.observe(el);
-    el.querySelector('.bmotion__replay')?.addEventListener('click', () => start(el));
+    el.querySelector('.brand-motion__replay')?.addEventListener('click', () => start(el));
   });
 </script>

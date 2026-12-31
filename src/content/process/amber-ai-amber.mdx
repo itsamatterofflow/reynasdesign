@@ -61,10 +61,10 @@ The feature list was long. I asked one thing of each idea: does it help a writer
 
 I wrote what each job had to do before I drew it.
 
-  <Points items={[
-    { title: 'Ask without leaving the page', text: 'A novelist stuck on a scene can ask right where they’re writing. Cmd K opens the bar over the page, answers copy in one click, and Esc puts the cursor back.' },
-    { title: 'Draft the next paragraph', text: 'A novelist with a blank spot gets something to react to. The draft shows up in place, on any paragraph, and they can undo it.' },
-    { title: 'Keep the story bible in view', text: 'A novelist with a big cast keeps names and details right. Notes sit beside the page, pinned ones stay on top, and each chapter can have its own.' },
+  <UserStory stories={[
+    { title: 'Ask without leaving the page', area: 'manuscript', who: 'a novelist stuck on a scene', want: 'ask a question right where I’m writing', so: 'I don’t lose my place in another tab', done: ['Cmd K opens the Ask bar over the page', 'Answers can be copied in one click', 'Esc closes it and puts the cursor back'] },
+    { title: 'Draft the next paragraph', area: 'manuscript', who: 'a novelist with a blank spot', want: 'have Amber write what comes next', so: 'I have something to react to', done: ['Edit and Author is on every paragraph', 'The draft appears in place', 'I can undo it'] },
+    { title: 'Keep the story bible in view', area: 'notes and sources', who: 'a novelist with a big cast', want: 'see my character notes while I write', so: 'names and details stay right', done: ['Notes sit beside the manuscript', 'Pinned notes stay at the top', 'Each chapter can have its own notes'] },
   ]} />
 </Section>
 

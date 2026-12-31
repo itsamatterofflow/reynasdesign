@@ -1,0 +1,26 @@
+---
+// How a color gets to the screen: the step it comes from, the token that gives it a job, and a piece
+// of UI that uses it. One row for each, joined by a line.
+// <TokenFlow font="Instrument Sans" tokens={[{ from: 'blue 110', name: 'primary', hex: '#0798E8', use: 'Key actions, links', sample: 'Create Review', fill: '#111' }]} />
+interface Props {
+  tokens: { from: string; name: string; hex: string; use: string; sample: string; fill?: string }[]; // fill: shows the sample as a button in the color, with this text color
+  font?: string; // the product's font, for the samples
+}
+const { tokens, font } = Astro.props;
+---
+
+<div class="token-flow" style={font && `--sample-font: '${font}'`}>
+  <p class="token-flow__head" aria-hidden="true"><span>The color</span><span>The token</span><span>In the product</span></p>
+  <ol>
+    {tokens.map((t) => (
+      <li>
+        <p class="token-flow__from"><i style={`background: ${t.hex}`} />{t.from}</p>
+        <p class="token-flow__name"><strong>{t.name}</strong></p>
+        <p class="token-flow__use">
+          <b class:list={{ 'is-fill': t.fill }} style={t.fill ? `background: ${t.hex}; color: ${t.fill}` : `color: ${t.hex}`}>{t.sample}</b>
+          <span>{t.use}</span>
+        </p>
+      </li>
+    ))}
+  </ol>
+</div>

@@ -16,15 +16,15 @@ changed" with its before picture. Both are drafts in the design. */}
 
 I turned the goals into short stories for the two people from the brand work. Jordan runs links for a few local brands. Maya owns a chocolate shop. Each story said what “done” looks like, so we all agreed on it.
 
-<Points min={500} items={[
-  { title: 'jordan: claim another one', text: 'One for each brand, without starting over.' },
-  { title: 'jordan: change where it goes', text: 'So the same link in a bio works for every new campaign.' },
-  { title: 'jordan: share it fast', text: 'One click to copy, then paste it in a post.' },
-  { title: 'jordan: see what gets clicks', text: 'So I know which posts are working.' },
-  { title: 'maya: one word, many pages', text: 'So a flyer can send people to the menu or the classes.' },
-  { title: 'maya: add more when I run out', text: 'Without buying a second word.' },
-  { title: 'maya: warn me before it stops', text: 'So customers never land on a dead link.' },
-  { title: 'maya: tell me the price first', text: 'So nothing extra shows up at checkout.' },
+<UserStory min={500} stories={[
+  { title: 'Claim another Slink', area: 'links', who: 'Jordan, a social media manager', want: 'claim a new Slink right from the dashboard', so: 'I can set one up for each brand I manage without starting over', done: ['A “Claim a new Slink” button sits in the top bar on every visit', 'It starts with the link, then the word', 'The new Slink shows up first in the list'] },
+  { title: 'Change where a Slink points', area: 'links', who: 'Jordan, a social media manager', want: 'change where a Slink goes', so: 'the same link in a bio works for every new campaign', done: ['“Edit destination” opens a form inside the card', 'A bad web address shows an error before it saves', 'Esc or Cancel closes it with nothing changed'] },
+  { title: 'Share a link fast', area: 'links', who: 'Jordan, a social media manager', want: 'copy a Slink in one click', so: 'I can paste it into a post in seconds', done: ['Every card has a “Copy link” button', 'A message confirms it was copied'] },
+  { title: 'Point one word to many pages', area: 'subslinks', who: 'Maya, a shop owner', want: 'add subslinks like slink.com/cocoa-roastery:menu', so: 'my flyers and radio ads can send people to the menu or classes with one word', done: ['“Add subslink” asks for a word and where it goes', 'It shows the full subslink as I type', 'A counter shows how many I’ve used, like 1 of 2'] },
+  { title: 'Get more subslinks', area: 'subslinks', who: 'Maya, a shop owner', want: 'add more subslinks when I run out', so: 'I don’t have to buy a second Slink', done: ['When all are used, it offers 3 more', 'The price, $5.99 a year, is on the button'] },
+  { title: 'Know before a link stops working', area: 'renewals', who: 'Maya, a shop owner', want: 'see when each Slink expires or renews', so: 'customers never land on a dead link', done: ['Each card has a status, like “Free · 3 days left”', 'A banner at the top names the Slink closest to expiring', 'Expired Slinks look different from active ones'] },
+  { title: 'See the price before I pay', area: 'renewals', who: 'Maya, a shop owner', want: 'see the full price before I confirm', so: 'no fees show up at checkout', done: ['The price is on the “Keep it” button', 'The dialog repeats the price and says it renews yearly', 'Nothing happens until I click “Pay $99/year”'] },
+  { title: 'See which posts get clicks', area: 'analytics', who: 'Jordan, a social media manager', want: 'see clicks for each Slink', so: 'I know which posts and brands are working', done: ['Totals for all Slinks sit at the top', 'Each card shows clicks in the last 30 days and a 14 day chart', 'A Slink with no clicks gets a tip to share it'] },
 ]} />
 
 </Section>

@@ -1,0 +1,24 @@
+---
+// Features as user stories: who, what they want, why, and when it's done. One gray card for each.
+// <UserStory stories={[{ title: 'Share it fast', area: 'links', who: 'Jordan, a social media manager',
+//   want: 'copy a Slink in one click', so: 'I can paste it into a post', done: ['Every card has a copy button'] }]} />
+interface Props {
+  stories: { title: string; area?: string; who: string; want: string; so: string; done: string[] }[]; // area: the part of the product it belongs to
+  min?: number; // the narrowest card
+}
+const { stories, min = 340 } = Astro.props;
+---
+
+<ul class="user-stories" style={`--min: ${min}px`}>
+  {stories.map((s) => (
+    <li>
+      {s.area && <p class="user-stories__area">{s.area}</p>}
+      <h3>{s.title}</h3>
+      <p>As <strong>{s.who}</strong>, I want to {s.want}, so {s.so}.</p>
+      <div class="user-stories__done">
+        <p>Done when</p>
+        <ul>{s.done.map((d) => <li>{d}</li>)}</ul>
+      </div>
+    </li>
+  ))}
+</ul>

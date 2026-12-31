@@ -1,0 +1,30 @@
+---
+// An app icon at its real sizes on light and dark, to check that it still reads when it's small.
+// <IconLadder src="/brands/amber-ai/branding/app-icon.png" label="Amber app icon" sizes={[16, 32, 64, 128]} />
+import { url } from '../lib/url';
+
+interface Props {
+  src: string;
+  label: string;
+  sizes?: number[]; // px, shown at true size
+  dark?: string; // the dark background, from the brand
+  caption?: string;
+}
+const { src, label, sizes = [16, 32, 64, 128], dark = '#1D1B15', caption } = Astro.props;
+---
+
+<figure>
+  <div class="frame icon-ladder">
+    {['light', 'dark'].map((mode) => (
+      <ul class={`icon-ladder__${mode}`} style={mode === 'dark' ? `background: ${dark}` : undefined}>
+        {sizes.map((s) => (
+          <li>
+            <img src={url(src)} alt={`${label} at ${s} pixels, on ${mode}`} width={s} height={s} loading="lazy" />
+            <span aria-hidden="true">{s}px</span>
+          </li>
+        ))}
+      </ul>
+    ))}
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
