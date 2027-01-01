@@ -75,7 +75,7 @@ const projects = defineCollection({
     fonts: z.string().optional(), // extra Google Fonts for samples in the brand's own type, e.g. "Poppins:wght@700"
     // The row on the landing page
     home: z
-      .object({ order: z.number(), name: z.string(), role: z.string(), status: z.string(), image: z.string() })
+      .object({ order: z.number(), name: z.string(), role: z.string(), status: z.string(), image: z.string(), href: z.string().optional() }) // href: where the row goes, if the project has no page yet
       .optional(),
     replaces: z.string().optional(), // a new version waiting for Reyna's OK. Only shows with `npm run dev`. See CLAUDE.md.
     // The new design. A project without it still shows in the old look.

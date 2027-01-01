@@ -12,6 +12,9 @@ npm install
 npm run dev
 ```
 
+To change words, click **Edit copy** in the bottom left corner, then click any text. Enter saves it to the
+content file. Push to put it live. The button only shows with `npm run dev`. Its code is in `tools/copy-editor/`.
+
 ## Add a case study
 
 Open this repo in Claude Code and say something like:

@@ -1,13 +1,13 @@
 ---
 // The landing page: who I am in five facts, then one row per project.
 // The facts are in pages/home.md. Each row comes from the `home` fields of a project.
-import { getEntry } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { getProjects, projectHref, brandHref } from '../lib/content';
+import { projectHref, brandHref } from '../lib/content';
 import { url } from '../lib/url';
 
 const page = (await getEntry('pages', 'home'))!.data;
-const rows = (await getProjects()).filter((p) => p.data.home).sort((a, b) => a.data.home!.order - b.data.home!.order);
+const rows = (await getCollection('projects', (p) => p.data.home && !p.data.hidden && !p.data.replaces)).sort((a, b) => a.data.home!.order - b.data.home!.order);
 // What each `type` is called here. The rest use their own name.
 const kinds: Record<string, string> = { 'Design System': 'Design system', Marketing: 'Website' };
 ---
@@ -19,23 +19,17 @@ const kinds: Record<string, string> = { 'Design System': 'Design system', Market
   </dl>
   <section aria-labelledby="projects">
     <h2 class="scan__title" id="projects">{page.projects}</h2>
-    <div class="scan__row scan__head" aria-hidden="true">
-      <span></span><span>Project</span><span>Type</span><span>My role</span><span>Status</span>
-    </div>
     {rows.map((p) => {
-      const { name, role, status, image } = p.data.home!;
+      const { name, role, status, image, href: elsewhere } = p.data.home!;
       // A planned project has no page yet, so its row goes to the brand page
-      const href = p.data.status === 'published' ? projectHref(p) : brandHref(p.data.brand);
+      const href = elsewhere ?? (p.data.status === 'published' ? projectHref(p) : brandHref(p.data.brand));
       return (
         <a class="scan__row" href={url(href)}>
           <img src={url(image)} alt="" />
-          <span class="scan__name">{name}</span>
-          <span class="scan__line">
-            {kinds[p.data.type] ?? p.data.type}
-            <span class="scan__more">Read more <span aria-hidden="true">→</span></span>
-          </span>
-          <span>{role}</span>
-          <span class:list={['scan__status', status === 'Shipped' && 'is-shipped']}>{status}</span>
+          <h3 class="scan__name">{name}</h3>
+          <p class="scan__line">{kinds[p.data.type] ?? p.data.type}<span>{role}</span></p>
+          <p class:list={['scan__status', status === 'Shipped' && 'is-shipped']}>{status}</p>
+          <p class="scan__more">Read more <span aria-hidden="true">→</span></p>
         </a>
       );
     })}
