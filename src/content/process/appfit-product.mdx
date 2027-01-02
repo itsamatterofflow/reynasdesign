@@ -1,84 +1,152 @@
 ---
 ---
 
+<Section title="the goals">
+  <Points items={[
+    { title: 'by Q2', text: 'Get people to stay.' },
+    { title: 'by Q3', text: 'Start charging for it.' },
+  ]} />
+</Section>
+
 <Band>
 
-## what five product managers told me
+## what product managers told me
 
-  <BigPairs items={[
+I interviewed five product managers, ages 35 to 50, from entry level to 10+ years in.
+
+  <Quotes small items={[
+    { text: 'I spend a lot of time pulling metrics into spreadsheets just to make sense of performance.', who: 'Entry-level PM' },
+    { text: 'It feels like I’m re-creating the same charts over and over instead of analyzing them.', who: 'Entry-level PM' },
+    { text: 'I oversee multiple teams, so I need a high-level dashboard I can trust at a glance.', who: 'Experienced PM' },
+  ]} />
+</Band>
+
+<Section title="what they had in common">
+  <Points items={[
     { title: 'they live in metrics', text: 'Every decision starts with a number.' },
     { title: 'they want it fast', text: 'Simple beats powerful when you’re busy.' },
     { title: 'first impressions count', text: 'Setup decides if they come back.' },
   ]} />
-</Band>
-
-<Section title="the goals">
-  <BigNumbers items={[
-    { value: 'Q2', text: 'Get people to stay.' },
-    { value: 'Q3', text: 'Start charging for it.' },
-  ]} />
 </Section>
 
-<Section title="competitors">
+<Section title="competitive analysis">
 
 The big tools are strong, but they’re built for people who already speak analytics. AppFit could be the one that just answers the question.
 
-  <Rules items={[
-    { title: 'amplitude', text: 'Powerful, and hard to use if you’re not technical.' },
-    { title: 'mixpanel', text: 'Easier, but still built around events.' },
-    { title: 'firebase', text: 'Leans toward mobile and marketing.' },
-    { title: 'appfit', text: 'Clear dashboards and fast answers for everyone else.' },
+  <Frames min={290}>
+    <Frame ratio="4 / 3" src="/brands/appfit/product/competitors/amplitude.jpg" label="Amplitude home page with templates, three charts and a funnel" caption="Amplitude. Powerful, and hard to use if you’re not technical." />
+    <Frame ratio="4 / 3" src="/brands/appfit/product/competitors/mixpanel.jpg" label="Mixpanel home page with recent reports, creators, boards and events" caption="Mixpanel. Easier, but still built around events." />
+    <Frame ratio="4 / 3" src="/brands/appfit/product/competitors/google-analytics.jpg" label="Google Analytics home page with a users chart and a long side menu" caption="Google Analytics for Firebase. Leans toward mobile and marketing." />
+  </Frames>
+  <ToolNotes title="My notes on each tool" items={[
+    { name: 'Amplitude', good: 'Following complex user journeys, comparing groups of users, and A/B testing.', short: 'Takes longer to learn if you’re not technical.' },
+    { name: 'Mixpanel', good: 'Finding where people drop off, with dashboards you can customize.', short: 'Everything is built on events, so you have to think in clicks and sign-ups.' },
+    { name: 'Google Analytics for Firebase', good: 'Collecting app data without much setup, and connecting to other Google tools.', short: 'More about marketing and getting new users than about the product.' },
   ]} />
 </Section>
 
-<Section>
-  <Split flip title="the wireframe">
-    <Frame slot="picture" ratio="1083 / 860" src="/brands/appfit/product/summary-wireframe.jpg" label="Gray wireframe of the summary page with a large block for focused metrics and notes on each part" />
+<Section title="the original screens">
 
-If every decision starts with a number, the page should too. So the focused metric came first, then the other metrics, then activity.
+AppFit already existed when I joined. This is what a new user saw, in order, and where each screen went wrong.
 
-  </Split>
+  <Slideshow row label="The original AppFit, screen by screen" slides={[
+    { src: '/brands/appfit/product/original-setup.jpg', label: 'Pick Your Metrics: a long list of metrics to add, grouped by type', caption: 'Pick your metrics', flag: { text: 'Up to 8 choices, before you’ve seen the product.', box: [25, 36, 49.5, 64] } },
+    { src: '/brands/appfit/product/original-first-visit.jpg', label: 'Weekly Summary with an instruction banner and four metrics that each say Add data', caption: 'Connect each one', flag: { text: 'The only instructions. Dismiss them and they’re gone.', box: [25, 21, 50, 20.5] } },
+    { src: '/brands/appfit/product/original-dashboard.jpg', label: 'Weekly Summary with data: a stack of seven matching cards on dark blue', caption: 'Read your summary', flag: { text: 'Every card looks the same. Where do you look?', box: [33, 23.5, 34, 75] } },
+  ]} />
 </Section>
 
-<Section title="the new dashboard">
+<Section title="feedback on the original screens">
 
-Every card on the old page looked the same, so nothing stood out. Now your team’s goal sits at the top, one metric gets the big chart, and the rest waits below.
+Product managers told me the old dashboard made them dig. These were the problems behind it.
 
-  <ScreenTabs label="AppFit pages" pages={[
+  <Points items={[
+    { title: 'too much work up front', text: 'You had to add data to each metric by hand before you saw a single number.' },
+    { title: 'not enough help', text: 'The only instructions sat in a banner. Close it, and there was no clear next step.' },
+    { title: 'nothing stood out', text: 'Every metric looked the same, so people had to read them all to find theirs.' },
+  ]} />
+</Section>
+
+<Section title="user flows">
+
+I started with setup, since that’s where people decide if they’ll come back.
+
+  <UserFlow old title="before: setting up" steps={[
+    { label: 'Sign up', kind: 'start' },
+    { label: 'Pick up to 8 metrics', flag: 'A lot to choose first' },
+    { label: 'Land on an empty summary' },
+    { label: 'Dismiss the banner', flag: 'The instructions are gone' },
+    { label: 'Add data to each metric', note: 'One Amplitude chart at a time', flag: 'All by hand' },
+    { label: 'See your numbers', kind: 'end' },
+  ]} />
+  <UserFlow title="after: setting up" steps={[
+    { label: 'Sign up', kind: 'start' },
+    { label: 'Answer five questions', flag: 'Taps, not typing' },
+    { label: 'Pick metrics that fit your goals', flag: 'Shorter list, steps numbered' },
+    { label: 'Follow the setup guide', note: 'Connect data, map events, invite team, finalize', flag: 'Stays until you’re done' },
+    { label: 'See your numbers', kind: 'end' },
+  ]} />
+  <UserFlow title="after: checking a number" steps={[
+    { label: 'Open the summary', kind: 'start' },
+    { label: 'See your focused metric', flag: 'The biggest thing on the page' },
+    { label: 'Need more?', kind: 'choice' },
+    { label: 'Open the metric’s page', flag: 'One click' },
+    { label: 'See the trend and the totals', kind: 'end' },
+  ]} />
+</Section>
+
+<Section title="wireframes">
+
+If every decision starts with a number, the page should too. I planned the order in gray first, so we’d talk about what matters most before how it looks.
+
+  <Frames min={420}>
+    <Frame ratio="1083 / 1160" src="/brands/appfit/product/summary-wireframe.jpg" label="Gray wireframe of the summary page with a large block for focused metrics and notes on each part" caption="Summary. Your focused metrics come first, then the other metrics, then activity." />
+    <Frame ratio="1083 / 1160" src="/brands/appfit/product/metric-detail-wireframe.jpg" label="Gray wireframe of a metric’s page: the total, a trend chart, the breakdown, and notes on what viewers and editors can do" caption="Metric details. The week’s total first, then the trend, then where the data comes from." />
+  </Frames>
+  <Frame ratio="auto" width="720px" src="/brands/appfit/product/metric-list-wireframe.jpg" label="Gray wireframe of one metric in a list: icon, name, 7-day total, 4-week trend and an insight" caption="One metric in a list. Enough to know if you need to open it." />
+</Section>
+
+<Section title="change 1: a guided setup">
+
+People had too much to do and not enough help. So setup became short numbered steps, and a guide stays beside the dashboard until you’re done.
+
+  <ScreenTabs label="AppFit setup" ratio="4 / 3" pages={[
+    { name: 'picking metrics', stages: [
+      { name: 'before', src: '/brands/appfit/product/original-setup.jpg', label: 'The old Pick Your Metrics page: one long list', note: 'Before: one long list, and no sign of how much is left.' },
+      { name: 'after', src: '/brands/appfit/product/setup-metrics.jpg', label: 'The new Map Your Metrics page, step 3 of 4, with common metrics in two columns', note: 'After: you know you’re on step 3 of 4, and the list is down to common metrics.' },
+    ] },
+    { name: 'first visit', stages: [
+      { name: 'before', src: '/brands/appfit/product/original-first-visit.jpg', label: 'The old first visit: a banner of instructions over four empty metrics', note: 'Before: instructions in a banner you could dismiss.' },
+      { name: 'after', src: '/brands/appfit/product/setup-guide.jpg', label: 'The new first visit: a welcome, your focus this week, and a four-step setup guide on the right', note: 'After: a four-step guide that stays put, and a menu on the left for everything else.' },
+    ] },
+  ]} />
+</Section>
+
+<Section title="change 2: one metric leads the summary">
+
+Nothing stood out on the old page. Now your team’s goal sits at the top, one metric gets the big chart, and the rest waits below.
+
+  <ScreenTabs label="AppFit summary" pages={[
     { name: 'summary', stages: [
       { name: 'before', src: '/brands/appfit/product/original-dashboard.jpg', label: 'The old weekly summary: a stack of matching cards on dark blue', note: 'Before: where do you look?' },
-      { name: 'wireframe', src: '/brands/appfit/product/summary-wireframe.jpg', label: 'Gray wireframe of the summary page with a large block for focused metrics and notes on each part', note: 'Planned in gray first.' },
-      { name: 'after', demo: { src: 'https://itsamatterofflow.github.io/appfit-prototype/summary?demo=oneYear', title: 'AppFit dashboard, live demo', height: 820, tip: 'Open the Demo button to jump from day one to a full year.', note: 'This is a demo I made for my portfolio, not the shipped product, and every number is made up.' } },
-    ] },
-    { name: 'metric details', stages: [
-      { name: 'wireframe', src: '/brands/appfit/product/metric-detail-wireframe.jpg', label: 'Gray wireframe of a metric’s page: the total, a trend chart, the breakdown, and notes on what viewers and editors can do', note: 'The detail is one click away, so it needed a plan too.' },
-      { name: 'after', src: '/brands/appfit/product/metric-details.jpg', label: 'New Installs page with a 12-week bar chart and a table of weekly totals', note: 'After: twelve weeks in one chart, with the totals below.' },
+      { name: 'after', demo: { src: 'https://itsamatterofflow.github.io/appfit-prototype/summary?demo=oneYear', title: 'AppFit dashboard, live demo', tip: 'Open the Demo button to jump from day one to a full year.', note: 'This is a demo I made for my portfolio, not the shipped product, and every number is made up.' } },
     ] },
   ]} />
 </Section>
 
-<Section title="making setup easier">
+<Section title="change 3: a page for each metric">
 
-New users had to enter every metric by hand, and the tips disappeared once they closed a banner.
+Experienced product managers wanted numbers they could trust. So the detail is one click away, without crowding the summary.
 
-Now five quick questions set up the project, and a checklist stays put until you’re done.
-
+  <Frame src="/brands/appfit/product/metric-details.jpg" label="New Installs page with a 12-week bar chart and a table of weekly totals" caption="Twelve weeks in one chart, with the totals below." />
 </Section>
 
-<Section title="building a working prototype">
+<Section title="try the dashboard over time">
 
-Still screens can’t show what a year of data looks like. So I built a working React version that jumps from your first visit to one day, one week and one year. All the numbers are made up.
+A dashboard looks different on day one than it does after months of data. Move through time to see it fill up.
 
-  <BuiltDemo name="appfit" part="OverTime" height={1089} phoneHeight={1441} note="This is a demo I made for my portfolio, not the shipped product, and every number is made up." />
+  <BuiltDemo name="appfit" part="OverTime" title="AppFit metrics page over time, live demo" note="This is a demo I made for my portfolio, not the shipped product, and every number is made up." />
   <Button label="try it live" href="https://itsamatterofflow.github.io/appfit-prototype/" />
-</Section>
-
-<Section>
-  <Frames min={260}>
-    <Frame ratio="390 / 700" src="/brands/appfit/product/onboarding-mobile.jpg" label="Setup questions on a phone" caption="Tap, don’t type." />
-    <Frame ratio="390 / 700" src="/brands/appfit/product/summary-mobile.jpg" label="Summary page on a phone" caption="Your number first." />
-    <Frame ratio="390 / 700" src="/brands/appfit/product/metrics-mobile-dark.jpg" label="Metrics on a phone in dark mode" caption="Dark mode, no extra code." />
-  </Frames>
 </Section>
 
 <Band>
@@ -91,13 +159,6 @@ Still screens can’t show what a year of data looks like. So I built a working 
     { value: '2 of 5', title: 'wanted fewer steps', text: 'Setup got easier. It could still get shorter.' },
   ]} />
 </Band>
-
-<Section id="website" title="the website">
-
-Same promise as the app: one short report on what changed this week. The page shows you a sample report before it asks you to sign up.
-
-  <LiveDemo src="https://itsamatterofflow.github.io/appfit-prototype/" title="AppFit website, live demo" height={820} tip="Click around the site. It has features, pricing and a page for each kind of team." note="This is a demo I made for my portfolio, not the shipped product. The numbers, customers and reviews are made up." />
-</Section>
 
 <Band title="what i learned">
 

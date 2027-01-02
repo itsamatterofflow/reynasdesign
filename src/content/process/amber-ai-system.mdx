@@ -40,7 +40,7 @@ Before designing anything, I picked a method. I used Atomic Design by Brad Frost
     { title: 'molecules', text: 'Alert, section thumbnail, stats, options menu' },
     { title: 'organisms', text: 'Ask Amber bar, recording bar, notes panel, bottom sheet' },
     { title: 'templates', text: 'The writing space layout' },
-    { title: 'pages', text: 'The Amber prototype screens' },
+    { title: 'pages', text: 'The Mac, iPhone and web screens' },
   ]} />
 </Section>
 
@@ -80,13 +80,11 @@ Each one comes with docs, do and don’t pairs and accessibility notes.
 
 </Section>
 
-<Section title="coding the components">
-
-I turned the Figma variables into CSS tokens and built the components in React. Every screen in the Amber prototype uses only system tokens.
+<Section title="the ask bar">
 
 The Ask bar is the heart of the system, so you can try it here. It’s one bar for questions and commands. You reach it from the ¶ beside any paragraph, or with Cmd K.
 
-  <LiveDemo src="/playground/amber/" title="Amber Ask bar, live demo" height={600} button note="Hover over a paragraph and click ¶, or pick something from “Try these.” Switch to dark to see the same tokens in the dark theme. This is only a prototype, and the AI’s answers are set ahead of time." />
+  <LiveDemo src="/playground/amber/" title="Amber Ask bar, live demo" note="Hover over a paragraph and click ¶, or pick something from “Try these.” Switch to dark to see the same tokens in the dark theme. This is only a prototype, and the AI’s answers are set ahead of time." />
 </Section>
 
 <Section title="results">

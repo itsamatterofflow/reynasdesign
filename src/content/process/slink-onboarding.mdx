@@ -55,7 +55,7 @@ Pick your word and see your link first. Give an email last, once you have someth
 
 Each one fixes something that went wrong in the old version.
 
-<Rules items={[
+<Points big items={[
   { title: 'start with their link', text: 'No account until they’ve picked a word.' },
   { title: 'always show progress', text: 'Every old screen looked the same.' },
   { title: 'no dead ends', text: 'Word taken? Say so, and help them try again.' },
@@ -85,16 +85,8 @@ So we’d talk about order and words, not style.
 
 Here’s the whole thing, from a pasted link to a working one. Watch what happens when a word is taken, and when a short one costs more. You can pause it or jump to any step.
 
-<BuiltDemo name="slink" part="SignUp" height={880} phoneHeight={1237} note="This is a demo I made for my portfolio, not the shipped product. It plays by itself, and nothing you see is sent anywhere." />
-
-</Section>
-
-<Band title="building a working prototype">
-
-I coded it in React, so we could test the real thing instead of a click-through. It works with a keyboard, a screen reader and a small phone, and the back button does what you’d expect.
-
-A script clicks through the whole path every time something changes.
+<BuiltDemo name="slink" part="SignUp" title="Slink sign-up, live demo" note="This is a demo I made for my portfolio, not the shipped product. It plays by itself, and nothing you see is sent anywhere." />
 
 <Button primary href="https://itsamatterofflow.github.io/slink-prototype/" label="try the flow" />
 
-</Band>
+</Section>

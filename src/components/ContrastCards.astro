@@ -5,7 +5,7 @@ interface Props {
 }
 ---
 
-<ul class="contrast-cards">
+<ul class="boxes contrast-cards">
   {Astro.props.items.map((i) => (
     <li style={`background: ${i.background}; color: ${i.color}`}>
       <strong>{i.result}</strong>

@@ -26,11 +26,10 @@ const versionOf = (name: string) => versions.find((v) => words(name).includes(v.
 const find = (role: string, version?: string) =>
   tokens.find((t) => roleOf(t.name)?.name === role && versionOf(t.name)?.name === version);
 const first = tokens[0];
-const id = `tn-${Math.random().toString(36).slice(2, 8)}`;
 const notes = Object.fromEntries([...roles, ...versions].map((p) => [p.name, p.note]));
 ---
 
-<div class="token-names" id={id} style={font ? `--token-names-font:'${font}'` : undefined}>
+<div class="token-names" data-token-names={JSON.stringify({ notes, roleNames: roles.map((r) => r.name), first })} style={font ? `--token-names-font:'${font}'` : undefined}>
   <div class="token-names__grid" style={`--cols: ${versions.length + 1}`}>
     <span></span>
     <span class="token-names__col">base</span>
@@ -65,9 +64,9 @@ const notes = Object.fromEntries([...roles, ...versions].map((p) => [p.name, p.n
   </div>
 
   <div class="token-names__panel">
-    <div class="token-names__mode" role="radiogroup" aria-label="Show the token for the">
-      <button type="button" role="radio" aria-checked="true" data-mode="bg">Background</button>
-      <button type="button" role="radio" aria-checked="false" data-mode="on">Text on it</button>
+    <div class="switch" role="group" aria-label="Show the token for the">
+      <button type="button" aria-pressed="true" data-mode="bg">Background</button>
+      <button type="button" aria-pressed="false" data-mode="on">Text on it</button>
     </div>
     <p class="token-names__label">The name, part by part</p>
     <p class="token-names__parts" data-out="parts"></p>
@@ -80,51 +79,46 @@ const notes = Object.fromEntries([...roles, ...versions].map((p) => [p.name, p.n
   </div>
 </div>
 
-<script define:vars={{ id, notes, roleNames: roles.map((r) => r.name), first }}>
-  const root = document.getElementById(id);
-  const state = { token: { name: first.name, bg: first.bg, on: first.on }, mode: 'bg' };
-  const out = (k) => root.querySelector(`[data-out="${k}"]`);
-  const lum = (hex) =>
-    [1, 3, 5]
-      .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
-      .map((s) => (s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4))
-      .reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);
-  const ratio = (a, b) => {
-    const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
-    return (hi + 0.05) / (lo + 0.05);
-  };
-  const part = (word, note, kind) =>
-    `<span class="token-names__part token-names__part--${kind}"><b>${word}</b><small>${note}</small></span>`;
-  const render = () => {
-    const { name, bg, on } = state.token;
-    const parts = name.split(' ').map((w) => part(w, notes[w], roleNames.includes(w) ? 'role' : 'version'));
-    if (state.mode === 'on') parts.unshift(part('on', 'The text and icons that sit on it.', 'on'));
-    out('parts').innerHTML = parts.join('<span class="token-names__plus" aria-hidden="true">+</span>');
-    const full = state.mode === 'on' ? `on ${name}` : name;
-    const r = ratio(bg, on);
-    out('sample').style.background = bg;
-    out('sample').style.color = on;
-    out('sample').classList.toggle('is-text', state.mode === 'on');
-    out('sample-name').textContent = full;
-    out('hex').innerHTML =
-      `<span><i style="background:${bg}"></i>${name} <code>${bg}</code></span>` +
-      `<span><i style="background:${on}"></i>on ${name} <code>${on}</code></span>` +
-      `<span class="${r >= 4.5 ? 'is-pass' : 'is-fail'}">${r.toFixed(1)} to 1, ${r >= 4.5 ? 'passes' : 'fails'}</span>`;
-    out('live').textContent = `${full}: ${r.toFixed(1)} to 1 contrast`;
-    root.querySelectorAll('.token-names__cell').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.name === name)));
-  };
-  root.querySelectorAll('.token-names__cell').forEach((c) =>
-    c.addEventListener('click', () => {
-      state.token = { name: c.dataset.name, bg: c.dataset.bg, on: c.dataset.on };
-      render();
-    }),
-  );
-  root.querySelectorAll('[data-mode]').forEach((b) =>
-    b.addEventListener('click', () => {
-      state.mode = b.dataset.mode;
-      root.querySelectorAll('[data-mode]').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
-      render();
-    }),
-  );
-  render();
+<script>
+  import { contrast } from '../lib/contrast';
+
+  document.querySelectorAll<HTMLElement>('[data-token-names]').forEach((root) => {
+    const { notes, roleNames, first } = JSON.parse(root.dataset.tokenNames!);
+    const state = { token: { name: first.name, bg: first.bg, on: first.on }, mode: 'bg' };
+    const out = (k: string) => root.querySelector<HTMLElement>(`[data-out="${k}"]`)!;
+    const part = (word: string, note: string, kind: string) =>
+      `<span class="token-names__part token-names__part--${kind}"><b>${word}</b><small>${note}</small></span>`;
+    const render = () => {
+      const { name, bg, on } = state.token;
+      const parts = name.split(' ').map((w: string) => part(w, notes[w], roleNames.includes(w) ? 'role' : 'version'));
+      if (state.mode === 'on') parts.unshift(part('on', 'The text and icons that sit on it.', 'on'));
+      out('parts').innerHTML = parts.join('<span class="token-names__plus" aria-hidden="true">+</span>');
+      const full = state.mode === 'on' ? `on ${name}` : name;
+      const r = contrast(bg, on);
+      out('sample').style.background = bg;
+      out('sample').style.color = on;
+      out('sample').classList.toggle('is-text', state.mode === 'on');
+      out('sample-name').textContent = full;
+      out('hex').innerHTML =
+        `<span><i style="background:${bg}"></i>${name} <code>${bg}</code></span>` +
+        `<span><i style="background:${on}"></i>on ${name} <code>${on}</code></span>` +
+        `<mark class="${r >= 4.5 ? 'is-pass' : 'is-fail'}">${r.toFixed(1)} to 1, ${r >= 4.5 ? 'passes' : 'fails'}</mark>`;
+      out('live').textContent = `${full}: ${r.toFixed(1)} to 1 contrast`;
+      root.querySelectorAll<HTMLElement>('.token-names__cell').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.name === name)));
+    };
+    root.querySelectorAll<HTMLElement>('.token-names__cell').forEach((c) =>
+      c.addEventListener('click', () => {
+        state.token = { name: c.dataset.name, bg: c.dataset.bg, on: c.dataset.on };
+        render();
+      }),
+    );
+    root.querySelectorAll<HTMLElement>('[data-mode]').forEach((b) =>
+      b.addEventListener('click', () => {
+        state.mode = b.dataset.mode!;
+        root.querySelectorAll<HTMLElement>('[data-mode]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        render();
+      }),
+    );
+    render();
+  });
 </script>

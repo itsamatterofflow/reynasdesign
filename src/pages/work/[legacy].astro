@@ -18,7 +18,7 @@ const { project } = Astro.props;
 const d = project.data;
 const { Content } = await render(project);
 const brand = (await getBrands()).find((b) => b.id === d.brand)!;
-const siblings = (await getBrandProjects(d.brand)).filter((p) => p.data.status === 'published');
+const siblings = await getBrandProjects(d.brand);
 const i = siblings.findIndex((p) => p.id === project.id);
 const prev = siblings[i - 1];
 const next = siblings[i + 1];

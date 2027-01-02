@@ -6,11 +6,11 @@ interface Props {
 }
 ---
 
-<div class:list={['rows type-rows', Astro.props.scale && 'type-rows--scale']}>
+<ul class:list={['rows type-rows', Astro.props.scale && 'type-rows--scale']}>
   {Astro.props.items.map((t) => (
-    <div>
-      <p><strong>{t.name ?? t.font}</strong>{t.use}</p>
+    <li>
+      <div><h3>{t.name ?? t.font}</h3><p>{t.use}</p></div>
       <p class="type-rows__sample" style={`font-family: '${t.font}', ${t.fallback ?? 'sans-serif'}; font-weight: ${t.weight}; font-size: ${t.size}`}>{t.sample}</p>
-    </div>
+    </li>
   ))}
-</div>
+</ul>

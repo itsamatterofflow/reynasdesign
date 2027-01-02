@@ -1,23 +1,23 @@
 ---
 // A demo built into the page, from src/demos. name is the demo, part is the piece of it to show.
+// It sits in a window you scroll inside. Every demo is as tall as --demo-height in global.css.
 import Demo from '../demos/Demo.jsx';
+import Note from './Note.astro';
 
 interface Props {
   name: 'slink' | 'amber-site' | 'appfit';
   part: string;
+  title: string; // names the demo for screen readers
   note: string;
-  height?: number; // how tall it is, so the page doesn't jump while it loads
-  phoneHeight?: number;
-  scroll?: string; // shows it in a window you scroll inside. The words name the window for screen readers.
 }
-const { name, part, note, height, phoneHeight, scroll } = Astro.props;
-const heights = height && `--height: ${height}px; --phone-height: ${phoneHeight ?? height}px`;
-const region = scroll ? { class: 'demo__window', tabindex: 0, role: 'region', 'aria-label': scroll } : {};
+const { name, part, title, note } = Astro.props;
 ---
 
 <div class="demo">
-  <div class="frame" style={heights}>
-    <div {...region}><Demo client:visible={{ rootMargin: '600px' }} name={name} part={part} /></div>
+  <div class="frame">
+    <div class="demo__window" tabindex="0" role="region" aria-label={`${title}. Scroll to see all of it.`}>
+      <Demo client:visible={{ rootMargin: '600px' }} name={name} part={part} />
+    </div>
   </div>
-  <p class="small-print">{note}</p>
+  <Note>{note}</Note>
 </div>

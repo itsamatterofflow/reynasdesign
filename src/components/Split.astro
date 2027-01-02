@@ -9,10 +9,10 @@ interface Props {
 const { title, flip = false, wide = false } = Astro.props;
 ---
 
-<div class:list={['split', wide && 'split--wide']}>
+<div class:list={['split', wide && 'split--wide', flip && 'split--flip']}>
   {flip && <slot name="picture" />}
-  <div>
-    <h2 class="section__title">{title}</h2>
+  <div class="stack">
+    <h2 class="headline">{title}</h2>
     <slot />
   </div>
   {!flip && <slot name="picture" />}

@@ -1,43 +1,32 @@
 ---
-// Every project, by brand, with buttons that filter by kind of work.
+// Every project, by brand.
 import Base from '../../layouts/Base.astro';
-import { getBrands, getBrandProjects, getCard, projectHref, brandHref } from '../../lib/content';
+import Frame from '../../components/Frame.astro';
+import Hero from '../../components/Hero.astro';
+import { getBrands, getBrandProjects, getCard, brandHref } from '../../lib/content';
 import { url } from '../../lib/url';
 
-const filters = [
-  { label: 'everything', types: '' },
-  { label: 'products', types: 'Product' },
-  { label: 'design systems', types: 'Design System' },
-  { label: 'brands and sites', types: 'Branding,Marketing' },
-];
 const groups = await Promise.all(
   (await getBrands()).map(async (brand) => {
     const place = (id: string) => brand.data.workOrder.indexOf(id);
-    const projects = (await getBrandProjects(brand.id))
-      .filter((p) => p.data.status === 'published')
-      .sort((a, b) => place(a.id) - place(b.id));
-    return { brand, cards: await Promise.all(projects.map(async (p) => ({ ...(await getCard(p)), href: projectHref(p) }))) };
+    const projects = (await getBrandProjects(brand.id)).sort((a, b) => place(a.id) - place(b.id));
+    return { brand, cards: await Promise.all(projects.map(getCard)) };
   }),
 );
 const first = groups[0].cards[0];
 ---
 
 <Base title="All work" next={{ cue: 'or start at the top', name: 'vision', href: first.href, image: first.image }}>
+  <Hero name="all work" />
   <div class="work">
-    <h1 class="giant">all work</h1>
-    <div class="work__filters" role="group" aria-label="Show">
-      {filters.map((f, i) => (
-        <button type="button" class="button button--filter" data-types={f.types} aria-pressed={String(i === 0)}>{f.label}</button>
-      ))}
-    </div>
     {groups.map(({ brand, cards }) => (
       <section class="work__brand">
-        <h2><a href={url(brandHref(brand.id))}>{brand.data.name.toLowerCase()}</a></h2>
+        <h2 class="headline"><a href={url(brandHref(brand.id))}>{brand.data.name.toLowerCase()}</a></h2>
         <ul>
           {cards.map((c) => (
-            <li data-kinds={c.types.join(',')}>
+            <li>
               <a href={url(c.href)}>
-                <span class="frame"><img src={url(c.image)} alt="" loading="lazy" style="aspect-ratio: 16 / 10" /></span>
+                <Frame src={c.image} label="" />
                 <span class="work__name">{c.full}</span>
               </a>
             </li>
@@ -47,18 +36,3 @@ const first = groups[0].cards[0];
     ))}
   </div>
 </Base>
-
-<script>
-  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-types]')];
-  buttons.forEach((button) =>
-    button.addEventListener('click', () => {
-      const types = button.dataset.types!.split(',');
-      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
-      document.querySelectorAll<HTMLElement>('.work__brand').forEach((brand) => {
-        const cards = [...brand.querySelectorAll<HTMLElement>('[data-kinds]')];
-        cards.forEach((c) => (c.hidden = !!types[0] && !c.dataset.kinds!.split(',').some((k) => types.includes(k))));
-        brand.hidden = cards.every((c) => c.hidden);
-      });
-    }),
-  );
-</script>

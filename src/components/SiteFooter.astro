@@ -1,5 +1,7 @@
 ---
 // The next brand or project, then how to reach me and where else to go.
+import Button from './Button.astro';
+import Frame from './Frame.astro';
 import { getBrands, brandHref } from '../lib/content';
 import { url } from '../lib/url';
 import { email, linkedin } from '../lib/site';
@@ -19,20 +21,21 @@ const brands = await getBrands();
         <span class="site-foot__cue">{next.cue}</span>
         <span class="site-foot__name">{next.name}</span>
       </span>
-      <span class="frame"><img src={url(next.image)} alt="" loading="lazy" style="aspect-ratio: 16 / 9" /></span>
+      <Frame src={next.image} label="" ratio="16 / 9" />
     </a>
   )}
   <div class="site-foot__end">
     {!slim && <div class="site-foot__hire">
       <h2>need a designer?</h2>
       <a class="site-foot__mail" href={`mailto:${email}`}>{email}</a>
-      <a class="button button--primary button--wide" href={`mailto:${email}`}>hire me</a>
+      <Button primary wide href={`mailto:${email}`} label="hire me" />
     </div>}
     <nav class="site-foot__links" aria-label="Footer">
       <ul>{brands.map((b) => <li><a href={url(brandHref(b.id))}>{b.data.name.toLowerCase()}</a></li>)}</ul>
       <ul>
         <li><a href={url('/work/')}>all work</a></li>
         <li><a href={url('/about/')}>about</a></li>
+        <li><a href={url('/resume/')}>resume</a></li>
         <li><a href={linkedin}>linkedin</a></li>
       </ul>
     </nav>

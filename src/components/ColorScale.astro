@@ -3,6 +3,8 @@
 // Tints mix it with white and shades mix it with `dark`, in 5% steps, so blue 150 is half blue, half dark.
 // Click a step to try it as a background or as text. Dots mark every step that passes as small text on that background.
 // <ColorScale dark="#0F1012" hues={[{ name: 'blue', hex: '#05A6FF' }]} pair={{ bg: 'blue 190', text: 'blue 100' }} />
+import { luminance, rgb } from '../lib/contrast';
+
 interface Props {
   hues: { name: string; hex: string }[];
   dark?: string; // what the 200 end mixes toward
@@ -10,34 +12,27 @@ interface Props {
 }
 const { hues, dark = '#000000', pair } = Astro.props;
 
-const toRgb = (hex: string) => [0, 2, 4].map((i) => parseInt(hex.replace('#', '').slice(i, i + 2), 16));
-const toHex = (rgb: number[]) => '#' + rgb.map((c) => Math.round(c).toString(16).padStart(2, '0')).join('').toUpperCase();
-const mix = (a: string, b: string, keepA: number) => toHex(toRgb(a).map((c, i) => c * keepA + toRgb(b)[i] * (1 - keepA)));
+const toHex = (parts: number[]) => '#' + parts.map((c) => Math.round(c).toString(16).padStart(2, '0')).join('').toUpperCase();
+const mix = (a: string, b: string, keepA: number) => toHex(rgb(a).map((c, i) => c * keepA + rgb(b)[i] * (1 - keepA)));
 const pad = (n: number) => String(n).padStart(3, '0');
 
 // 200, 195 ... 105 are shades; 100 is the pure hue; 095 ... 000 are tints
 const steps = Array.from({ length: 41 }, (_, i) => 200 - i * 5);
-// Relative luminance, so each step knows if a dark or light label reads on it
-const lum = (hex: string) =>
-  toRgb(hex)
-    .map((c) => c / 255)
-    .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
-    .reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);
+// `light` says if a dark or light label reads on the step
 const rows = hues.map((h) => ({
   name: h.name,
   cells: steps.map((n) => {
     const hex = n > 100 ? mix(h.hex, dark, (200 - n) / 100) : mix(h.hex, '#FFFFFF', n / 100);
-    return { name: `${h.name} ${pad(n)}`, hex, n, light: lum(hex) > 0.2 };
+    return { name: `${h.name} ${pad(n)}`, hex, n, light: luminance(hex) > 0.2 };
   }),
 }));
 const all = rows.flatMap((r) => r.cells);
 const find = (name?: string) => all.find((c) => c.name === name);
 const bg = find(pair?.bg) ?? rows[0].cells[2];
 const text = find(pair?.text) ?? rows[0].cells[20];
-const id = `cs-${Math.random().toString(36).slice(2, 8)}`;
 ---
 
-<div class="color-scale" id={id}>
+<div class="color-scale" data-color-scale={JSON.stringify({ bg, text })}>
   <div class="color-scale__scale">
     <div class="color-scale__axis" aria-hidden="true">
       <span>Shades, for dark themes</span><span class="color-scale__pure">100, the pure color</span><span>Tints</span>
@@ -100,95 +95,88 @@ const id = `cs-${Math.random().toString(36).slice(2, 8)}`;
         <span class="color-scale__mark" style="--at: 63.9%">7</span>
       </div>
       <p class="color-scale__checks">
-        <span data-out="small"></span>
-        <span data-out="large"></span>
+        <mark data-out="small"></mark>
+        <mark data-out="large"></mark>
       </p>
       <p class="visually-hidden" aria-live="polite" data-out="live"></p>
     </div>
   </div>
 </div>
 
-<script define:vars={{ id, bg, text }}>
-  const root = document.getElementById(id);
-  const state = { bg, text, pick: 'bg' };
-  const lum = (hex) => {
-    const [r, g, b] = [1, 3, 5].map((i) => {
-      const s = parseInt(hex.slice(i, i + 2), 16) / 255;
-      return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
-    });
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  };
-  const ratio = (a, b) => {
-    const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
-    return (hi + 0.05) / (lo + 0.05);
-  };
-  const out = (k) => root.querySelector(`[data-out="${k}"]`);
-  const render = () => {
-    const r = ratio(state.bg.hex, state.text.hex);
-    const prev = root.querySelector('.color-scale__preview');
-    prev.style.background = state.bg.hex;
-    prev.style.color = state.text.hex;
-    prev.style.setProperty('--on', state.text.hex);
-    prev.style.setProperty('--under', state.bg.hex);
-    root.querySelector('[data-swatch="bg"]').style.background = state.bg.hex;
-    root.querySelector('[data-swatch="text"]').style.background = state.text.hex;
-    // 1 to 21 on a log scale, so 3, 4.5 and 7 spread out
-    out('fill').style.width = `${(Math.log(r) / Math.log(21)) * 100}%`;
-    out('bg').innerHTML = `${state.bg.name} <code>${state.bg.hex}</code>`;
-    out('text').innerHTML = `${state.text.name} <code>${state.text.hex}</code>`;
-    out('ratio').textContent = r.toFixed(1);
-    out('small').textContent = `Small text: ${r >= 4.5 ? 'passes' : 'fails'}`;
-    out('small').className = r >= 4.5 ? 'is-pass' : 'is-fail';
-    out('large').textContent = `Large text: ${r >= 3 ? 'passes' : 'fails'}`;
-    out('large').className = r >= 3 ? 'is-pass' : 'is-fail';
-    out('live').textContent = `${state.text.name} on ${state.bg.name}: ${r.toFixed(1)} to 1`;
-    root.querySelectorAll('.color-scale__cell').forEach((c) => {
-      c.classList.toggle('is-bg', c.dataset.name === state.bg.name);
-      c.classList.toggle('is-text', c.dataset.name === state.text.name);
-      const ok = c.dataset.name !== state.bg.name && ratio(c.dataset.hex, state.bg.hex) >= 4.5;
-      c.classList.toggle('is-ok', ok);
-      c.setAttribute('aria-label', `${c.dataset.name}, ${c.dataset.hex}${ok ? ', passes as text' : ''}`);
-    });
-  };
-  const hints = {
-    bg: 'Click any step on the scale to set the background.',
-    text: 'Now click a step for the text. Dots show the ones that pass.',
-  };
-  const setPick = (pick) => {
-    state.pick = pick;
-    root.querySelectorAll('[data-pick]').forEach((x) => x.setAttribute('aria-checked', String(x.dataset.pick === pick)));
-    out('hint').textContent = hints[pick];
-  };
-  root.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => setPick(b.dataset.pick)));
-  root.querySelector('[data-swap]').addEventListener('click', () => {
-    [state.bg, state.text] = [state.text, state.bg];
-    render();
-  });
-  root.querySelectorAll('.color-scale__cell').forEach((c) =>
-    c.addEventListener('click', () => {
-      state[state.pick] = { name: c.dataset.name, hex: c.dataset.hex };
+<script>
+  import { contrast } from '../lib/contrast';
+
+  document.querySelectorAll<HTMLElement>('[data-color-scale]').forEach((root) => {
+    const { bg, text } = JSON.parse(root.dataset.colorScale!);
+    const state = { bg, text, pick: 'bg' as 'bg' | 'text' };
+    const out = (k: string) => root.querySelector<HTMLElement>(`[data-out="${k}"]`)!;
+    const render = () => {
+      const r = contrast(state.bg.hex, state.text.hex);
+      const prev = root.querySelector<HTMLElement>('.color-scale__preview')!;
+      prev.style.background = state.bg.hex;
+      prev.style.color = state.text.hex;
+      prev.style.setProperty('--on', state.text.hex);
+      prev.style.setProperty('--under', state.bg.hex);
+      root.querySelector<HTMLElement>('[data-swatch="bg"]')!.style.background = state.bg.hex;
+      root.querySelector<HTMLElement>('[data-swatch="text"]')!.style.background = state.text.hex;
+      // 1 to 21 on a log scale, so 3, 4.5 and 7 spread out
+      out('fill').style.width = `${(Math.log(r) / Math.log(21)) * 100}%`;
+      out('bg').innerHTML = `${state.bg.name} <code>${state.bg.hex}</code>`;
+      out('text').innerHTML = `${state.text.name} <code>${state.text.hex}</code>`;
+      out('ratio').textContent = r.toFixed(1);
+      out('small').textContent = `Small text: ${r >= 4.5 ? 'passes' : 'fails'}`;
+      out('small').className = r >= 4.5 ? 'is-pass' : 'is-fail';
+      out('large').textContent = `Large text: ${r >= 3 ? 'passes' : 'fails'}`;
+      out('large').className = r >= 3 ? 'is-pass' : 'is-fail';
+      out('live').textContent = `${state.text.name} on ${state.bg.name}: ${r.toFixed(1)} to 1`;
+      root.querySelectorAll<HTMLElement>('.color-scale__cell').forEach((c) => {
+        c.classList.toggle('is-bg', c.dataset.name === state.bg.name);
+        c.classList.toggle('is-text', c.dataset.name === state.text.name);
+        const ok = c.dataset.name !== state.bg.name && contrast(c.dataset.hex!, state.bg.hex) >= 4.5;
+        c.classList.toggle('is-ok', ok);
+        c.setAttribute('aria-label', `${c.dataset.name}, ${c.dataset.hex}${ok ? ', passes as text' : ''}`);
+      });
+    };
+    const hints = {
+      bg: 'Click any step on the scale to set the background.',
+      text: 'Now click a step for the text. Dots show the ones that pass.',
+    };
+    const setPick = (pick: 'bg' | 'text') => {
+      state.pick = pick;
+      root.querySelectorAll<HTMLElement>('[data-pick]').forEach((x) => x.setAttribute('aria-checked', String(x.dataset.pick === pick)));
+      out('hint').textContent = hints[pick];
+    };
+    root.querySelectorAll<HTMLElement>('[data-pick]').forEach((b) => b.addEventListener('click', () => setPick(b.dataset.pick as 'bg' | 'text')));
+    root.querySelector('[data-swap]')!.addEventListener('click', () => {
+      [state.bg, state.text] = [state.text, state.bg];
       render();
-      // After a background, the next click is most likely the text
-      if (state.pick === 'bg') setPick('text');
-    }),
-  );
-  // One tab stop per strip: arrows move along it, up and down jump between hues
-  const strips = [...root.querySelectorAll('.color-scale__strip')].map((s) => [...s.querySelectorAll('.color-scale__cell')]);
-  strips.forEach((cells, row) => {
-    cells.forEach((c, i) => {
-      c.tabIndex = c.classList.contains('is-pure') ? 0 : -1;
-      c.addEventListener('keydown', (e) => {
-        const moves = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0], Home: [0, -i], End: [0, cells.length - 1 - i] };
-        const m = moves[e.key];
-        if (!m) return;
-        e.preventDefault();
-        const r = Math.min(Math.max(row + m[0], 0), strips.length - 1);
-        const next = strips[r][Math.min(Math.max(i + m[1], 0), cells.length - 1)];
-        strips[r].forEach((x) => (x.tabIndex = -1));
-        next.tabIndex = 0;
-        next.focus();
+    });
+    root.querySelectorAll<HTMLElement>('.color-scale__cell').forEach((c) =>
+      c.addEventListener('click', () => {
+        state[state.pick] = { name: c.dataset.name, hex: c.dataset.hex };
+        render();
+        // After a background, the next click is most likely the text
+        if (state.pick === 'bg') setPick('text');
+      }),
+    );
+    // One tab stop per strip: arrows move along it, up and down jump between hues
+    const strips = [...root.querySelectorAll('.color-scale__strip')].map((s) => [...s.querySelectorAll<HTMLElement>('.color-scale__cell')]);
+    strips.forEach((cells, row) => {
+      cells.forEach((c, i) => {
+        c.tabIndex = c.classList.contains('is-pure') ? 0 : -1;
+        c.addEventListener('keydown', (e) => {
+          const moves: Record<string, number[]> = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0], Home: [0, -i], End: [0, cells.length - 1 - i] };
+          const m = moves[e.key];
+          if (!m) return;
+          e.preventDefault();
+          const r = Math.min(Math.max(row + m[0], 0), strips.length - 1);
+          const next = strips[r][Math.min(Math.max(i + m[1], 0), cells.length - 1)];
+          strips[r].forEach((x) => (x.tabIndex = -1));
+          next.tabIndex = 0;
+          next.focus();
+        });
       });
     });
+    render();
   });
-  render();
 </script>

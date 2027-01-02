@@ -2,10 +2,10 @@
 // A project page. The short and long pages share the top and the footer, and link to each other.
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Button from './Button.astro';
 import Hero from './Hero.astro';
 import { mdxComponents } from './mdx';
 import { getBrands, getNextProject, brandHref, projectHref, processHref, type Project } from '../lib/content';
-import { url } from '../lib/url';
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
@@ -37,19 +37,19 @@ const other = process
 >
   <Hero
     {...page}
-    buttons={[page.button, other]}
+    buttons={page.button ? [page.button, other] : [other]}
     image={d.cover!}
     imageLabel={d.coverLabel!}
     brand={{ name: brand.data.name, href: brandHref(brand.id) }}
   />
   <div class:list={['flow', process && 'flow--long']}><Content components={mdxComponents} /></div>
   {!process && (
-    <section class="story">
+    <section class="band story">
       <div>
         <h2>want the whole story?</h2>
         <p>{page.whole}</p>
       </div>
-      <a class="button" href={url(processHref(project))}>see full process</a>
+      <Button href={processHref(project)} label="see full process" />
     </section>
   )}
 </Base>

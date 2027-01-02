@@ -9,7 +9,7 @@ Engineers were building for Android, iPhone and the web at the same time. Withou
 
 <Section title="starting with google’s design system">
 
-AppFit was built with Flutter, Google’s app framework. So I started from Material 3, Google’s design system, then changed the font and the colors to make it AppFit’s own.
+AppFit was built with Flutter, Google’s app framework. So the team chose Material 3, Google’s design system. I used it as inspiration, then changed the font and the colors to make it AppFit’s own.
 
 It meant the engineers already knew the names. When a spec said “primary container,” everyone pictured the same thing.
 
@@ -24,7 +24,7 @@ It meant the engineers already knew the names. When a spec said “primary conta
 
 ## three design rules
 
-  <BigPairs stacked items={[
+  <Points items={[
     { title: 'numbers first', text: 'The number is the biggest thing on any card.' },
     { title: 'one next step', text: 'Every screen has one main action, even an empty one.' },
     { title: 'names, not hex codes', text: 'Every color has a job, with a light and a dark value.' },
@@ -35,7 +35,7 @@ It meant the engineers already knew the names. When a spec said “primary conta
 
 I used Atomic Design by Brad Frost. Small pieces combine into larger ones, and those combine into full screens. All 11 parts live in the first three levels.
 
-  <Rows big items={[
+  <Atoms flow items={[
     { title: 'atoms', text: 'Button, text field, chip, avatar' },
     { title: 'molecules', text: 'Select field, code input, banner, metric list item' },
     { title: 'organisms', text: 'Metric card, side navigation, dialog' },
@@ -78,9 +78,9 @@ One font, DM Sans, in Material’s type styles. Numbers get the most room.
 
 A metric doesn’t always have data. It can be waiting, going up, going down or broken. If nobody draws that, a developer has to guess.
 
-So each part is a set of states, in light and dark. Pick a part, then pick a state, or see them all at once. These are the real components from the React version I built.
+So each part is a set of states, in light and dark. Pick a part, then pick a state, or see them all at once.
 
-  <BuiltDemo name="appfit" part="States" height={1080} phoneHeight={1474} note="This is a demo I made for my portfolio, not the shipped product, and every number is made up." />
+  <BuiltDemo name="appfit" part="States" title="AppFit parts in every state, live demo" note="This is a demo I made for my portfolio, not the shipped product, and every number is made up." />
   <Button label="try the full system" href="https://itsamatterofflow.github.io/appfit-prototype/design-system/" />
 </Section>
 
@@ -106,33 +106,19 @@ I set up each Figma page the same way, so developers always knew where to look.
 
 Here’s that same page, working. Move through time, then switch it to dark.
 
-  <BuiltDemo name="appfit" part="OverTime" height={1089} phoneHeight={1441} note="This is a demo I made for my portfolio, not the shipped product, and every number is made up." />
-</Section>
-
-<Section title="fixing the error color">
-
-The color page works out contrast live. That’s how I found error text sitting just under the limit for readable text, which is 4.5 to 1.
-
-  <BigNumbers items={[
-    { value: '4.4', text: 'Error text on its banner. Just under the limit.' },
-    { value: '5.2', text: 'The darker red I proposed. It passes.' },
-  ]} />
-  <Frame ratio="16 / 8" src="/brands/appfit/design-system/color.jpg" label="Color page with light and dark values and live contrast scores" />
-  <Button label="try the system" href="https://itsamatterofflow.github.io/appfit-prototype/design-system/" />
+  <BuiltDemo name="appfit" part="OverTime" title="AppFit metrics page over time, live demo" note="This is a demo I made for my portfolio, not the shipped product, and every number is made up." />
 </Section>
 
 <Section title="using the system in the product">
 
 The dashboard and setup screens use only these colors and parts. I wrote how each part should act, and how to know it’s done, for every new and existing component.
 
-Then I built it all in React, with a panel that jumps from your first visit to one day, one week and one year.
-
   <Button label="see the dashboard" href="/work/appfit-product/" />
 </Section>
 
 <Section title="what’s next">
   <Points items={[
-    { title: 'darker red', text: 'Use the red that passes for error text on banners.' },
+    { title: 'AI components', text: 'Design the parts for AI answers and suggestions.' },
     { title: 'more docs', text: 'Write up the date picker and the chart pieces.' },
     { title: 'mobile sheet', text: 'Document the panel that slides up on a phone.' },
   ]} />

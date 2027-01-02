@@ -8,7 +8,7 @@ const { title, id } = Astro.props;
 const empty = !Astro.slots.has('default');
 ---
 
-<section id={id} class:list={['section', empty && 'section--title']}>
-  {title && <h2 class="section__title">{title}</h2>}
+<section id={id} class:list={['section stack', empty && 'section--title']}>
+  {title && <h2 class="headline">{title}</h2>}
   <slot />
 </section>

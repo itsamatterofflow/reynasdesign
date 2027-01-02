@@ -5,6 +5,6 @@ interface Props {
 }
 ---
 
-<ul class="big-numbers">
+<ul class="boxes big-numbers">
   {Astro.props.items.map((i) => <li><strong>{i.value}</strong><span>{i.text}</span></li>)}
 </ul>

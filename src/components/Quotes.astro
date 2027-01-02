@@ -1,13 +1,15 @@
 ---
 // Real quotes in big type. Goes in a <Band>. Text inside goes under the quotes.
+// small puts them side by side in smaller type.
 interface Props {
   items: { text: string; who?: string }[];
   big?: boolean;
+  small?: boolean;
 }
-const { items, big = false } = Astro.props;
+const { items, big = false, small = false } = Astro.props;
 ---
 
-<div class:list={['quotes', big && 'quotes--big']}>
+<div class:list={['quotes', big && 'quotes--big', small && 'quotes--small']}>
   {items.map((q) => (
     <figure>
       <blockquote>“{q.text}”</blockquote>

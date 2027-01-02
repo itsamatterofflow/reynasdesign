@@ -8,5 +8,5 @@ const { items, big = false } = Astro.props;
 ---
 
 <ul class:list={['rows', big && 'rows--big', items.some((i) => i.aside) && 'rows--aside']}>
-  {items.map((i) => <li><strong>{i.title}</strong><span>{i.text}</span>{i.aside && <span>{i.aside}</span>}</li>)}
+  {items.map((i) => <li><h3>{i.title}</h3><p>{i.text}</p>{i.aside && <p>{i.aside}</p>}</li>)}
 </ul>

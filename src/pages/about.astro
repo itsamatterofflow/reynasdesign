@@ -2,8 +2,12 @@
 // About me. The words are in content/pages/about.md.
 import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Rules from '../components/Rules.astro';
-import { url } from '../lib/url';
+import Band from '../components/Band.astro';
+import Button from '../components/Button.astro';
+import Hero from '../components/Hero.astro';
+import Points from '../components/Points.astro';
+import Rows from '../components/Rows.astro';
+import Section from '../components/Section.astro';
 import { email, linkedin } from '../lib/site';
 
 const me = (await getEntry('about', 'about'))!.data;
@@ -11,48 +15,36 @@ const mail = `mailto:${email}?subject=${encodeURIComponent('Hi from your portfol
 ---
 
 <Base title="About" slim>
-  <section class="about-top">
-    <h1 class="giant">{me.name}</h1>
-    <div class="about-top__pic"><div class="frame"><img src={url(me.photo)} alt={me.photoLabel} width="520" height="520" /></div></div>
-    <div class="about-top__text">
-      <p class="about-top__line">{me.line}</p>
-      <div class="about-top__buttons">
-        <a class="button button--primary button--wide" href={`mailto:${email}`}>hire me</a>
-        <a class="button button--wide" href={url('/work/')}>all work</a>
-      </div>
-    </div>
-  </section>
+  <Hero
+    name={me.name}
+    line={me.line}
+    buttons={[{ label: 'hire me', href: `mailto:${email}` }, { label: 'all work', href: '/work/' }]}
+    image={me.photo}
+    imageLabel={me.photoLabel}
+    ratio="4 / 3"
+  />
   <div class="flow flow--long">
-    <section class="band band--teaching">
-      <div class="band__grid">
-        <h2 class="band__title">{me.teaching.title}</h2>
-        <p>{me.teaching.text}</p>
-      </div>
-    </section>
-    <section class="section">
-      <h2 class="section__title">what i do</h2>
-      <Rules items={me.skills} />
-    </section>
-    <section class="band">
+    <Band title={me.teaching.title}><p>{me.teaching.text}</p></Band>
+    <Section title="what i do">
+      <Points big items={me.skills} />
+    </Section>
+    <Band>
       <h2>{me.jobsTitle}</h2>
-      <ul class="jobs">
-        {me.jobs.map((j) => <li><strong>{j.place}</strong><span>{j.role}</span><span class="jobs__years">{j.years}</span></li>)}
-      </ul>
-    </section>
-    <section class="band about-talk">
-      <h2 class="band__title">let’s talk</h2>
+      <Rows big items={me.jobs.map((j) => ({ title: j.place, text: j.role, aside: j.years }))} />
+    </Band>
+    <Band title="let’s talk" stacked>
       <!-- There's no server, so this opens the visitor's email app with their note in it. -->
-      <form data-note>
+      <form class="note-form" data-note>
         <label for="note">what are you working on?</label>
         <div>
           <input id="note" type="text" autocomplete="off" />
-          <a class="button button--primary button--wide" href={mail} data-send>send</a>
+          <Button primary wide href={mail} label="send" data-send />
         </div>
       </form>
       <p>Or email me at <a href={`mailto:${email}`}>{email}</a>.</p>
       <p>{me.where}</p>
-      <a class="button" href={linkedin}>linkedin</a>
-    </section>
+      <Button href={linkedin} label="linkedin" />
+    </Band>
   </div>
 </Base>
 

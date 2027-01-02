@@ -8,16 +8,16 @@ interface Props {
 const { title, stacked = false } = Astro.props;
 ---
 
-<section class="band">
+<section class="band stack">
   {title && stacked ? (
     <>
-      <h2 class="band__title">{title}</h2>
+      <h2 class="headline">{title}</h2>
       <slot />
     </>
   ) : title ? (
     <div class="band__grid">
-      <h2 class="band__title">{title}</h2>
-      <div class="band__side"><slot /></div>
+      <h2 class="headline">{title}</h2>
+      <div class="stack"><slot /></div>
     </div>
   ) : (
     <slot />

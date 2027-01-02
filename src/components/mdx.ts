@@ -20,14 +20,12 @@ import LiveDemo from './LiveDemo.astro';
 import Note from './Note.astro';
 import PairTester from './PairTester.astro';
 import People from './People.astro';
-import Personas from './Personas.astro';
 import Points from './Points.astro';
 import PositionMap from './PositionMap.astro';
 import Quotes from './Quotes.astro';
 import Ratings from './Ratings.astro';
 import Results from './Results.astro';
 import Rows from './Rows.astro';
-import Rules from './Rules.astro';
 import Scale from './Scale.astro';
 import ScreenTabs from './ScreenTabs.astro';
 import Section from './Section.astro';
@@ -42,7 +40,6 @@ import Tags from './Tags.astro';
 import ThemeRows from './ThemeRows.astro';
 import TokenFlow from './TokenFlow.astro';
 import TokenNames from './TokenNames.astro';
-import TokenRows from './TokenRows.astro';
 import ToolNotes from './ToolNotes.astro';
 import TypeRows from './TypeRows.astro';
 import UserFlow from './UserFlow.astro';
@@ -69,14 +66,12 @@ export const mdxComponents = {
   Note,
   PairTester,
   People,
-  Personas,
   Points,
   PositionMap,
   Quotes,
   Ratings,
   Results,
   Rows,
-  Rules,
   Scale,
   ScreenTabs,
   Section,
@@ -91,7 +86,6 @@ export const mdxComponents = {
   ThemeRows,
   TokenFlow,
   TokenNames,
-  TokenRows,
   ToolNotes,
   TypeRows,
   UserFlow,

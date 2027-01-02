@@ -1,12 +1,17 @@
 ---
-// The resume, in the landing page's look. The words are in src/content/resume.md.
+// The resume. The words are in src/content/resume.md.
 // Keep the phone number out: this page is public.
 import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import { email, linkedin } from '../lib/site';
 import { Content } from '../content/resume.md';
 ---
 
-<Base title="Resume" description="Reyna Perez, senior product designer. Experience, skills and education." fonts="Schibsted+Grotesk:wght@400..900" home>
-  <h1>Resume</h1>
-  <p class="resume__role">Senior Product Designer. UX, Design Systems and Brand</p>
-  <div class="resume"><Content /></div>
+<Base title="Resume" description="Reyna Perez, senior product designer. Experience, skills and education.">
+  <Hero
+    name="resume"
+    line="senior product designer. ux, design systems and brand."
+    buttons={[{ label: 'hire me', href: `mailto:${email}` }, { label: 'linkedin', href: linkedin }]}
+  />
+  <div class="flow"><section class="section resume"><Content /></section></div>
 </Base>

@@ -20,7 +20,7 @@ run `npm run dev` and open http://localhost:4321/design-system.
 - Big Archivo headlines, white pages, light gray bands and thin gray frames. No large black areas.
 - One loud color, `--primary`. Change it in `global.css` and the whole site follows, including
   the text on it.
-- A brand's own colors only go where they show the brand: Swatches, TokenRows, ThemeRows, TypeRows,
+- A brand's own colors only go where they show the brand: Swatches, TokenFlow, ThemeRows, TypeRows,
   SlinkLogo, demos and screenshots.
 
 ## Two pages for each project
@@ -67,25 +67,23 @@ The full list of props is at the top of each file in `src/components/`.
 ### Page structure
 - `<Section title id>` a headline and what goes under it. `id` lets another page link to it.
 - `<Band title stacked>` a gray band across the page.
-- `<Split title flip wide>` text beside a picture. Put a `<Frame slot="picture">` inside.
-- `<Button label href primary />` one link as a button.
+- `<Split title flip wide>` text beside a picture. Put a `<Frame slot="picture">` inside. `flip` puts the picture on the left. `wide` gives it more room than the text.
+- `<Button label href primary wide small />` a link as a button. Every button on the site uses it.
 - `<Note>` small print under a picture or demo.
 
 ### Decisions and findings
 - `<Decision problem other mine mineTitle />` the problem, the option I didn't pick, what I designed. The team decided what to build, so the last column is about how it was designed.
-- `<Points items={[{ title, text }]} min />` short points in columns.
-- `<Rules items={[{ title, text }]} />` two columns of big type, for rules or principles.
+- `<Points items={[{ title, text }]} min big />` short points in columns. `big` is for rules or principles: two columns of bigger type.
 - `<Rows items={[{ title, text, aside }]} big />` a list with labels on the left.
 - `<Steps lists={[{ title, steps, bullets }]} small />` numbered steps in boxes, for example before and after.
 - `<BigPairs items={[{ title, text }]} stacked />` big lines with short answers. In a Band.
 - `<UserStory stories={[{ title, area, who, want, so, done }]} min />` features as user stories, with when each one is done.
-- `<Quotes items={[{ text, who }]} big />` real quotes only. In a Band.
+- `<Quotes items={[{ text, who }]} big small />` real quotes only. `small` puts them side by side. In a Band.
 - `<Results items={[{ value, title, text }]} />` what testing showed, with real counts. In a Band.
 - `<BigNumbers items={[{ value, text }]} />` two real numbers, very large.
 
 ### People and competitors
-- `<Personas people={[{ name, role, quote, wants, pays }]} />` people with a quote.
-- `<People items={[{ name, role, about, wants, dislikes }]} />` people without one.
+- `<People items={[{ name, role, quote, about, wants, dislikes, pays }]} />` the people a project is for, a gray card each. Only `name`, `role` and `wants` are needed.
 - `<Ratings criteria rows={[{ name, us, scores: [{ score: 1|2|3, note }] }]} caption small first />` products scored out of three. `us` marks mine.
 - `<PositionMap ends={{ top, bottom, left, right }} items={[{ name, x, y, us }]} />` brands on two scales. x goes left to right and y goes top to bottom, 0 to 100.
 - `<ToolNotes title items={[{ name, good, short }]} />` notes on each competitor, folded until opened.
@@ -94,8 +92,8 @@ The full list of props is at the top of each file in `src/components/`.
 - `<Frame src label caption ratio whole center width scroll eager />` a picture in a gray frame. It crops to 16:10 from the top. `ratio="auto"` shows all of it, and `scroll={600}` shows a tall one in a window that scrolls.
 - `<Frames columns min>` frames or drawings side by side.
 - `<Gallery items={[{ src, label }]} />` many small pictures, like a mood board.
-- `<ScreenTabs label pages={[{ name, stages: [{ name, src, label, note }] }]} ratio />` pages in tabs, each with a before and after switch. The last stage shows first. A stage can be a live demo instead of a picture: `demo: { src, title, tip, note, height }`. With one page, only the switch shows.
-- `<Slideshow label slides={[{ src, label, caption, flag: { text, box } }]} />` a flow of screens, one at a time, that open full size. `flag` puts a box on the problem: `[left, top, width, height]` in percent.
+- `<ScreenTabs label pages={[{ name, stages: [{ name, src, label, note }] }]} ratio />` pages in tabs, each with a before and after switch. The last stage shows first. A stage can be a live demo instead of a picture: `demo: { src, title, tip, note }`. With one page, only the switch shows.
+- `<Slideshow label row slides={[{ src, label, caption, flag: { text, box } }]} />` a flow of screens, one at a time, that open full size. `row` shows them all side by side, for a short flow. `flag` puts a box on the problem: `[left, top, width, height]` in percent.
 - `<Drawing name caption />` an SVG from `src/drawings`. In the file, `class="loud"` follows the primary color and `aria-label` is the alt text.
 - `<Storyboard title text drawings steps />` an interaction, frame by frame, from drawings named `<drawings>-1`, `-2` and so on.
 
@@ -105,19 +103,20 @@ The full list of props is at the top of each file in `src/components/`.
 - `<Journey lanes={[{ name, place }]} stages={[{ name, lane, steps, handoff }]} />` work that passes between people or apps. `lane` counts from 0.
 
 ### Demos
-- `<LiveDemo src title tip note height button />` a prototype in a frame. It loads when you scroll near it and doesn't take the keyboard or the scroll. Always give it a title.
-- `<BuiltDemo name part note height phoneHeight scroll />` a demo that runs inside the page. `name` is `slink`, `amber-site` or `appfit`. The parts are in `src/demos/`.
+- `<LiveDemo src title tip note button />` a prototype in a frame. It loads when you scroll near it and doesn't take the keyboard or the scroll. Always give it a title.
+- `<BuiltDemo name part title note />` a demo that runs inside the page, in a window you scroll. `name` is `slink`, `amber-site` or `appfit`. The parts are in `src/demos/`.
+
+Every demo is the same size. Change `--demo-height` at the top of `global.css` to resize them all.
 
 A demo stands in for product screenshots when there is one. Its note says it's a demo I made for my
 portfolio, not the shipped product.
 
 ### Brand and system
 - `<Swatches colors={[{ name, hex, use, text }]} blocks />` a brand's colors. `blocks` fills the page edge to edge, outside a Section.
-- `<TokenRows items={[{ color, hex, token, use, sample, fill }]} />` color tokens, each with a sample.
 - `<ThemeRows items={[{ token, light, dark, use }]} />` tokens with light and dark values.
 - `<TypeRows items={[{ name, font, fallback, use, sample, weight, size }]} scale />` typefaces, or text styles with `scale`. Load the fonts with `fonts` in the project file.
 - `<Scale items={[{ name, px }]} main />` spacing as bars.
-- `<Atoms items={[{ title, text }]} />` Atomic Design in five drawings. Give five, smallest first.
+- `<Atoms items={[{ title, text }]} flow />` Atomic Design in five drawings. Give five, smallest first. `flow` makes it one graphic with arrows.
 - `<ContrastCards items={[{ result, background, color, text, note }]} />` color pairs shown on themselves.
 - `<PairTester />` pick two of Vision's blues and see if small text passes.
 - `<Tags items={[{ text, on }]} />` words from a product's buttons, shown large.
@@ -129,7 +128,22 @@ portfolio, not the shipped product.
 - `<SlinkLogo />` the Slink logo.
 
 ### Made by the page, not used in .mdx
-`Hero`, `CaseStudy`, `SiteHeader` and `SiteFooter`.
+`Hero`, `CaseStudy`, `SiteHeader` and `SiteFooter`. Every page on the site opens with `Hero`, uses the same header and
+footer, and has lowercase headlines.
+
+## Shared styles
+
+Parts that look alike use the same class, so they stay alike. Use these before writing new CSS.
+
+| Class | What it does |
+| --- | --- |
+| `.stack` | The space between parts in a Section, Band or Split. Parts don't set their own outside space. |
+| `.headline` | The big headline of a section, band, brand or split. |
+| `.boxes` | Gray boxes side by side: Steps, People, BigNumbers, ContrastCards, UserStory. |
+| `.switch` | Two or more buttons where one is on: ScreenTabs, TokenNames. |
+| `<mark>` | A highlighted word, like a status. |
+
+A title with text under it is always an `h3` and a `p`. Any picture in a gray frame is a `<Frame>`.
 
 ## Adding a component
 

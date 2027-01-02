@@ -1,24 +1,9 @@
 ---
-// Standalone page for the Vision docs (Storybook style). It is shown inside a frame in the
-// Vision design system case study, so the Vision styles never mix with the portfolio styles.
+// Shown inside a frame in the Vision design system case study.
+import Page from '../../layouts/Playground.astro';
 import Playground from '../../playground/vision/Playground.jsx';
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <title>Vision design system docs</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap"
-    />
-  </head>
-  <body>
-    <Playground client:load />
-  </body>
-</html>
+<Page title="Vision design system docs" fonts="Instrument+Sans:wght@400;500;600;700">
+  <Playground client:load />
+</Page>

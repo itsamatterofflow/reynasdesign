@@ -17,9 +17,8 @@ page:
   facts:
     - { label: role, value: UI/UX Designer }
     - { label: status, value: Shipped, mark: true }
-    - { label: tools, value: 'Figma, Material 3, React' }
+    - { label: tools, value: 'Figma, Material 3' }
     - { label: for, value: '', brand: true }
-  button: { label: try the system, href: https://itsamatterofflow.github.io/appfit-prototype/design-system/ }
   stats:
     - { value: '11', label: 'components, every state' }
     - { value: '3', label: 'platforms, one look' }
@@ -34,21 +33,10 @@ Engineers were building for Android, iPhone and the web at the same time. Withou
 </Section>
 
 <Section title="starting with google’s design system">
-  <Decision
-    problem="Three apps, one small team, and engineers who already knew Google’s Material 3."
-    other="Start from zero, with new names for everything."
-    mine="A system that keeps Material’s names and patterns, with a new font and colors that make it AppFit’s."
-  />
-  <ThemeRows items={[
-    { token: 'primary', light: '#4152D8', dark: '#63B6FF', use: 'Buttons, links, charts' },
-    { token: 'secondary', light: '#00AB5A', dark: '#13E27F', use: 'AppFit’s green' },
-    { token: 'surface', light: '#FFFFFF', dark: '#1C1C2C', use: 'Cards' },
-  ]} />
-  <TypeRows scale items={[
-    { name: 'display small', font: 'DM Sans', use: '30px. The number on a card', sample: '1,284', weight: 400, size: '60px' },
-    { name: 'title medium', font: 'DM Sans', use: '16px. Metric names', sample: 'New Installs', weight: 500, size: '32px' },
-  ]} />
-  <Note>The font is DM Sans, shown at twice the real size.</Note>
+
+The team chose Material 3, Google’s design system. The engineers already knew it. I used it as inspiration, then designed AppFit’s own look: its font, its colors, and the parts Material doesn’t have, like the metric card.
+
+  <Button label="see material design" href="https://m3.material.io/" />
 </Section>
 
 <Section title="designing every state">
@@ -57,7 +45,7 @@ Engineers were building for Android, iPhone and the web at the same time. Withou
     other="Draw how each part looks when all goes well."
     mine="Every part as a set of states, in light and dark. Try them here."
   />
-  <BuiltDemo name="appfit" part="Parts" height={554} phoneHeight={818} note="This is a demo I made for my portfolio, not the shipped product, and every number is made up." />
+  <BuiltDemo name="appfit" part="Parts" title="AppFit parts in every state, live demo" note="This is a demo I made for my portfolio, not the shipped product, and every number is made up." />
 </Section>
 
 <Section title="handing off to developers">
@@ -66,7 +54,7 @@ Engineers were building for Android, iPhone and the web at the same time. Withou
     other="Hand over the finished screen with notes."
     mine="A handoff for developers. It starts with the base parts, then shows the same page while loading, on day 1, in week 1 and last week."
   />
-  <BuiltDemo name="appfit" part="OverTime" height={1089} phoneHeight={1441} note="Move through time, or switch to dark. This is a demo I made for my portfolio, not the shipped product, and every number is made up." />
+  <BuiltDemo name="appfit" part="OverTime" title="AppFit metrics page over time, live demo" note="Move through time, or switch to dark. This is a demo I made for my portfolio, not the shipped product, and every number is made up." />
 </Section>
 
 <Section title="the rules i followed">

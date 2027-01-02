@@ -15,6 +15,10 @@ npm run dev
 To change words, click **Edit copy** in the bottom left corner, then click any text. Enter saves it to the
 content file. Push to put it live. The button only shows with `npm run dev`. Its code is in `tools/copy-editor/`.
 
+To remove something or leave Claude a comment, click **Grab elements** while editing, then click any part of the
+page. **Remove** takes it out of the content file, and **Undo** brings it back. Comments show as numbered pins. Tell
+Claude Code "do my comments" when you're ready.
+
 ## Add a case study
 
 Open this repo in Claude Code and say something like:
@@ -27,4 +31,4 @@ Claude follows the rules in `CLAUDE.md`. To do it by hand, copy any file in
 ## Change the look
 
 Colors, fonts and spacing are at the top of `src/styles/global.css`. Change `--primary` and the
-loud color changes on every page except the landing page.
+loud color changes on every page.

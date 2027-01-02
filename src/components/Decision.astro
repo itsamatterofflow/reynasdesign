@@ -1,5 +1,7 @@
 ---
 // One design decision in three columns. The team picks what to build, so the last column is about how it was designed.
+import Points from './Points.astro';
+
 interface Props {
   problem: string;
   other: string; // the option I didn't pick
@@ -7,13 +9,10 @@ interface Props {
   mineTitle?: string;
 }
 const { problem, other, mine, mineTitle = 'what i designed' } = Astro.props;
-const columns = [
-  ['the problem', problem],
-  ['the other option', other],
-  [mineTitle, mine],
-];
 ---
 
-<ul class="decision">
-  {columns.map(([title, text]) => <li><h3>{title}</h3><p>{text}</p></li>)}
-</ul>
+<Points items={[
+  { title: 'the problem', text: problem },
+  { title: 'the other option', text: other },
+  { title: mineTitle, text: mine },
+]} />

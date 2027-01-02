@@ -84,11 +84,10 @@ const projects = defineCollection({
         ...hero,
         short: z.string(), // the name in lists and in "next in ..."
         full: z.string().optional(), // the name on /work/, where it needs more words
-        alsoType: z.string().optional(), // a second `type` for the filters on /work/
         blurb: z.string(), // one sentence on the brand page
         thumb: z.string().optional(), // picture on the brand page, if it isn't the cover
         thumbLabel: z.string().optional(),
-        button, // the primary button. The second one links the short and long pages.
+        button: button.optional(), // the primary button. Another one always links the short and long pages.
         next: z.object({ cue: z.string().optional(), brand: z.string().optional(), project: z.string().optional() }).optional(), // changes the words over the next project. brand or project: sends people there instead
         whole: z.string(), // what the long page adds, under "want the whole story?"
       })

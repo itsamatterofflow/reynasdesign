@@ -9,10 +9,10 @@ interface Props {
 const { stories, min = 340 } = Astro.props;
 ---
 
-<ul class="user-stories" style={`--min: ${min}px`}>
+<ul class="boxes user-stories" style={`--min: ${min}px`}>
   {stories.map((s) => (
     <li>
-      {s.area && <p class="user-stories__area">{s.area}</p>}
+      {s.area && <mark>{s.area}</mark>}
       <h3>{s.title}</h3>
       <p>As <strong>{s.who}</strong>, I want to {s.want}, so {s.so}.</p>
       <div class="user-stories__done">

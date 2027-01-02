@@ -7,11 +7,11 @@ interface Props {
 }
 ---
 
-<div class:list={['steps', Astro.props.small && 'steps--small']}>
+<ul class:list={['boxes steps', Astro.props.small && 'steps--small']}>
   {Astro.props.lists.map((l) => (
-    <div>
+    <li>
       <h3>{l.title}</h3>
       {l.bullets ? <ul>{l.steps.map((s) => <li>{s}</li>)}</ul> : <ol>{l.steps.map((s) => <li>{s}</li>)}</ol>}
-    </div>
+    </li>
   ))}
-</div>
+</ul>

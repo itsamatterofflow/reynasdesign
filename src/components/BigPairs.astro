@@ -7,5 +7,5 @@ interface Props {
 ---
 
 <ul class:list={['big-pairs', Astro.props.stacked && 'big-pairs--stacked']}>
-  {Astro.props.items.map((i) => <li><strong>{i.title}</strong><span>{i.text}</span></li>)}
+  {Astro.props.items.map((i) => <li><h3>{i.title}</h3><p>{i.text}</p></li>)}
 </ul>

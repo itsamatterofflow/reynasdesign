@@ -4,7 +4,7 @@ tagline: Amber, a writing app for novelists. I built the brand from an existing 
 order: 2
 workOrder: [amber-ai-amber, amber-ai-system, amber-ai-brand, amber-ai-website]
 relationship: Client
-myRole: "Lead product designer for brand, design system, desktop and mobile product, and the React prototype"
+myRole: "Lead product designer for brand, design system, and desktop and mobile product"
 logo: /brands/amber-ai/branding/app-icon.png
 accent: '#F07C00'
 cover: /brands/amber-ai/product/cover.jpg
@@ -22,6 +22,6 @@ page:
     - { label: see the system, href: /work/amber-ai-system/ }
   stats:
     - { value: '7', label: 'must-haves, cut from a long list' }
-    - { value: '12', label: 'components, designed and coded' }
+    - { value: '12', label: 'components, every state' }
     - { value: '3', label: places to write }
 ---

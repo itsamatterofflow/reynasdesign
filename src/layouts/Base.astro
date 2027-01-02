@@ -1,5 +1,5 @@
 ---
-// The page shell: head, header, main and footer. `home` is the landing page, which has its own foot.
+// The page shell: head, header, main and footer. Every page uses it, so they all look the same.
 import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -9,7 +9,6 @@ interface Props {
   title: string;
   description?: string;
   fonts?: string; // extra Google Fonts families
-  home?: boolean;
   next?: { cue: string; name: string; href: string; image: string };
   slim?: boolean; // only links in the footer, for a page that already ends with how to reach me
 }
@@ -17,7 +16,6 @@ const {
   title,
   description = 'Reyna Perez, product designer and design systems builder.',
   fonts,
-  home = false,
   next,
   slim = false,
 } = Astro.props;
@@ -36,10 +34,10 @@ const families = ['Archivo:wdth,wght@100..125,400..900', fonts].filter(Boolean).
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href={`https://fonts.googleapis.com/css2?family=${families}&display=swap`} rel="stylesheet" />
   </head>
-  <body class={home ? 'landing' : undefined}>
+  <body>
     <a class="skip" href="#main">Skip to content</a>
-    <SiteHeader home={home} />
+    <SiteHeader />
     <main id="main" tabindex="-1"><slot /></main>
-    {!home && <SiteFooter next={next} slim={slim} />}
+    <SiteFooter next={next} slim={slim} />
   </body>
 </html>

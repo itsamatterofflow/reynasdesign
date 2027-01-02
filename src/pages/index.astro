@@ -3,7 +3,11 @@
 // The facts are in pages/home.md. Each row comes from the `home` fields of a project.
 import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Frame from '../components/Frame.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
 import { projectHref, brandHref } from '../lib/content';
+import { linkedin } from '../lib/site';
 import { url } from '../lib/url';
 
 const page = (await getEntry('pages', 'home'))!.data;
@@ -12,26 +16,28 @@ const rows = (await getCollection('projects', (p) => p.data.home && !p.data.hidd
 const kinds: Record<string, string> = { 'Design System': 'Design system', Marketing: 'Website' };
 ---
 
-<Base title={page.title} fonts="Schibsted+Grotesk:wght@400..900" home>
-  <h1>{page.headline}</h1>
-  <dl class="facts">
-    {page.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
-  </dl>
-  <section aria-labelledby="projects">
-    <h2 class="scan__title" id="projects">{page.projects}</h2>
-    {rows.map((p) => {
-      const { name, role, status, image, href: elsewhere } = p.data.home!;
-      // A planned project has no page yet, so its row goes to the brand page
-      const href = elsewhere ?? (p.data.status === 'published' ? projectHref(p) : brandHref(p.data.brand));
-      return (
-        <a class="scan__row" href={url(href)}>
-          <img src={url(image)} alt="" />
-          <h3 class="scan__name">{name}</h3>
-          <p class="scan__line">{kinds[p.data.type] ?? p.data.type}<span>{role}</span></p>
-          <p class:list={['scan__status', status === 'Shipped' && 'is-shipped']}>{status}</p>
-          <p class="scan__more">Read more <span aria-hidden="true">→</span></p>
-        </a>
-      );
-    })}
-  </section>
+<Base title={page.title}>
+  <Hero name={page.headline} facts={page.facts} buttons={[{ label: 'see resume', href: '/resume/' }, { label: 'linkedin', href: linkedin }]} />
+  <div class="flow">
+    <Section title={page.projects}>
+      <ul class="scan">
+        {rows.map((p) => {
+          const { name, role, status, image, href: elsewhere } = p.data.home!;
+          // A planned project has no page yet, so its row goes to the brand page
+          const href = elsewhere ?? (p.data.status === 'published' ? projectHref(p) : brandHref(p.data.brand));
+          return (
+            <li>
+              <a class="scan__row" href={url(href)}>
+                <Frame src={image} label="" />
+                <h3>{name}</h3>
+                <p class="scan__line">{kinds[p.data.type] ?? p.data.type}<span>{role}</span></p>
+                <p class="scan__status">{status === 'Shipped' ? <mark>{status}</mark> : status}</p>
+                <span class="button button--small">read it</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </Section>
+  </div>
 </Base>

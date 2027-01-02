@@ -35,9 +35,9 @@ Lead with the reason. Decision is the main part of a short page.
 
 <Section>
 
-### Rules
+### Points, big
 
-  <Rules items={[
+  <Points big items={[
     { title: 'amplitude', text: 'Powerful, and hard to use if you’re not technical.' },
     { title: 'mixpanel', text: 'Easier, but still built around events.' },
     { title: 'firebase', text: 'Leans toward mobile and marketing.' },
@@ -84,28 +84,18 @@ Lead with the reason. Decision is the main part of a short page.
 ### People
 
   <People items={[
-    { name: 'maria', role: 'Electrical engineer. Admin in Sidekick.', about: 'She designs one subsystem in detail. Two years in, with no MBSE product knowledge.', wants: 'Clear tasks and clear requirements.', dislikes: 'MBSE jargon, documentation tasks and too many owners touching her work.' },
-    { name: 'john', role: 'Program manager. Editor in Sidekick.', about: 'He’s technical, but focused on cost, schedule and people. Three years in, with some MBSE knowledge.', wants: 'Short, clear reports and success he can measure.', dislikes: 'Schedule slips, long meetings and teams that don’t talk to each other.' },
-  ]} />
-</Section>
-
-<Section>
-
-### Personas
-
-  <Personas people={[
   {
     name: 'jordan',
     role: 'Runs social media for a few local brands',
     quote: 'I didn’t know if I had to sign up first or just paste my link.',
-    wants: 'Wants a short link that fits in a bio and sounds right out loud.',
+    wants: 'A short link that fits in a bio and sounds right out loud.',
     pays: 'Not at first. Then $99 a year, once a link proves it works.',
   },
   {
     name: 'maya',
     role: 'Owns a small chocolate shop',
     quote: 'If that word is mine, I want to know what it costs to keep it.',
-    wants: 'Wants one word for flyers and radio ads, and no surprise fees.',
+    wants: 'One word for flyers and radio ads, and no surprise fees.',
     pays: 'Yes. And $999 a year for a short word like slink.com/cafe.',
   },
 ]} />
@@ -275,7 +265,7 @@ The box and the button still come first, and the sections keep their order.
     ] },
     { name: 'a live demo as a stage', stages: [
       { name: 'before', src: '/brands/appfit/product/original-dashboard.jpg', label: 'The old AppFit summary page', note: 'Before.' },
-      { name: 'after', demo: { src: 'https://itsamatterofflow.github.io/appfit-prototype/summary?demo=oneYear', title: 'AppFit dashboard, live demo', height: 820 } },
+      { name: 'after', demo: { src: 'https://itsamatterofflow.github.io/appfit-prototype/summary?demo=oneYear', title: 'AppFit dashboard, live demo' } },
     ] },
   ]} />
 </Section>
@@ -393,7 +383,7 @@ LiveDemo is a prototype in a frame. BuiltDemo runs inside the page.
 
 ### BuiltDemo
 
-  <BuiltDemo name="appfit" part="Parts" height={554} phoneHeight={818} note="This is a demo I made for my portfolio, not the shipped product, and every number is made up." />
+  <BuiltDemo name="appfit" part="Parts" title="AppFit parts in every state, live demo" note="This is a demo I made for my portfolio, not the shipped product, and every number is made up." />
 </Section>
 
 <Section title="brand and system">
@@ -423,20 +413,6 @@ For brand and design system pages.
     { token: 'primary', light: '#4152D8', dark: '#63B6FF', use: 'Buttons, links, charts' },
     { token: 'secondary', light: '#00AB5A', dark: '#13E27F', use: 'AppFit’s green' },
     { token: 'surface', light: '#FFFFFF', dark: '#1C1C2C', use: 'Cards' },
-  ]} />
-</Section>
-
-<Section>
-
-### TokenRows
-
-  <TokenRows items={[
-    { color: 'blue 110', hex: '#0798E8', token: 'primary', use: 'Key actions, links', sample: 'Create Review', fill: '#111' },
-    { color: 'blue 130', hex: '#097AB8', token: 'primary container', use: 'Hover', sample: 'Create Review', fill: '#fff' },
-    { color: 'gray 180', hex: '#2B2E30', token: 'on surface', use: 'Body text', sample: 'Select an entity to see a view.' },
-    { color: 'gray 130', hex: '#70797E', token: 'on surface variant', use: 'Secondary text', sample: 'Modified by John Smith' },
-    { color: 'red 100', hex: '#D31145', token: 'error', use: 'Errors', sample: 'This field is required.' },
-    { color: 'yellow 100', hex: '#FFD800', token: 'warning', use: 'Warnings', sample: 'Warning', fill: '#111' },
   ]} />
 </Section>
 

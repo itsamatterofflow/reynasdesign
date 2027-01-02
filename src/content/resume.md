@@ -1,8 +1,8 @@
 Product designer with 8+ years in B2B SaaS, enterprise tools, mobile and web. Most of my work sits where UX meets code: I run the interviews, design the flows and build the prototypes engineers ship from. I also bring a branding and marketing background, from logos and style guides to trade show signage.
 
-## Experience
+## experience
 
-### Senior Product Designer, Zuken Vitech
+### senior product designer, zuken vitech
 
 Jan 2024 to present. Remote
 
@@ -22,7 +22,7 @@ Jan 2024 to present. Remote
 - Got priority features tested before they were built by prototyping them with Claude Code for Product Owners and engineers, and shipped Blazor front-end code through engineering review.
 - Kept the brand consistent across website updates, event and social graphics, print, trade show signage, tablecloths, stickers and video.
 
-### Product Designer, SoFriendly
+### product designer, sofriendly
 
 May 2018 to present. Greater Orlando
 
@@ -33,7 +33,7 @@ May 2018 to present. Greater Orlando
 - Built accessibility and usability testing into client work.
 - Led workshops on building in Webflow, reviewed design work and mentored other designers.
 
-### Adjunct Professor, Valencia College
+### adjunct professor, valencia college
 
 May 2020 to present. Part-time
 
@@ -46,7 +46,7 @@ May 2020 to present. Part-time
 - Prepared students for design and front-end careers by mentoring them on portfolios and case study writing.
 - Kept courses current each term by bringing in the tools and workflows I use in my own work.
 
-### UI/UX Designer, Uptech Studio
+### ui/ux designer, uptech studio
 
 Nov 2022 to Sep 2023. Remote
 
@@ -61,7 +61,7 @@ Nov 2022 to Sep 2023. Remote
 - Designed and coded emails for client apps, including a banking app.
 - Added new screens to a fintech app that helps athletes earn money.
 
-### User Experience Lead, Yac
+### user experience lead, yac
 
 Nov 2018 to Apr 2022
 
@@ -72,7 +72,7 @@ Nov 2018 to Apr 2022
 - Designed and built the Webflow site and event landing pages, and launched 30+ blog posts.
 - Used Hotjar, Google SEO tools and PageSpeed to find and fix what slowed website visitors down.
 
-## Skills
+## skills
 
 **UX and Product:** Product Design, User Research, User Interviews, Usability Testing, A/B Testing, Surveys, Competitive Analysis, Heuristic Evaluation, Personas, Information Architecture, User Flows, Wireframing, Prototyping, Interaction Design, Accessibility (WCAG 2.1 AA), Design Systems, Design Tokens
 
@@ -82,9 +82,9 @@ Nov 2018 to Apr 2022
 
 **Leadership and Teaching:** Cross-Functional Collaboration, Stakeholder Management, Hiring, Agile, Mentoring, Critique, Curriculum Design
 
-## Education
+## education
 
-### Valencia College
+### valencia college
 
 Orlando, Florida
 

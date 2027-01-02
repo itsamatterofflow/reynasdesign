@@ -10,7 +10,7 @@ coverLabel: AppFit summary page led by one large chart
 fonts: DM+Sans:opsz,wght@9..40,300..700
 home:
   order: 6
-  name: Analytics for Product Management Teams
+  name: analytics for product management teams
   role: UI/UX Designer
   status: Shipped
   image: /brands/appfit/product/cover.jpg
@@ -22,16 +22,13 @@ page:
   blurb: One number first, with the detail one click away.
   facts:
     - { label: role, value: UI/UX Designer }
-    - { label: PM chose, value: What to build }
-    - { label: i chose, value: How it looks and works }
     - { label: status, value: Shipped, mark: true }
     - { label: time, value: 6 months }
     - { label: team, value: '5 people, for', brand: true }
-  button: { label: try it live, href: https://itsamatterofflow.github.io/appfit-prototype/ }
   stats:
-    - { value: '5', label: product managers interviewed }
-    - { value: '1', label: number up front }
-    - { value: 1 click, label: to get the detail }
+    - { value: Simpler, label: 'setup, said most people who tested it' }
+    - { value: '5', label: quick questions in place of a long setup form }
+    - { value: '3', label: 'platforms shipped: Android, iPhone and web' }
   next: { project: appfit-design-system }
   whole: The gap in the market, the phone version and the website.
 ---
@@ -53,13 +50,27 @@ I interviewed five of them, ages 35 to 50, from entry level to 10+ years in. New
   <Decision
     problem="Every card on the old page looked the same, so nothing stood out."
     other="Restyle the cards and keep them all equal."
-    mine="The team’s focus sits on top, and one metric gets the big chart. The rest waits below, one click from the detail."
+    mine="The team’s focus sits on top, and one metric gets the big chart. The rest waits below."
   />
   <ScreenTabs label="AppFit summary" pages={[
     { name: 'summary', stages: [
       { name: 'before', src: '/brands/appfit/product/original-dashboard.jpg', label: 'The old weekly summary: a stack of matching cards on dark blue', note: 'Before: where do you look?' },
       { name: 'wireframe', src: '/brands/appfit/product/summary-wireframe.jpg', label: 'Gray wireframe of the summary page with a large block for focused metrics and notes on each part', note: 'Planned in gray first.' },
-      { name: 'after', demo: { src: 'https://itsamatterofflow.github.io/appfit-prototype/summary?demo=oneYear', title: 'AppFit dashboard, live demo', height: 820, tip: 'Open the Demo button to jump from day one to a full year.', note: 'This is a demo I made for my portfolio, not the shipped product, and every number is made up.' } },
+      { name: 'after', demo: { src: 'https://itsamatterofflow.github.io/appfit-prototype/summary?demo=oneYear', title: 'AppFit dashboard, live demo', tip: 'Open the Demo button to jump from day one to a full year.', note: 'This is a demo I made for my portfolio, not the shipped product, and every number is made up.' } },
+    ] },
+  ]} />
+</Section>
+
+<Section title="moving the detail to its own page">
+  <Decision
+    problem="Newer product managers needed it simple. Senior ones needed the full picture before they’d trust a number."
+    other="Fit every chart and table on the summary page."
+    mine="Each metric gets its own page, one click away. The trend comes first, then the total for every week below it."
+  />
+  <ScreenTabs label="AppFit metric details" pages={[
+    { name: 'metric details', stages: [
+      { name: 'wireframe', src: '/brands/appfit/product/metric-detail-wireframe.jpg', label: 'Gray wireframe of a metric’s page: the total, a trend chart, the breakdown, and notes on what viewers and editors can do', note: 'Planned in gray first, with what viewers and editors can each do.' },
+      { name: 'after', src: '/brands/appfit/product/metric-details.jpg', label: 'New Installs page with a 12-week bar chart and a table of weekly totals', note: 'After: twelve weeks in one chart, with the totals below.' },
     ] },
   ]} />
 </Section>
@@ -70,16 +81,14 @@ I interviewed five of them, ages 35 to 50, from entry level to 10+ years in. New
     other="Keep the form and write better tips."
     mine="Five quick questions in place of the form. A checklist stays put (connect data, map events, invite team, finalize), and every field shows a sample."
   />
+  <Frame src="/brands/appfit/product/onboarding.jpg" label="Setup page with a company name field and five questions answered by tapping a choice" caption="Five questions, answered with taps. Only the company name is typed." />
 </Section>
 
-<Section title="building a working prototype">
-  <Decision
-    problem="Still screens can’t show what a year of data looks like."
-    other="Stop at the Figma screens."
-    mineTitle="what i built"
-    mine="A working React version that jumps from your first visit to one day, one week and one year. Every form, loading state and error works."
-  />
-  <BuiltDemo name="appfit" part="OverTime" height={1089} phoneHeight={1441} note="A small piece of it, right here. This is a demo I made for my portfolio, not the shipped product, and every number is made up." />
+<Section title="try the dashboard over time">
+
+A dashboard looks different on day one than it does after months of data. Move through time to see it fill up.
+
+  <BuiltDemo name="appfit" part="OverTime" title="AppFit metrics page over time, live demo" note="This is a demo I made for my portfolio, not the shipped product, and every number is made up." />
   <Button label="try the whole thing" href="https://itsamatterofflow.github.io/appfit-prototype/" />
 </Section>
 

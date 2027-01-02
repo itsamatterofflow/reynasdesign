@@ -1,11 +1,38 @@
 ---
 // Atomic Design in five drawings, from the smallest part to a full page. The words come from items, in that order.
+// flow makes it one graphic, with simple symbols and arrows.
 interface Props {
   items: { title: string; text: string }[];
+  flow?: boolean;
 }
-const { items } = Astro.props;
+const { items, flow = false } = Astro.props;
+
+// Symbols for flow, drawn in a 150 by 150 box
+const star = (x: number, y: number, r: number, color = '#111') =>
+  `<path d="${[0, 72, 144, 216, 288].map((a) => `M${x} ${y}L${(x + r * Math.sin((a * Math.PI) / 180)).toFixed(1)} ${(y - r * Math.cos((a * Math.PI) / 180)).toFixed(1)}`).join('')}" stroke="${color}" stroke-width="${(r * 0.36).toFixed(1)}" fill="none"/>`;
+const circle = (x: number, y: number, r: number) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#111"/><circle class="loud" cx="${x}" cy="${y}" r="${r * 0.68}"/>${star(x, y, r * 0.46)}`;
+const dot = (x: number, y: number) => `<circle class="loud" cx="${x}" cy="${y}" r="9"/><circle cx="${x}" cy="${y}" r="3.5" fill="#111"/>`;
+const symbols = [
+  circle(75, 78, 58) + '<circle class="loud" cx="122" cy="28" r="12" stroke="#111" stroke-width="5"/>',
+  '<path d="M75 44L36 106H114Z" fill="none" stroke="#111" stroke-width="12"/><path d="M75 44L36 106H114Z" fill="none" class="loud-line" stroke-width="4"/>' + circle(75, 40, 29) + circle(35, 108, 29) + circle(115, 108, 29),
+  '<rect x="5" y="22" width="140" height="108" fill="#111"/><path d="M28 46H122M28 76H122M28 106H122M28 46V106M59 46V106M91 46V106M122 46V106" class="loud-line" fill="none" stroke-width="2" stroke-dasharray="5 4"/>' +
+    [46, 76, 106].flatMap((y) => [28, 59, 91, 122].map((x) => dot(x, y))).join(''),
+  '<g fill="none" stroke="#111" stroke-width="3" stroke-dasharray="7 5"><path d="M42 8H134V126" stroke="#8a877c"/><rect x="16" y="20" width="104" height="122"/><rect x="30" y="34" width="52" height="13"/><rect x="30" y="58" width="76" height="38"/><path d="M30 110H106M30 124H84"/></g>',
+  '<rect class="loud" x="38" y="8" width="98" height="120" stroke="#111" stroke-width="4"/><rect x="14" y="20" width="104" height="124" fill="#111"/><rect class="loud" x="28" y="34" width="52" height="13"/><rect x="28" y="57" width="76" height="38" fill="#fff"/><path d="M28 107H104M28 118H84" stroke="#8a877c" stroke-width="4"/><rect class="loud" x="28" y="127" width="34" height="9"/>',
+];
 ---
 
+{flow ? (
+  <ol class="atoms atoms--flow">
+    {items.map((item, i) => (
+      <li>
+        <svg aria-hidden="true" viewBox="0 0 150 150" set:html={symbols[i]} />
+        <h3>{item.title}</h3>
+        <p>{item.text}</p>
+      </li>
+    ))}
+  </ol>
+) : (
 <ol class="atoms">
   <li>
     <svg aria-hidden="true" viewBox="0 0 240 200"><circle class="loud" cx="76" cy="62" r="24" /><text x="136" y="78" font-size="44" font-weight="800" fill="#111">Aa</text><rect x="40" y="118" width="72" height="36" fill="#111" /><path d="M142 136l12 12 26-28" fill="none" stroke="#111" stroke-width="7" /></svg>
@@ -33,3 +60,4 @@ const { items } = Astro.props;
     <p>{items[4].text}</p>
   </li>
 </ol>
+)}

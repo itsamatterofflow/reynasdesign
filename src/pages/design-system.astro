@@ -1,13 +1,12 @@
 ---
 // Every component, live. The examples are in docs/case-study-template.mdx, so the page and the template never drift.
 import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
 import { Content } from '../../docs/case-study-template.mdx';
 import { mdxComponents } from '../components/mdx';
 ---
 
 <Base title="Design system" description="The parts this portfolio is built from." fonts="Instrument+Sans:wght@400..700&family=Mulish:wght@400;700&family=Poppins:wght@700&family=DM+Sans:opsz,wght@9..40,300..700">
-  <div class="work">
-    <h1 class="giant">the parts</h1>
-  </div>
+  <Hero name="the parts" />
   <div class="flow"><Content components={mdxComponents} /></div>
 </Base>

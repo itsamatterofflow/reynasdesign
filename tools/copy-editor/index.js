@@ -1,19 +1,22 @@
 // Edit the site's words in the browser, with `npm run dev` only. Never part of the live site.
 // client.js turns clicked text into a field. This file finds that text in the source and saves it.
+// grab.js is the part where you grab an element. remove.js takes it out of the source, comments.js keeps notes for Claude.
 import fs from 'node:fs';
 import path from 'node:path';
+import { remove, undo } from './remove.js';
+import { listComments, addComment, deleteComment } from './comments.js';
 
-const CONTENT = 'src/content';
+export const CONTENT = 'src/content';
 const CODE = ['src/pages', 'src/components', 'src/layouts'];
 // Settings, not words. Changing one could break a page.
 const SETTINGS = new Set('id src href image cover photo logo thumb brand type alsoType order icon ratio min height width demo builtOn fonts project accent replaces class'.split(' '));
 
-const list = (dir, ext) =>
+export const list = (dir, ext) =>
   fs.readdirSync(dir, { recursive: true }).filter((f) => ext.test(f)).map((f) => path.join(dir, f));
 
 // The files a text most likely comes from. `link` is the link it sits in, which can show another project's words.
 // `top` is the top of a project page: its words are in the short page's file, even on the long page.
-function filesFor({ page, link, top }, all) {
+export function filesFor({ page, link, top }, all) {
   const fileOf = (p) => {
     const [, kind, id] = p?.match(/\/(work|brands)\/([^/]+)/) ?? [];
     return kind && `${kind === 'work' ? 'projects' : 'brands'}/${id}.`;
@@ -65,7 +68,7 @@ function kindOf(file, source, start, end) {
   if (/(^|[>*_`[)}]|^\s*(#+|[-+]|\d+\.))\s*$/.test(before) && /^\s*($|[<*_`[\]{])/.test(after)) return code ? 'html' : 'markdown';
 }
 
-function findAll(files, text) {
+export function findAll(files, text) {
   return files.flatMap((file) => {
     const source = fs.readFileSync(file, 'utf8');
     return [...source.matchAll(pattern(text))].flatMap((m) => {
@@ -79,7 +82,7 @@ function findAll(files, text) {
 }
 
 // When the same words are in several spots, the right one sits near the same neighbors as on the page.
-function closest(spots, before, after) {
+export function closest(spots, before, after) {
   const files = [...new Set(spots.map((s) => s.file))];
   const near = [...before.map((t) => [t, -1]), ...after.map((t) => [t, 1])].map(([t, side]) => [findAll(files, t), side]);
   const scored = spots
@@ -130,6 +133,8 @@ export function save({ old, text, before = [], after = [], pick, ...where }) {
   return { saved: `${spot.file.replace('src/', '')}:${spot.line}` };
 }
 
+const actions = { save, remove, undo, listComments, addComment, deleteComment };
+
 export default function copyEditor() {
   return {
     name: 'copy-editor',
@@ -145,7 +150,8 @@ export default function copyEditor() {
           try {
             let body = '';
             for await (const chunk of req.setEncoding('utf8')) body += chunk;
-            result = save(JSON.parse(body));
+            const { action = 'save', ...details } = JSON.parse(body);
+            result = await actions[action](details);
           } catch (e) {
             result = { error: e.message };
           }

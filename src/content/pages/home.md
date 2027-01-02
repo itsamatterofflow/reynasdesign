@@ -1,11 +1,11 @@
 ---
 title: Reyna Perez
-headline: Product Designer who codes.
+headline: product designer who codes.
 facts:
-  - { label: Experience, value: 8+ years }
-  - { label: Now, value: UI/UX designer and developer at Vitech }
-  - { label: Best at, value: Design systems and complex products }
-  - { label: Codes in, value: 'React, Storybook, HTML, CSS and Sass' }
-  - { label: Where, value: 'DeLand, Florida. Remote, or on-site near Orlando' }
-projects: Seven projects
+  - { label: experience, value: 8+ years }
+  - { label: now, value: UI/UX designer and developer at Vitech }
+  - { label: best at, value: Design systems and complex products }
+  - { label: codes in, value: 'React, Storybook, HTML, CSS and Sass' }
+  - { label: where, value: 'DeLand, Florida. Remote, or on-site near Orlando' }
+projects: seven projects
 ---

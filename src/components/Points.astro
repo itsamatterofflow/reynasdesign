@@ -1,12 +1,14 @@
 ---
 // Short points in columns, each under a black rule. min is the narrowest column.
+// big is for rules or principles: two columns of bigger type.
 interface Props {
   items: { title: string; text: string }[];
   min?: number;
+  big?: boolean;
 }
-const { items, min = 290 } = Astro.props;
+const { items, big = false, min = big ? 420 : 290 } = Astro.props;
 ---
 
-<ul class="points" style={`--min: ${min}px`}>
+<ul class:list={['points', big && 'points--big']} style={`--min: ${min}px`}>
   {items.map((i) => <li><h3>{i.title}</h3><p>{i.text}</p></li>)}
 </ul>

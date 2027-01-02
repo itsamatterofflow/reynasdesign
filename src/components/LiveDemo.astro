@@ -1,5 +1,7 @@
 ---
-// A prototype running in a frame. It loads when you scroll near it, at a fixed height so the page doesn't jump.
+// A prototype running in a frame. It loads when you scroll near it, as tall as --demo-height in global.css.
+import Button from './Button.astro';
+import Note from './Note.astro';
 import { url } from '../lib/url';
 
 interface Props {
@@ -7,18 +9,16 @@ interface Props {
   title: string;
   tip?: string; // what to try, above the demo
   note?: string;
-  height?: number;
-  button?: string | boolean; // a big button in place of the link. Write its words, or leave it as "open full screen"
+  button?: string; // the words on the button that opens it by itself
 }
-const { src, title, tip, note = 'This is a demo I made for my portfolio, not the shipped product. Nothing you type is sent anywhere.', height = 760, button = false } = Astro.props;
+const { src, title, tip, note = 'This is a demo I made for my portfolio, not the shipped product. Nothing you type is sent anywhere.', button = 'open full screen' } = Astro.props;
 ---
 
 <div class="demo">
   {tip && <p class="demo__tip">{tip}</p>}
-  <div class="frame"><iframe src={url(src)} title={title} loading="lazy" data-live-demo style={`--height: ${height}px`}></iframe></div>
-  {button && <p class="action"><a class="button" href={url(src)}>{button === true ? 'open full screen' : button}</a></p>}
-  <p class="small-print">{note}</p>
-  {!button && <a class="demo__link" href={url(src)}>open the demo</a>}
+  <div class="frame"><iframe src={url(src)} title={title} loading="lazy" data-live-demo></iframe></div>
+  <Note>{note}</Note>
+  <Button small href={src} label={button} />
 </div>
 
 <script>

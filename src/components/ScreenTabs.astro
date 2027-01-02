@@ -9,7 +9,7 @@ interface Stage {
   src?: string;
   label?: string; // alt text
   note?: string; // what changed and why
-  demo?: { src: string; title: string; tip?: string; note?: string; height?: number }; // a working prototype in place of the picture
+  demo?: { src: string; title: string; tip?: string; note?: string }; // a working prototype in place of the picture
 }
 interface Props {
   label: string; // names the tabs for screen readers
@@ -33,7 +33,7 @@ const tabs = pages.length > 1;
   )}
   {pages.map((p, i) => (
     <div class="screen-tabs__page" id={`${id}-${i}`} role={tabs ? 'tabpanel' : undefined} aria-labelledby={tabs ? `${id}-tab-${i}` : undefined} hidden={i !== 0}>
-      <div class="screen-tabs__switch" role="group" aria-label={`${p.name}: design stage`}>
+      <div class="switch" role="group" aria-label={`${p.name}: design stage`}>
         {p.stages.map((s, j) => <button type="button" aria-pressed={String(j === p.stages.length - 1)}>{s.name}</button>)}
       </div>
       {p.stages.map((s, j) => (
@@ -67,7 +67,7 @@ const tabs = pages.length > 1;
       });
     });
     pages.forEach((page) => {
-      const buttons = [...page.querySelectorAll<HTMLButtonElement>('.screen-tabs__switch button')];
+      const buttons = [...page.querySelectorAll<HTMLButtonElement>('.switch button')];
       const stages = [...page.querySelectorAll<HTMLElement>('.screen-tabs__stage')];
       buttons.forEach((b, i) =>
         b.addEventListener('click', () => {

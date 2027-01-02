@@ -25,22 +25,23 @@ export async function getNewPages() {
   return (await getAllProjects()).filter((p) => p.data.status === 'published' && p.data.page && (preview || !p.data.replaces));
 }
 
-// The words and picture for a project's card on its brand page
+// The words, picture and link for a project on its brand page and on /work/
 export async function getCard(project: Project) {
   const waiting = (await getAllProjects()).find((p) => p.data.replaces === project.id);
-  const { page, title, headline, cover, coverLabel, type } = (waiting ?? project).data;
+  const { page, title, headline, cover, coverLabel } = (waiting ?? project).data;
   return {
     name: page?.short ?? title,
     full: page?.full ?? page?.short ?? title,
-    types: [type, page?.alsoType].filter(Boolean),
     blurb: page?.blurb ?? headline,
     image: page?.thumb ?? cover!,
-    imageLabel: page?.thumbLabel ?? coverLabel,
+    imageLabel: page?.thumbLabel ?? coverLabel!,
+    href: projectHref(project),
   };
 }
 
+// A brand's published projects, in the order of its journey
 export async function getBrandProjects(brand: string) {
-  return (await getProjects()).filter((p) => p.data.brand === brand);
+  return (await getProjects()).filter((p) => p.data.brand === brand && p.data.status === 'published');
 }
 
 export const projectHref = (p: Project) => `/work/${p.id}/`;
@@ -49,7 +50,7 @@ export const brandHref = (id: string) => `/brands/${id}/`;
 
 // The project after this one in its brand, unless the page picks another. The last one goes back to the first.
 export async function getNextProject(project: Project) {
-  const all = (await getBrandProjects(project.data.brand)).filter((p) => p.data.status === 'published');
+  const all = await getBrandProjects(project.data.brand);
   const i = all.findIndex((p) => p.id === (project.data.replaces ?? project.id));
   const chosen = all.find((p) => p.id === project.data.page?.next?.project);
   return { next: chosen ?? all[(i + 1) % all.length], isLast: !chosen && i === all.length - 1 };

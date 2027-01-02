@@ -1,13 +1,17 @@
 ---
-// A link that looks like a button. primary is the loud one.
+// A link that looks like a button. primary is the loud one. Text inside goes after the label, for example words only a screen reader needs.
 import { url } from '../lib/url';
 
 interface Props {
   href: string;
   label: string;
   primary?: boolean;
+  wide?: boolean;
+  small?: boolean;
+  quiet?: boolean; // the light ones in the header
+  [attribute: string]: unknown; // anything else goes on the link, like aria-current
 }
-const { href, label, primary = false } = Astro.props;
+const { href, label, primary, wide, small, quiet, ...rest } = Astro.props;
 ---
 
-<p class="action"><a class:list={['button', primary && 'button--primary']} href={url(href)}>{label}</a></p>
+<a class:list={['button', { 'button--primary': primary, 'button--wide': wide, 'button--small': small, 'button--quiet': quiet }]} href={url(href)} {...rest}>{label}<slot /></a>
