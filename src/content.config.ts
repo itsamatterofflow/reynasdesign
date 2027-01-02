@@ -7,7 +7,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-const button = z.object({ label: z.string(), href: z.string() });
+const button = z.object({ label: z.string(), href: z.string(), newTab: z.boolean().optional() });
 // The top of a brand or project page
 const hero = {
   name: z.string(), // the giant word, e.g. "landing page"
@@ -82,13 +82,12 @@ const projects = defineCollection({
     page: z
       .object({
         ...hero,
-        short: z.string(), // the name in lists and in "next in ..."
+        short: z.string(), // the name in lists
         full: z.string().optional(), // the name on /work/, where it needs more words
         blurb: z.string(), // one sentence on the brand page
         thumb: z.string().optional(), // picture on the brand page, if it isn't the cover
         thumbLabel: z.string().optional(),
         button: button.optional(), // the primary button. Another one always links the short and long pages.
-        next: z.object({ cue: z.string().optional(), brand: z.string().optional(), project: z.string().optional() }).optional(), // changes the words over the next project. brand or project: sends people there instead
         whole: z.string(), // what the long page adds, under "want the whole story?"
       })
       .optional(),

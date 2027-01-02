@@ -16,15 +16,17 @@ This is where I started. People pasted a link, hit the sign-up wall and left. I 
   { src: '/brands/slink/onboarding/old/old-8.jpg', label: 'First name, last name, password, terms and a robot check', caption: 'Name, password, terms, robot check' },
 ]} />
 
-<Points min={400} items={[
-  { title: 'Three buttons, no clear next step', text: 'Try for free, add to cart or cancel. A cart, for one free link. This is where most people dropped off.' },
-  { title: 'The link came fourth', text: 'By then you had to remember why you came.' },
-  { title: 'No sense of progress', text: 'Every screen looked the same. “There’s more” didn’t say how much more.' },
-  { title: 'A heavy finish', text: 'Four boxes, terms and a robot check, right when people were ready to quit.' },
-  { title: 'Hard to read', text: 'White words on teal, and small yellow buttons.' },
-]} />
-
 </Section>
+
+<Band>
+  <Points min={400} items={[
+    { title: 'Three buttons, no clear next step', text: 'Try for free, add to cart or cancel. A cart, for one free link. This is where most people dropped off.' },
+    { title: 'The link came fourth', text: 'By then you had to remember why you came.' },
+    { title: 'No sense of progress', text: 'Every screen looked the same. “There’s more” didn’t say how much more.' },
+    { title: 'A heavy finish', text: 'Four boxes, terms and a robot check, right when people were ready to quit.' },
+    { title: 'Hard to read', text: 'White words on teal, and small yellow buttons.' },
+  ]} />
+</Band>
 
 <Section title="changing the order of the steps">
 
@@ -83,10 +85,32 @@ So we’d talk about order and words, not style.
 
 <Section title="the new sign-up">
 
-Here’s the whole thing, from a pasted link to a working one. Watch what happens when a word is taken, and when a short one costs more. You can pause it or jump to any step.
+Here’s the whole thing, from a pasted link to a working one. Watch what happens when a word is taken, and when a short one costs more.
 
-<BuiltDemo name="slink" part="SignUp" title="Slink sign-up, live demo" note="This is a demo I made for my portfolio, not the shipped product. It plays by itself, and nothing you see is sent anywhere." />
+<BuiltDemo name="slink" part="SignUp" title="Slink sign-up, live demo" note="This is a demo I made for my portfolio, not the shipped product. It plays by itself. Click it to pause. Nothing you see is sent anywhere." />
 
-<Button primary href="https://itsamatterofflow.github.io/slink-prototype/" label="try the flow" />
+<Button primary href="https://itsamatterofflow.github.io/slink-prototype/" label="try demo" newTab />
 
+</Section>
+
+<Section title="testing">
+
+Users got four tasks. Here’s what happened with each one.
+
+  <Points cards min={400} items={[
+    { title: '“You have a long link to your menu. Make it easy for customers to remember.”', text: 'Users got to the sign-up page and liked the simple step by step process on the left.' },
+    { title: '“Use ‘this’ word for it.”', text: 'When the error came up, users recovered quickly by typing another name.' },
+    { title: '“Now try a four-letter word.”', text: 'They knew a four-letter word would be special, and they liked the pop-up.' },
+    { title: '“Finish up, then use your shortened link.”', text: 'Users said they’d put it in a Facebook or Instagram post.' },
+  ]} />
+</Section>
+
+<Section title="what users want to see next">
+
+Users asked for a way to show certain Slinks in their social media bio. From what I saw in testing, I’d also add two things.
+
+  <Points items={[
+    { title: 'word ideas', text: 'When a word is taken, suggest a few close ones that are free.' },
+    { title: 'a post preview', text: 'Show how the Slink will look on Facebook or Instagram before you share it.' },
+  ]} />
 </Section>

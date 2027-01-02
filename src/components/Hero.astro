@@ -10,7 +10,7 @@ interface Props {
   line?: string;
   facts?: { label: string; value: string; brand?: boolean; mark?: boolean }[];
   stats?: { value: string; label: string }[];
-  buttons?: { label: string; href: string }[]; // the first one is the loud one
+  buttons?: { label: string; href: string; newTab?: boolean }[]; // the first one is the loud one
   note?: string;
   wide?: boolean; // a 16:9 picture that sits higher
   ratio?: string; // the picture's shape, if it isn't 16:10. It crops around the middle
@@ -34,7 +34,7 @@ const { name, line, facts = [], stats = [], buttons = [], note, wide = false, ra
       ))}
     </dl>}
     {buttons.length > 0 && <div class="buttons">
-      {buttons.map((b, i) => <Button small primary={i === 0} href={b.href} label={b.label} />)}
+      {buttons.map((b, i) => <Button small primary={i === 0} href={b.href} label={b.label} newTab={b.newTab} />)}
     </div>}
     {note && <p class="hero__note">{note}</p>}
   </div>

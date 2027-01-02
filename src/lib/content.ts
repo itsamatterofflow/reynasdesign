@@ -47,11 +47,3 @@ export async function getBrandProjects(brand: string) {
 export const projectHref = (p: Project) => `/work/${p.id}/`;
 export const processHref = (p: Project) => `/work/${p.id}/process/`;
 export const brandHref = (id: string) => `/brands/${id}/`;
-
-// The project after this one in its brand, unless the page picks another. The last one goes back to the first.
-export async function getNextProject(project: Project) {
-  const all = await getBrandProjects(project.data.brand);
-  const i = all.findIndex((p) => p.id === (project.data.replaces ?? project.id));
-  const chosen = all.find((p) => p.id === project.data.page?.next?.project);
-  return { next: chosen ?? all[(i + 1) % all.length], isLast: !chosen && i === all.length - 1 };
-}

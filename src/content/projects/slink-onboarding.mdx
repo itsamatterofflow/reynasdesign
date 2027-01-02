@@ -8,6 +8,12 @@ summary: A sign-up flow that gives people their link first and asks for an accou
 cover: /brands/slink/onboarding/01b.jpg
 coverLabel: Choosing a word for a new Slink
 fonts: Mulish:wght@400..900&family=Poppins:wght@600;700
+home:
+  order: 5
+  name: link shortener for businesses
+  role: UI/UX Designer
+  status: Shipped
+  image: /brands/slink/landing/hero.jpg
 page:
   name: first time user
   short: first time user
@@ -20,7 +26,7 @@ page:
     - { label: status, value: Shipped, mark: true }
     - { label: time, value: 3 weeks }
     - { label: team, value: '2 people, for', brand: true }
-  button: { label: try the flow, href: https://itsamatterofflow.github.io/slink-prototype/ }
+  button: { label: try demo, href: https://itsamatterofflow.github.io/slink-prototype/, newTab: true }
   stats:
     - { value: 8 to 4, label: screens to sign up }
     - { value: '8', label: rules before any drawing }
@@ -54,17 +60,40 @@ The link you came to shorten was the fourth question. Before that, one screen ha
     other="Save that news for the end."
     mine="Both are up front. You see the price before you agree, and the 30 days before you give your email."
   />
+  <Frame center src="/brands/slink/onboarding/premium.jpg" label="A pop-up that says Hey, that’s a Premium Slink! It gives the price, $999 a year, with a box to tick and buttons to go back or continue" caption="Pick a short word and you see the price right away. You can go back and choose a longer one." />
 </Section>
 
 <Section title="the new sign-up">
 
 Here’s the whole thing, from a pasted link to a working one.
 
-  <BuiltDemo name="slink" part="SignUp" title="Slink sign-up, live demo" note="This is a demo I made for my portfolio, not the shipped product. It plays by itself. “Short word” shows the price step." />
+  <BuiltDemo name="slink" part="SignUp" title="Slink sign-up, live demo" note="This is a demo I made for my portfolio, not the shipped product. It plays by itself. Click it to pause." />
+</Section>
+
+<Section title="testing">
+
+Users got four tasks. Here’s what happened with each one.
+
+  <Points cards min={400} items={[
+    { title: '“You have a long link to your menu. Make it easy for customers to remember.”', text: 'Users got to the sign-up page and liked the simple step by step process on the left.' },
+    { title: '“Use ‘this’ word for it.”', text: 'When the error came up, users recovered quickly by typing another name.' },
+    { title: '“Now try a four-letter word.”', text: 'They knew a four-letter word would be special, and they liked the pop-up.' },
+    { title: '“Finish up, then use your shortened link.”', text: 'Users said they’d put it in a Facebook or Instagram post.' },
+  ]} />
 </Section>
 
 <Section title="results">
 
 Four steps and no dead ends. It works with a keyboard, a screen reader and a small phone, and the back button does what you’d expect.
 
+</Section>
+
+<Section title="what users want to see next">
+
+Users asked for a way to show certain Slinks in their social media bio. From what I saw in testing, I’d also add two things.
+
+  <Points items={[
+    { title: 'word ideas', text: 'When a word is taken, suggest a few close ones that are free.' },
+    { title: 'a post preview', text: 'Show how the Slink will look on Facebook or Instagram before you share it.' },
+  ]} />
 </Section>

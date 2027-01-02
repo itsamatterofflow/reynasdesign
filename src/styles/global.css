@@ -642,6 +642,9 @@ figcaption {
   padding-top: 20px;
   border-top: var(--rule);
 }
+.points.boxes li {
+  border-top: 0;
+}
 .points--big h3,
 .scan__row h3 {
   font-size: clamp(27px, 2.6vw, 38px);

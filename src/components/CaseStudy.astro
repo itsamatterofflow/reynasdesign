@@ -5,7 +5,7 @@ import Base from '../layouts/Base.astro';
 import Button from './Button.astro';
 import Hero from './Hero.astro';
 import { mdxComponents } from './mdx';
-import { getBrands, getNextProject, brandHref, projectHref, processHref, type Project } from '../lib/content';
+import { getBrands, brandHref, projectHref, processHref, type Project } from '../lib/content';
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
@@ -17,8 +17,6 @@ const d = project.data;
 const page = d.page!;
 const { Content } = await render(process ?? project);
 const brand = (await getBrands()).find((b) => b.id === d.brand)!;
-const { next, isLast } = await getNextProject(project);
-const toBrand = page.next?.brand ? (await getBrands()).find((b) => b.id === page.next!.brand) : undefined;
 const other = process
   ? { label: 'go back', href: projectHref(project) }
   : { label: 'see full process', href: processHref(project) };
@@ -28,12 +26,6 @@ const other = process
   title={process ? `${d.title}: full process` : d.title}
   description={d.summary}
   fonts={d.fonts}
-  next={{
-    cue: page.next?.cue ?? (isLast ? 'back to the start' : `next in ${brand.data.name.toLowerCase()}`),
-    name: toBrand ? toBrand.data.name.toLowerCase() : (next.data.page?.short ?? next.data.title),
-    href: toBrand ? brandHref(toBrand.id) : projectHref(next),
-    image: toBrand ? toBrand.data.cover! : next.data.cover!,
-  }}
 >
   <Hero
     {...page}
@@ -42,7 +34,10 @@ const other = process
     imageLabel={d.coverLabel!}
     brand={{ name: brand.data.name, href: brandHref(brand.id) }}
   />
-  <div class:list={['flow', process && 'flow--long']}><Content components={mdxComponents} /></div>
+  <div class:list={['flow', process && 'flow--long']}>
+    <Content components={mdxComponents} />
+    {process && <div class="section"><Button href={projectHref(project)} label="see the short version" /></div>}
+  </div>
   {!process && (
     <section class="band story">
       <div>

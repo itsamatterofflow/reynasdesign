@@ -9,9 +9,10 @@ interface Props {
   wide?: boolean;
   small?: boolean;
   quiet?: boolean; // the light ones in the header
+  newTab?: boolean; // opens in a new tab, and tells screen readers so
   [attribute: string]: unknown; // anything else goes on the link, like aria-current
 }
-const { href, label, primary, wide, small, quiet, ...rest } = Astro.props;
+const { href, label, primary, wide, small, quiet, newTab, ...rest } = Astro.props;
 ---
 
-<a class:list={['button', { 'button--primary': primary, 'button--wide': wide, 'button--small': small, 'button--quiet': quiet }]} href={url(href)} {...rest}>{label}<slot /></a>
+<a class:list={['button', { 'button--primary': primary, 'button--wide': wide, 'button--small': small, 'button--quiet': quiet }]} href={url(href)} target={newTab ? '_blank' : undefined} rel={newTab ? 'noopener' : undefined} {...rest}>{label}{newTab && <span class="visually-hidden"> (opens in a new tab)</span>}<slot /></a>

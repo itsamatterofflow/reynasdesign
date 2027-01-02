@@ -31,7 +31,7 @@ run `npm run dev` and open http://localhost:4321/design-system.
 | Long, `/work/<id>/process/` | `src/content/process/<id>.mdx` | Everything: research, competitors, flows, wireframes, testing, what's next. |
 
 Both open with the same top (`<Hero>`), which comes from the `page` fields in the short file. Don't
-write it in the body. The links between the two pages and to the next project are automatic.
+write it in the body. The links between the two pages are automatic.
 
 Section order for the long page. Skip what you don't have: goal, research, findings, competitors,
 structure and flows, design (wireframes, then before and after), testing, results, next. In a design
@@ -68,12 +68,12 @@ The full list of props is at the top of each file in `src/components/`.
 - `<Section title id>` a headline and what goes under it. `id` lets another page link to it.
 - `<Band title stacked>` a gray band across the page.
 - `<Split title flip wide>` text beside a picture. Put a `<Frame slot="picture">` inside. `flip` puts the picture on the left. `wide` gives it more room than the text.
-- `<Button label href primary wide small />` a link as a button. Every button on the site uses it.
+- `<Button label href primary wide small newTab />` a link as a button. `newTab` opens it in a new tab. Every button on the site uses it.
 - `<Note>` small print under a picture or demo.
 
 ### Decisions and findings
 - `<Decision problem other mine mineTitle />` the problem, the option I didn't pick, what I designed. The team decided what to build, so the last column is about how it was designed.
-- `<Points items={[{ title, text }]} min big />` short points in columns. `big` is for rules or principles: two columns of bigger type.
+- `<Points items={[{ title, text }]} min big cards />` short points in columns. `big` is for rules or principles: two columns of bigger type. `cards` puts each one in a gray box, for example test tasks and what happened.
 - `<Rows items={[{ title, text, aside }]} big />` a list with labels on the left.
 - `<Steps lists={[{ title, steps, bullets }]} small />` numbered steps in boxes, for example before and after.
 - `<BigPairs items={[{ title, text }]} stacked />` big lines with short answers. In a Band.
