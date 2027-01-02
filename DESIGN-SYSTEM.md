@@ -92,7 +92,7 @@ The full list of props is at the top of each file in `src/components/`.
 - `<Frame src label caption ratio whole center width scroll eager />` a picture in a gray frame. It crops to 16:10 from the top. `ratio="auto"` shows all of it, and `scroll={600}` shows a tall one in a window that scrolls.
 - `<Frames columns min>` frames or drawings side by side.
 - `<Gallery items={[{ src, label }]} />` many small pictures, like a mood board.
-- `<ScreenTabs label pages={[{ name, stages: [{ name, src, label, note }] }]} ratio />` pages in tabs, each with a before and after switch. The last stage shows first. A stage can be a live demo instead of a picture: `demo: { src, title, tip, note }`. With one page, only the switch shows.
+- `<ScreenTabs label pages={[{ name, stages: [{ name, src, label, note }] }]} ratio />` pages in tabs, each with a before and after switch. The last stage shows first. Add `startFirst` to open on the first one. A stage can be a live demo instead of a picture: `demo: { src, title, tip, note }`. With one page, only the switch shows.
 - `<Slideshow label row slides={[{ src, label, caption, flag: { text, box } }]} />` a flow of screens, one at a time, that open full size. `row` shows them all side by side, for a short flow. `flag` puts a box on the problem: `[left, top, width, height]` in percent.
 - `<Drawing name caption />` an SVG from `src/drawings`. In the file, `class="loud"` follows the primary color and `aria-label` is the alt text.
 - `<Storyboard title text drawings steps />` an interaction, frame by frame, from drawings named `<drawings>-1`, `-2` and so on.

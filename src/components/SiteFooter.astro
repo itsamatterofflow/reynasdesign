@@ -33,8 +33,6 @@ const brands = await getBrands();
     <nav class="site-foot__links" aria-label="Footer">
       <ul>{brands.map((b) => <li><a href={url(brandHref(b.id))}>{b.data.name.toLowerCase()}</a></li>)}</ul>
       <ul>
-        <li><a href={url('/work/')}>all work</a></li>
-        <li><a href={url('/about/')}>about</a></li>
         <li><a href={url('/resume/')}>resume</a></li>
         <li><a href={linkedin}>linkedin</a></li>
       </ul>

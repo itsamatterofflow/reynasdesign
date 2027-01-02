@@ -9,8 +9,6 @@ const here = (page: string) => (Astro.url.pathname.endsWith(page) ? 'page' : und
 <header class="site-head">
   <a class="site-head__name" href={url('/')}><img src={url('/reyna.jpg')} alt="" width="42" height="42" />reyna perez</a>
   <nav aria-label="Main">
-    <Button quiet href="/work/" label="all work" aria-current={here('/work/')} />
-    <Button quiet href="/about/" label="about" aria-current={here('/about/')} />
     <Button quiet href="/resume/" label="resume" aria-current={here('/resume/')} />
     <Button href={`mailto:${email}`} label="hire me" />
   </nav>

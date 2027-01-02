@@ -20,7 +20,7 @@ Work is organized by **brand** (a client, company or product family), and each b
 | A brand | `src/content/brands/<brand>.md` |
 | A case study, short page | `src/content/projects/<project-id>.mdx` |
 | Its long page, `/work/<project-id>/process/` | `src/content/process/<project-id>.mdx` |
-| Words on the landing and About pages | `src/content/pages/home.md` and `about.md` |
+| Words on the landing page | `src/content/pages/home.md` |
 | Its screens | `public/brands/<brand>/<project-short-name>/` |
 | The visual style | `src/styles/global.css` (all tokens at the top) |
 | The design system | `DESIGN-SYSTEM.md`, live at `/design-system` |
@@ -41,8 +41,8 @@ and the Vitech brand. Don't use it for new work. Once those are moved or removed
    - `builtOn` lists project ids it reuses (for example a product built on the design system).
    - `page` is the top of both pages: the giant name, one line, facts, buttons and numbers. A project
      or brand without it isn't in the new look.
-   - `home` puts it on the landing page. On `/work/`, `page.full` changes its name,
-     and `workOrder` in the brand file changes the order.
+   - `home` puts it on the landing page. `page.full` and `workOrder` were for the old
+     `/work/` list, which now sends people home.
    - `status: planned` or `hidden: true` keeps it off the site.
 3. Save real screens as JPEG (quality about 82, max 1440px wide) in the brand's folder.
 4. Write the long page in `src/content/process/` with the same file name.

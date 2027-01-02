@@ -1,6 +1,6 @@
 ---
 // Pages in tabs, each with a switch between design stages, for example before and after.
-// The last stage shows first. With one page there are no tabs, only the switch.
+// The last stage shows first, unless startFirst is set. With one page there are no tabs, only the switch.
 import Frame from './Frame.astro';
 import LiveDemo from './LiveDemo.astro';
 
@@ -15,8 +15,10 @@ interface Props {
   label: string; // names the tabs for screen readers
   pages: { name: string; stages: Stage[] }[];
   ratio?: string;
+  startFirst?: boolean; // open on the first stage, e.g. before
 }
-const { label, pages, ratio = '16 / 10' } = Astro.props;
+const { label, pages, ratio = '16 / 10', startFirst = false } = Astro.props;
+const isOpen = (stages: Stage[], j: number) => j === (startFirst ? 0 : stages.length - 1);
 const id = `tabs-${label.toLowerCase().replace(/[^a-z]+/g, '-')}`;
 const tabs = pages.length > 1;
 ---
@@ -34,10 +36,10 @@ const tabs = pages.length > 1;
   {pages.map((p, i) => (
     <div class="screen-tabs__page" id={`${id}-${i}`} role={tabs ? 'tabpanel' : undefined} aria-labelledby={tabs ? `${id}-tab-${i}` : undefined} hidden={i !== 0}>
       <div class="switch" role="group" aria-label={`${p.name}: design stage`}>
-        {p.stages.map((s, j) => <button type="button" aria-pressed={String(j === p.stages.length - 1)}>{s.name}</button>)}
+        {p.stages.map((s, j) => <button type="button" aria-pressed={String(isOpen(p.stages, j))}>{s.name}</button>)}
       </div>
       {p.stages.map((s, j) => (
-        <div class="screen-tabs__stage" hidden={j !== p.stages.length - 1}>
+        <div class="screen-tabs__stage" hidden={!isOpen(p.stages, j)}>
           {s.demo ? <LiveDemo {...s.demo} /> : <Frame src={s.src!} label={s.label!} caption={s.note} ratio={ratio} />}
         </div>
       ))}

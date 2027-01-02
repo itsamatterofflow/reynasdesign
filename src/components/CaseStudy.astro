@@ -20,7 +20,7 @@ const brand = (await getBrands()).find((b) => b.id === d.brand)!;
 const { next, isLast } = await getNextProject(project);
 const toBrand = page.next?.brand ? (await getBrands()).find((b) => b.id === page.next!.brand) : undefined;
 const other = process
-  ? { label: 'short version', href: projectHref(project) }
+  ? { label: 'go back', href: projectHref(project) }
   : { label: 'see full process', href: processHref(project) };
 ---
 

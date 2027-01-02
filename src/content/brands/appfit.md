@@ -18,7 +18,6 @@ page:
     - { label: team, value: '5 people, agency product' }
   buttons:
     - { label: see the dashboard, href: /work/appfit-product/ }
-    - { label: see the system, href: /work/appfit-design-system/ }
   stats:
     - { value: '5', label: product managers tested it }
     - { value: '11', label: 'components, every state' }
