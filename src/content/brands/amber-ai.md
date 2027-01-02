@@ -20,7 +20,7 @@ page:
   buttons:
     - { label: see the app, href: /work/amber-ai-amber/ }
   stats:
-    - { value: '7', label: 'must-haves, cut from a long list' }
-    - { value: '12', label: 'components, every state' }
-    - { value: '3', label: places to write }
+    - { value: '300', label: 'sign-ups in the first 3 days' }
+    - { value: '195', label: 'active writers in the first 3 days' }
+    - { value: '3', label: 'places to write: Mac, iPhone and web' }
 ---

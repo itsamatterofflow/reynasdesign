@@ -1,7 +1,7 @@
 ---
-// The people a project is for, one gray card each. Leave out what you don't know. Only use a quote if it's real.
+// The people a project is for, one gray card each. Every card has the same five parts, so personas match on every page.
 interface Props {
-  items: { name: string; role: string; quote?: string; about?: string; wants: string; dislikes?: string; pays?: string }[];
+  items: { name: string; role: string; about: string; wants: string; dislikes: string }[];
 }
 ---
 
@@ -10,11 +10,9 @@ interface Props {
     <li>
       <h3>{p.name}</h3>
       <p class="people__role">{p.role}</p>
-      {p.quote && <p class="people__quote">“{p.quote}”</p>}
-      {p.about && <p>{p.about}</p>}
+      <p>{p.about}</p>
       <p><strong>Wants:</strong> {p.wants}</p>
-      {p.dislikes && <p><strong>Dislikes:</strong> {p.dislikes}</p>}
-      {p.pays && <p><strong>Will they pay?</strong> {p.pays}</p>}
+      <p><strong>Dislikes:</strong> {p.dislikes}</p>
     </li>
   ))}
 </ul>

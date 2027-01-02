@@ -1,51 +1,77 @@
 ---
-title: 'PrismLabs: the scan flow'
+title: PrismLabs body scanner
 headline: How do you guide someone who's standing six feet from their phone?
 brand: prismlabs
 type: Product
 order: 1
-summary: A four-step body scan that other apps could drop in, tested until almost everyone got it on the first try.
-tldr:
-  problem: "A body scan only works with the phone six feet away. Once people stepped back, they couldn't read the instructions."
-  did: "I designed a four-step scan flow other apps could drop in, then added voice guidance and much larger text after testing."
-  result: "Tempo released it to 9,000 users. 92% got a good scan on the first try."
-role: UI/UX designer
-timeline: 4 weeks
-team: 4 people, including a product manager and developers
-tools: [Figma]
-coverLabel: PrismLabs scan flow on a phone
+summary: A four-step body scan that other apps can use, with voice and large directions for when you can’t read the screen.
+cover: /brands/prismlabs/cover.jpg
+coverLabel: 'Three PrismLabs screens: placing the phone, lining up your body and the finished 3D body map'
 home:
   order: 7
   name: 3d body scanner mobile app for health & wellness apps
   role: UI/UX Designer
   status: Shipped
   image: /brands/prismlabs/cover.jpg
-  href: /resume/#uiux-designer-uptech-studio # until its case study is ready
-process: [Empathize, Define, Ideate, Prototype, Test]
-metrics:
-  - value: '9,000'
-    label: users at launch
-  - value: '92%'
-    label: scans right on the first try
-  - value: '83%'
-    label: of misses fixed on retry
+page:
+  name: body scanner
+  short: body scanner
+  line: a body scan you can finish from six feet away.
+  blurb: A body scan you can finish from six feet away.
+  facts:
+    - { label: role, value: UI/UX Designer }
+    - { label: PM chose, value: What to build }
+    - { label: i chose, value: How it looks and works }
+    - { label: status, value: Shipped, mark: true }
+    - { label: time, value: 4 weeks }
+    - { label: team, value: '4 people, for', brand: true }
+  stats:
+    - { value: '9,000', label: people had it at launch }
+    - { value: 92%, label: of scans worked the first time }
+    - { value: 83%, label: of the rest worked on the second try }
+  whole: The scan’s six rules, three competitors, the wireframes, light and dark screens, and testing.
 ---
 
-## The constraints
+<Section title="the problem">
 
-The scanner needed four captures, and the tech had firm rules: phone about six feet away at waist height, fitted clothes, good light. My job was to get people through that without a manual.
+PrismLabs turns a phone camera into a full body scanner. To work, the phone has to sit six feet away at waist height. So right when people need the most help, they can’t read the screen.
 
-<Grid cols={4}>
-  <Screen label="Step 1: set up the phone" frame="phone" ratio="9/19" />
-  <Screen label="Step 2: step back" frame="phone" ratio="9/19" />
-  <Screen label="Step 3: front capture" frame="phone" ratio="9/19" />
-  <Screen label="Step 4: side capture" frame="phone" ratio="9/19" />
-</Grid>
+</Section>
 
-## What testing showed
+<Section title="getting people ready before the scan">
+  <Points items={[
+    { title: 'the problem', text: 'The scan has strict rules about clothes, hair, space and where the phone goes. The team couldn’t change them.' },
+    { title: 'what i designed', text: 'A short guide and a checklist that come before the camera opens.' },
+    { title: 'why', text: 'You might be scanning alone, with nobody there to tell you what’s wrong.' },
+  ]} />
+  <Frame src="/brands/prismlabs/scan/prepare-light.jpg" label="Three screens: a welcome form, How Body Mapping Works with four tips, and a checklist above an Open Camera button" caption="The tips come first, then a checklist, then the camera." />
+</Section>
 
-In three moderated sessions, people were fine until they stepped away from the phone. Then they couldn't read the instructions. So we added voice guidance and much larger text between steps.
+<Section title="adding voice and large directions">
+  <Points items={[
+    { title: 'the problem', text: 'In testing, all three people struggled to follow the directions once the phone was six feet away.' },
+    { title: 'what i designed', text: 'Voice instructions, and very large directions between steps.' },
+    { title: 'why', text: 'You can hear a voice from across the room, even when you can’t look at the screen.' },
+  ]} />
+  <Frame ratio="auto" src="/brands/prismlabs/scan/large-directions.jpg" label="Five phone placement screens with large, bold directions and a yellow sound button at the top" caption="One direction at a time, in large type. The sound button is always at the top." />
+</Section>
 
-## Results
+<Section title="matching the PrismLabs brand">
+  <Points items={[
+    { title: 'the problem', text: 'PrismLabs had to sell this scan to other companies, who would put it in their own apps.' },
+    { title: 'what i designed', text: 'Finished screens in PrismLabs’ own style, in light and dark.' },
+    { title: 'why', text: 'It feels like a complete product when they show it to a client.' },
+  ]} />
+  <ScreenTabs label="Light and dark screens" pages={[
+    { name: 'getting ready', stages: [
+      { name: 'light', src: '/brands/prismlabs/scan/prepare-light.jpg', label: 'The welcome, tips and checklist screens in the light theme', note: 'The light theme.' },
+      { name: 'dark', src: '/brands/prismlabs/scan/prepare-dark.jpg', label: 'The welcome, tips and checklist screens in the dark theme', note: 'The dark theme.' },
+    ] },
+  ]} />
+</Section>
 
-The first client, Tempo, released it to 9,000 users. 92% got a good scan on the first try, and most of the rest got it on the second.
+<Section title="results">
+
+Tempo was the first company to use it, and released it to 9,000 people. 92% of scans worked the first time. Of the ones that didn’t, 83% worked on the second try.
+
+</Section>

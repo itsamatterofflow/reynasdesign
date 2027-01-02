@@ -34,7 +34,7 @@ const brands = await getBrands();
       <ul>{brands.map((b) => <li><a href={url(brandHref(b.id))}>{b.data.name.toLowerCase()}</a></li>)}</ul>
       <ul>
         <li><a href={url('/resume/')}>resume</a></li>
-        <li><a href={linkedin}>linkedin</a></li>
+        <li><a href={linkedin} target="_blank" rel="noopener">linkedin<span class="visually-hidden"> (opens in a new tab)</span></a></li>
       </ul>
     </nav>
   </div>

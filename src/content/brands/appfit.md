@@ -19,9 +19,9 @@ page:
   buttons:
     - { label: see the dashboard, href: /work/appfit-product/ }
   stats:
-    - { value: '5', label: product managers tested it }
-    - { value: '11', label: 'components, every state' }
-    - { value: '3', label: 'platforms, one look' }
+    - { value: '5+', label: 'teams paying for it in Q3' }
+    - { value: 'More', label: 'active users stayed' }
+    - { value: '3', label: 'platforms shipped: Android, iPhone and web' }
   more:
     - name: website
       blurb: It shows the product doing its job before it asks you to sign up.

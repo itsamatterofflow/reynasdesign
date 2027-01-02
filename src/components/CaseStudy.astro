@@ -36,7 +36,6 @@ const other = process
   />
   <div class:list={['flow', process && 'flow--long']}>
     <Content components={mdxComponents} />
-    {process && <div class="section"><Button href={projectHref(project)} label="see the short version" /></div>}
   </div>
   {!process && (
     <section class="band story">

@@ -20,4 +20,8 @@ page:
   buttons:
     - { label: see vision, href: /work/vision/ }
     - { label: see sidekick, href: /work/vitech-sidekick/ }
+  stats:
+    - { value: '50%', label: 'faster UI builds' }
+    - { value: '40%', label: 'more positive UX feedback' }
+    - { value: '3', label: 'products on one design system' }
 ---

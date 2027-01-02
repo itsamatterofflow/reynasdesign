@@ -1,0 +1,128 @@
+---
+---
+
+<Section title="the goal">
+
+PrismLabs is a small startup with a full body scanner that runs on a phone. It shows your body in 3D with measurements, so you can see progress a scale can’t show. They wanted a prototype of where the product was going, and a scan that other apps could use.
+
+</Section>
+
+<Section title="how i worked">
+  <Points items={[
+    { title: 'competitive analysis', text: 'I looked at three other body scanning apps to see how they explain the scan.' },
+    { title: 'wireframes', text: 'I drew the usual path through the app first, to test the idea before the style.' },
+    { title: 'usability test', text: 'I watched three people try a full scan and read their report.' },
+  ]} />
+</Section>
+
+<Section title="the rules of the scan">
+
+These came from the technology, so the design had to work around them.
+
+  <Points big items={[
+    { title: 'phone six feet away', text: 'And at waist height.' },
+    { title: 'face showing', text: 'Nothing can cover it.' },
+    { title: 'hair up', text: 'No long hair below the neck.' },
+    { title: 'fitted clothes', text: 'Nothing loose.' },
+    { title: 'a clear space', text: 'No other items around you.' },
+    { title: 'room to spin', text: 'You turn all the way around so it can scan your whole body.' },
+  ]} />
+</Section>
+
+<Section title="who it’s for">
+
+The scan had to work for the person in front of the phone, and for the company putting it in its own app.
+
+  <People items={[
+    { name: 'alex', role: 'Fitness app user.', about: 'Works out with an app and scans alone, with nobody there to say what’s wrong.', wants: 'To see body changes a scale can’t show.', dislikes: 'Directions that are too small to read from six feet away, and having to try steps again.' },
+    { name: 'nina', role: 'Product lead at a fitness company.', about: 'Wants to add body scans to an app people already use for workouts.', wants: 'A finished scan that fits the app’s own style.', dislikes: 'Scans that fail, and steps that confuse customers.' },
+  ]} />
+</Section>
+
+<Section title="competitors">
+
+Simple apps were easier to start. Advanced ones told you more, but were harder to use. That left room for a scan that’s simple to do, with results that are easy to understand.
+
+  <Frames>
+    <Frame whole ratio="4 / 3" src="/brands/prismlabs/scan/competitor-methreesixty.jpg" label="MeThreeSixty app: a body outline over the camera, a body fat chart and a 3D body" caption="MeThreeSixty" />
+    <Frame whole ratio="4 / 3" src="/brands/prismlabs/scan/competitor-zozofit.jpg" label="ZOZOFIT app: a wireframe body with a measurement on each part, and a waist trend" caption="ZOZOFIT" />
+    <Frame whole ratio="4 / 3" src="/brands/prismlabs/scan/competitor-bodymapp.jpg" label="BodyMapp: two 3D bodies from different dates, a body fat chart and a health report" caption="BodyMapp" />
+  </Frames>
+  <ToolNotes title="My notes on every app" items={[
+    { name: 'MeThreeSixty', good: 'A simple scan from front and side photos, with clear instructions. It tracks measurements and body fat, and compares scans so you can see progress.', short: 'Accuracy can change with light, posture and clothes. Fewer advanced numbers than the others.' },
+    { name: 'ZOZOFIT', good: 'A 360° scan with a body map that shows where you changed. It has goals, nutrition tracking and progress reports, and works with the ZOZOSUIT for better accuracy.', short: 'The scan is harder to do, and there’s a lot on screen. It’s made for people who track their fitness closely.' },
+    { name: 'BodyMapp', good: 'Builds a 3D body with the phone’s depth sensors. It tracks muscle and body fat, gives health reports and connects to Apple Health.', short: 'It needs a phone with depth sensors, and the reports can feel technical.' },
+  ]} />
+</Section>
+
+<Section title="wireframes">
+
+We started with mid-fidelity wireframes to test the idea.
+
+### Your details
+
+The scan depends on your height, weight and age, so we ask for them first.
+
+  <Frame ratio="auto" src="/brands/prismlabs/scan/wireframe-details.jpg" label="Wireframes: a welcome screen with an email field, a form for sex, height, weight and age, and a camera access pop-up" />
+
+### The scan
+
+Four steps, built around the rules. Lines on the screen show if the phone and your body are in the right place.
+
+  <Frame ratio="auto" src="/brands/prismlabs/scan/wireframe-capture.jpg" label="Wireframes of the scan: position the phone, position yourself with a green and red body outline, then spin during a countdown" />
+
+### Getting ready
+
+With so many rules, people needed help before the scan too, especially if they’re alone. We added a guide, plus pictures and sound during the scan.
+
+  <Frame ratio="auto" src="/brands/prismlabs/scan/wireframe-prepare.jpg" label="Wireframes of four guide screens: prepare yourself, your space, your phone and your position" />
+</Section>
+
+<Section title="final screens">
+
+I matched PrismLabs’ own design system, so they could show clients something that feels like a complete product.
+
+  <ScreenTabs label="Final screens in light and dark" startFirst pages={[
+    { name: 'getting ready', stages: [
+      { name: 'light', src: '/brands/prismlabs/scan/prepare-light.jpg', label: 'Light theme: a welcome form, How Body Mapping Works with four tips, and a checklist above an Open Camera button', note: 'Getting ready, in the light theme.' },
+      { name: 'dark', src: '/brands/prismlabs/scan/prepare-dark.jpg', label: 'Dark theme: the same welcome, tips and checklist screens', note: 'Getting ready, in the dark theme.' },
+    ] },
+  ]} />
+  <Frame src="/brands/prismlabs/scan/scan-light.jpg" label="Three screens: a green check that says Phone Level, a Capture Completed message, and an upload status with common questions" caption="The scan: level the phone, finish the capture, then wait for your report." />
+</Section>
+
+<Section title="testing and results">
+
+I wanted to see where people got confused in the four steps, and what help they needed right then. I ran three moderated sessions, so I could see which step caused trouble, and if people recovered or gave up.
+
+  <Steps lists={[{ title: 'the two tasks', steps: ['Complete a full body scan', 'Wait for it to process, then read the report'] }]} />
+
+### What I found
+
+  <Points min={400} items={[
+    { title: '3 of 3 struggled at six feet', text: 'Once they stepped back, they couldn’t follow the directions on the screen.' },
+    { title: 'There was no voice to help', text: 'We relied on the screen right when people couldn’t see it. They paused, made mistakes and had to try steps again.' },
+  ]} />
+
+### What changed
+
+We added voice instructions and very large directions between steps.
+
+  <Frame ratio="auto" src="/brands/prismlabs/scan/large-directions.jpg" label="Five phone placement screens with large, bold directions and a yellow sound button at the top" caption="One direction at a time, in large type. The sound button is always at the top." />
+
+### After launch
+
+Tempo, a fitness company, was the first to use it. They released it to 9,000 people, so they could track body changes along with their workouts.
+
+  <BigNumbers items={[
+    { value: '92%', text: 'of scans worked the first time.' },
+    { value: '83%', text: 'of the rest worked on the second try.' },
+  ]} />
+  <Frame ratio="auto" src="/brands/prismlabs/scan/in-fitness-app.jpg" label="Three phones: an invitation to try a body scan, a 3D body with fat mass, lean mass, body fat and weight, and a list of muscle measurements" caption="The scan inside a fitness app, in that app’s own style." />
+</Section>
+
+<Section title="what’s next">
+
+Better guidance and onboarding, so more people get a good scan the first time.
+
+</Section>

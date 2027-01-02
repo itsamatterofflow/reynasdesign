@@ -807,14 +807,6 @@ figcaption {
 .people .people__role {
   font-weight: 650;
 }
-.people .people__quote {
-  max-width: none;
-  margin: 28px 0;
-  font-size: clamp(25px, 2.3vw, 34px);
-  line-height: 1.12;
-  font-weight: 720;
-  letter-spacing: -0.03em;
-}
 
 /* Two numbers to compare, very large */
 .big-numbers strong {

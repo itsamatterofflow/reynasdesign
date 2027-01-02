@@ -20,10 +20,9 @@ page:
     - { label: see landing page, href: /work/slink-landing/ }
     - { label: see first time user, href: /work/slink-onboarding/ }
   stats:
-    - { value: 8 to 4, label: screens to sign up }
-    - { value: '5', label: people watched using the old site }
-    - { value: '4', label: problems found }
-    - { value: 2 weeks, label: to a full brand kit }
+    - { value: '66% to 33%', label: 'of people dropping off during sign-up' }
+    - { value: '8 to 4', label: 'steps to sign up' }
+    - { value: '2 weeks', label: 'to a full brand kit' }
   quote:
     text: I pasted my link and nothing happened.
     who: Content creator, testing the old site.

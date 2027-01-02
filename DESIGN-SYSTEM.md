@@ -83,7 +83,7 @@ The full list of props is at the top of each file in `src/components/`.
 - `<BigNumbers items={[{ value, text }]} />` two real numbers, very large.
 
 ### People and competitors
-- `<People items={[{ name, role, quote, about, wants, dislikes, pays }]} />` the people a project is for, a gray card each. Only `name`, `role` and `wants` are needed.
+- `<People items={[{ name, role, about, wants, dislikes }]} />` the people a project is for, a gray card each. Use at least two, and fill in every part so they match.
 - `<Ratings criteria rows={[{ name, us, scores: [{ score: 1|2|3, note }] }]} caption small first />` products scored out of three. `us` marks mine.
 - `<PositionMap ends={{ top, bottom, left, right }} items={[{ name, x, y, us }]} />` brands on two scales. x goes left to right and y goes top to bottom, 0 to 100.
 - `<ToolNotes title items={[{ name, good, short }]} />` notes on each competitor, folded until opened.
