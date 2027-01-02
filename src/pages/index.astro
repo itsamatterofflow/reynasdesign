@@ -19,7 +19,7 @@ const kinds: Record<string, string> = { 'Design System': 'Design system', Market
 <Base title={page.title}>
   <Hero name={page.headline} facts={page.facts} buttons={[{ label: 'see resume', href: '/resume/' }, { label: 'linkedin', href: linkedin }]} />
   <div class="flow">
-    <Section title={page.projects}>
+    <Section>
       <ul class="scan">
         {rows.map((p) => {
           const { name, role, status, image, href: elsewhere } = p.data.home!;

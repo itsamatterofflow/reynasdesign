@@ -7,5 +7,4 @@ facts:
   - { label: best at, value: Design systems and complex products }
   - { label: codes in, value: 'React, Storybook, HTML, CSS and Sass' }
   - { label: where, value: 'DeLand, Florida. Remote, or on-site near Orlando' }
-projects: seven projects
 ---

@@ -106,7 +106,6 @@ const pages = defineCollection({
     title: z.string(),
     headline: z.string(),
     facts: z.array(z.object({ label: z.string(), value: z.string() })),
-    projects: z.string(), // the heading over the project rows
   }),
 });
 

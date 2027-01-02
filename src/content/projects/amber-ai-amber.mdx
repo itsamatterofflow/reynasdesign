@@ -6,7 +6,7 @@ type: Product
 order: 3
 summary: A calm writing app for novelists. The AI stays on the page and waits until you ask. Designed for Mac and iPhone, and working on the web.
 cover: /brands/amber-ai/product/cover.jpg
-coverLabel: Amber on a Mac with a small menu to ask, edit or write with voice
+coverLabel: Amber on a Mac, with chapters on the left, the story in the middle and notes on the right
 home:
   order: 4
   name: ai writing tool for authors
@@ -26,18 +26,17 @@ page:
     - { label: status, value: Shipped, mark: true }
     - { label: for, value: 'Mac, iPhone and web' }
     - { label: client, value: '', brand: true }
-  button: { label: try it live, href: https://itsamatterofflow.github.io/amber-prototype/ }
   stats:
     - { value: '0', label: copying and pasting to get AI help }
     - { value: '7', label: 'must-haves, cut from a long list' }
     - { value: '12', label: 'components, every state' }
-  next: { project: amber-ai-system }
-  whole: The tool comparison, all seven must-haves and the iPhone version.
+  next: { project: amber-ai-website }
+  whole: The tool comparison and all seven must-haves.
 ---
 
 <Section title="the problem">
 
-Suggestions popped up mid-sentence and broke writers’ focus. Their notes lived in other apps, and their chapters got treated like files.
+Writers need quiet time to write. They also need their context close by, like characters, notes and research. Amber uses AI to make that context easy to reach without breaking the quiet.
 
 </Section>
 
@@ -53,17 +52,9 @@ Suggestions popped up mid-sentence and broke writers’ focus. Their notes lived
   ]} />
 </Section>
 
-<Section title="one button for ask, edit and voice">
-  <Decision
-    problem="The feature list was long, and every extra tool was one more thing between a writer and the page."
-    other="Add a separate button for each feature."
-    mine="One handle with three verbs: ask, edit and voice. They work the same way on every device."
-  />
-</Section>
-
 <Section title="the ai only helps when you ask">
   <Decision
-    problem="Pop-ups broke people’s focus."
+    problem="Writers need quiet, but they also need help close by."
     other="Let the AI jump in while you type, like other tools do."
     mine="AI that acts only when you ask. Click the ¶ or press Cmd K, and it’s there."
   />

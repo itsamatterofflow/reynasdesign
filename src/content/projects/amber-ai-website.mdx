@@ -21,13 +21,12 @@ page:
     - { label: status, value: Working landing page }
     - { label: tools, value: Figma and Webflow }
     - { label: client, value: '', brand: true }
-  button: { label: try the page, href: https://itsamatterofflow.github.io/amber-prototype/landing-page/ }
   stats:
     - { value: '1', label: 'working demo, right at the top' }
     - { value: '3', label: 'moments, from tonight to Sunday' }
     - { value: '10', label: hard questions answered }
   next: { project: amber-ai-amber }
-  whole: The outline, each interaction frame by frame, the wireframe and a live demo.
+  whole: The outline, each interaction frame by frame and the wireframe.
 ---
 
 <Section title="the goal">
@@ -42,7 +41,7 @@ Amber helps when a writer is stuck. That’s hard to describe and easy to feel, 
     other="Open with a pitch and a screenshot."
     mine="A working app at the top. You type the last line of your novel and get a question back."
   />
-  <BuiltDemo name="amber-site" part="Page" title="Amber landing page, live demo" note="Scroll inside it. The next decision is in there, too. This is only a prototype. The questions come from a short list, and the voice note is a sample." />
+  <LiveDemo src="https://itsamatterofflow.github.io/amber-prototype/landing-page/" title="Amber landing page, live demo" note="Scroll inside it. The next decision is in there, too. This is only a prototype. The questions come from a short list, and the voice note, the three writers and the prices are samples." button="open the full page" />
 </Section>
 
 <Section title="showing the features as one story">
@@ -51,6 +50,12 @@ Amber helps when a writer is stuck. That’s hard to describe and easy to feel, 
     other="List them as features."
     mine="One line you can follow through a week: tonight at the desk, tomorrow on the phone, Sunday by email."
   />
+  <Slideshow label="One line, from tonight to Sunday" slides={[
+    { src: '/brands/amber-ai/website/tonight.jpg', label: 'Tonight section: the line in the Mac app, with a question about a character answered from the notes', caption: 'Tonight: you ask a question under your line, and the answer comes from your notes.' },
+    { src: '/brands/amber-ai/website/tomorrow.jpg', label: 'Tomorrow section: the same line on an iPhone, with a voice recording adding to it', caption: 'Tomorrow: you add to the same line by voice.' },
+    { src: '/brands/amber-ai/website/sunday.jpg', label: 'Sunday section: an email with the same line and one question, beside an email sign-up', caption: 'Sunday: an email brings your line back with one question.' },
+    { src: '/brands/amber-ai/website/last-call.jpg', label: 'End of the page: the same line in large type, followed by “Now the next one.” and a download button', caption: 'The end: the page closes on your line, not a slogan.' },
+  ]} />
 </Section>
 
 <Section title="answering questions about price, ai and privacy">
@@ -61,8 +66,11 @@ Amber helps when a writer is stuck. That’s hard to describe and easy to feel, 
   />
 </Section>
 
-<Section title="what’s sample content">
-
-The page works, but some of it is sample content. The three writers are examples, and so are the prices.
-
-</Section>
+<Band>
+  <Points big items={[
+    { title: 'Will AI write my novel for me?', text: 'Not here. Amber asks and suggests. Nothing goes on the page until you press Insert.' },
+    { title: 'Where does my writing go when I ask?', text: 'With connected AI, straight to Google’s Gemini. Cleft AI doesn’t pass it through or store it. Switch to Local AI and it works offline.' },
+    { title: 'What if I stop paying?', text: 'You can still open and export everything you wrote. It’s your book.' },
+    { title: 'Is Amber better than Scrivener?', text: 'For formatting and compiling a book, no. Scrivener does more. For the night you can’t find the next sentence, we think so.' },
+  ]} />
+</Band>
